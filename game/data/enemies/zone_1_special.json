@@ -1,6 +1,6 @@
 [
   {
-    "id": "stitched_squad",
+    "id": "stitched_squad", "class": "keter", "provisional": true,
     "hp": [66, 72],
     "moves": {
       "volley": [{ "type": "damage", "amount": 4, "times": 3 }],
@@ -13,7 +13,7 @@
     "pattern": { "type": "sequence", "moves": ["howl", "volley", "suture"] }
   },
   {
-    "id": "scp_173",
+    "id": "scp_173", "class": "euclid",
     "hp": [125, 125],
     "trait": "observed",
     "moves": {
@@ -30,7 +30,7 @@
     "pattern": { "type": "sequence", "moves": ["scrape", "snap_neck", "strangle"] }
   },
   {
-    "id": "scp_372",
+    "id": "scp_372", "class": "euclid",
     "hp": [110, 110],
     "containment": 30,
     "ally": { "turns": 2, "effects": [{ "type": "damage", "amount": 8, "target": "random_opponent" }] },

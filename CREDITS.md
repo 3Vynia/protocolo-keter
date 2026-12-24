@@ -114,6 +114,11 @@ adapted for the game is stated here. Checked against the wiki on 20 December 202
   (which its procedures forbid) opening the doors or locking you in is a game choice.
   Bringing a card back from SCP-1499 stands in for the agent who came back holding
   something; being seen and hurt is a game choice drawn from its exploration logs.
+- **Object classes** (checked 24 December 2026). The class shown for each SCP enemy
+  is the one on its article. SCP-457's page reads "Euclid/Potential Keter". SCP-1048's
+  page gives no separate class for SCP-1048-A and SCP-1048-C, so they show SCP-1048's
+  Keter, and SCP-049-2 shows SCP-049's Euclid. Classes marked "provisional" belong to
+  the game's own creatures and are a game choice.
 - **SCP-1048** (checked 24 December 2026). Adapted for the game: SCP-1048-A and
   SCP-1048-C fight together as a zone 1 elite; SCP-1048 itself is harmless and does
   not fight. The shriek costs HP and Sanity, the ear-like growths are a curse card

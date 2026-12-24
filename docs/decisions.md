@@ -243,3 +243,12 @@
   far worse than a person, so these are lower bounds.
 - **Winning at a higher level gives more points** (40 per level), so the hardest
   runs also pay for unlocks.
+- **Object classes and SCP-001.** Every enemy shows its object class as a coloured
+  pill in the Anomaly archive and at the top of its combat file. SCPs use the class
+  on their article (checked 24 December 2026; SCP-457 reads "Euclid/Potential Keter",
+  and SCP-1048-A and -C take SCP-1048's Keter because the page gives them none). The
+  game's own creatures get a class marked "(provisional)": they are not in the wiki,
+  and the Foundation has not catalogued them. The title screen keeps SCP-001 redacted
+  (number blacked out, "[DATA EXPUNGED]", "Class: ???", Level 5 clearance), as its
+  file is the most secret in the Foundation; Dr. Clef's proposal is credited in
+  CREDITS.md.

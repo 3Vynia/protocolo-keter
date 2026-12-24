@@ -164,13 +164,16 @@ func _guardian_frame() -> Control:
 	credit.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	credit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	credit.add_theme_constant_override("separation", 4)
-	var number: Label = UiKit.label("SCP-001", 30, Color("ffe08b"))
+	# SCP-001 is the Foundation's most secret file: its number, name and class
+	# stay redacted here.
+	var number: Label = UiKit.label("SCP-" + "\u2588".repeat(3), 30, Color("ffe08b"))
 	number.add_theme_font_override("font", UiKit.heavy_font(0.9))
 	number.add_theme_constant_override("outline_size", 0)
 	credit.add_child(number)
-	var name_label: Label = UiKit.label(Localization.text("title.credit_by"), 16, UiKit.TEXT)
+	var name_label: Label = UiKit.label(Localization.text("title.redacted"), 16, UiKit.TEXT)
 	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	credit.add_child(name_label)
+	credit.add_child(UiKit.label(Localization.text("title.clearance"), 12, Color("d8c2bf")))
 	bottom.add_child(credit)
 	var disclaimer: Label = UiKit.label(Localization.text("app.disclaimer"), 12, Color("d8c2bf"))
 	disclaimer.custom_minimum_size.x = 240

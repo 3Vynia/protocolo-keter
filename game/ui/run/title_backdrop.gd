@@ -1,6 +1,6 @@
 class_name TitleBackdrop
 extends Control
-## Animated title background: SCP-001, the Gate Guardian, seen from
+## Animated title background: the Gate Guardian (SCP-001, Dr. Clef's proposal), seen from
 ## Site 0. The layers shift with the mouse by depth, the light pulses,
 ## the weapon's flames flicker, sparks rise and sometimes an order is heard.
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Every entity now shows its object class: SCPs the one on their article, the game's own creatures a provisional one. It appears as a coloured pill in the Anomaly archive and at the top of each combat file.
+- The title screen keeps SCP-001 redacted: blacked-out number, [DATA EXPUNGED], Class: ??? and Level 5 clearance.
+- A --data= launch option opens a separate save folder, for testing without touching your own progress.
+
 ## 1.6.0 (2026-12-24)
 
 - Three new events from their articles: SCP-1048, the Builder Bear that only wants a hug; SCP-079, the old AI that deletes what it does not like; and SCP-1499, the gas mask that takes you somewhere black.

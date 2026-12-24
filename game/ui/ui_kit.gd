@@ -306,9 +306,26 @@ static func relic_tooltip(relic: RelicDef) -> String:
 			Localization.text(relic.text_key(), relic.text_values())]
 
 
+## Colour of an object class: Safe green, Euclid amber, Keter red.
+const CLASS_COLORS: Dictionary[String, Color] = {
+	"safe": Color("8fd88a"), "euclid": Color("ffcf6a"), "keter": Color("ff7a6a"), "euclid_keter": Color("ffa56a")}
+
+
+## "Class: Keter", with "(provisional)" for the game's own creatures.
+static func class_name_of(def: EnemyDef) -> String:
+	var key: String = "class.provisional" if def.provisional else "class.line"
+	return Localization.text(key, {"class": Localization.text("class." + def.object_class)})
+
+
+## Coloured pill with an enemy's object class.
+static func class_chip(def: EnemyDef, font_size: int = 14) -> PanelContainer:
+	var accent: Color = CLASS_COLORS.get(def.object_class, MUTED)
+	return chip(class_name_of(def), accent.darkened(0.62), accent, font_size)
+
+
 ## An enemy's file: story and its own mechanics.
 static func dossier(def: EnemyDef) -> String:
-	var lines: Array[String] = [Localization.text("enemy.%s.lore" % def.id)]
+	var lines: Array[String] = [class_name_of(def), Localization.text("enemy.%s.lore" % def.id)]
 	if not def.trait_id.is_empty():
 		lines.append(Localization.text("trait.%s" % def.trait_id))
 	for move: String in def.moves:

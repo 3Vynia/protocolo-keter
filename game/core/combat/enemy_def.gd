@@ -13,9 +13,16 @@ extends RefCounted
 ## intangible: only cards with "light" hurt it; after "withdraws" rounds
 ## it withdraws to its pocket dimension and the combat ends without containing it.
 const TRAITS: Array[String] = ["observed", "shy", "adaptive", "intangible"]
+## Object classes. SCPs use the one on their article; "euclid_keter" is
+## SCP-457's "Euclid/Potential Keter".
+const CLASSES: Array[String] = ["safe", "euclid", "keter", "euclid_keter"]
 
 var id: String
 var trait_id: String = ""
+## Object class, one of CLASSES.
+var object_class: String = ""
+## True for the game's own creatures: a class the Foundation has not confirmed.
+var provisional: bool = false
 var min_hp: int
 var max_hp: int
 ## Effects of each move, by id.
@@ -47,6 +54,10 @@ static func from_dict(data: Dictionary, errors: Array[String]) -> EnemyDef:
 	enemy._parse_hp(data.get("hp"), errors)
 	enemy._parse_moves(data.get("moves"), errors)
 	enemy._parse_pattern(data.get("pattern"), errors)
+	enemy.object_class = str(data.get("class", ""))
+	if not CLASSES.has(enemy.object_class):
+		errors.append("%s: 'class' must be one of %s" % [enemy.id, ", ".join(CLASSES)])
+	enemy.provisional = data.get("provisional", false) == true
 	enemy.trait_id = str(data.get("trait", ""))
 	if not enemy.trait_id.is_empty() and not TRAITS.has(enemy.trait_id):
 		errors.append("%s: unknown trait '%s'" % [enemy.id, enemy.trait_id])

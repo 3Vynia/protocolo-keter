@@ -1,6 +1,6 @@
 [
   {
-    "id": "infected_guard",
+    "id": "infected_guard", "class": "euclid", "provisional": true,
     "hp": [30, 35],
     "moves": {
       "bite": [{ "type": "damage", "amount": 9 }],
@@ -17,7 +17,7 @@
     }
   },
   {
-    "id": "flesh_amalgam",
+    "id": "flesh_amalgam", "class": "euclid", "provisional": true,
     "containment": 12,
     "ally": { "turns": 3, "effects": [{ "type": "damage", "amount": 7, "target": "random_opponent" }] },
     "hp": [42, 47],
@@ -33,7 +33,7 @@
     "pattern": { "type": "sequence", "moves": ["absorb", "flail", "crush"] }
   },
   {
-    "id": "deranged_subject",
+    "id": "deranged_subject", "class": "euclid", "provisional": true,
     "hp": [15, 19],
     "moves": {
       "scream": [

@@ -104,9 +104,12 @@ func _show(enemy: EnemyDef) -> void:
 	column.add_child(name_label)
 	var hp: PanelContainer = UiKit.chip("♥ " + Localization.text("archive.hp", {"min": enemy.min_hp, "max": enemy.max_hp}),
 			Color("8c2a22"), Color("ffdad5"), 14)
-	hp.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	column.add_child(hp)
-	var text: Label = UiKit.paragraph(UiKit.dossier(enemy), 420, 16, Color("d8c2bf"))
+	var chips: HFlowContainer = HFlowContainer.new()
+	chips.add_theme_constant_override("h_separation", 8)
+	chips.add_child(UiKit.class_chip(enemy))
+	chips.add_child(hp)
+	column.add_child(chips)
+	var text: Label = UiKit.paragraph(UiKit.dossier(enemy).trim_prefix(UiKit.class_name_of(enemy) + "\n\n"), 420, 16, Color("d8c2bf"))
 	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	column.add_child(text)
 	if Fx.animations and not Settings.reduce_motion:
