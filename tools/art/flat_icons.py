@@ -166,7 +166,16 @@ CARD_ART = {
  'the_pattern': ('spiral', None, ('many',)), 'under_skin': ('wound', 'spiral', ()),
  'wrench': ('wrench', None, ('sparks',)), 'patch_job': ('wrench', 'bandage', ()),
  'overclock': ('gear', 'bolt', ('sparks',)), 'pressure_valve': ('gear', 'cloud', ()),
- 'scar_tissue': ('wound', 'hand', ('drips',)), 'phantom_pain': ('hand', None, ('shake', 'drips')), 'flesh_growth': ('wound', 'drop', ('eyes',)),
+ 'scar_tissue': ('wound', 'hand', ('drips',)),
+ 'rusty_spoon': ('knife', 'drop', ('sparks',)), 'headbutt': ('skull', None, ('impact', 'blood')), 'play_dead': ('skull', 'shield', ()),
+ 'scavenge': ('box', 'hand', ()), 'bloodlust': ('drop', 'fist', ('glow',)), 'dirty_fighting': ('fist', 'knife', ('blood',)),
+ 'grit_your_teeth': ('teeth', 'heart', ()), 'last_one_standing': ('skull', 'flame', ('impact',)),
+ 'field_notes': ('paper', 'hand', ()), 'autopsy': ('scalpel', 'skull', ()), 'containment_protocol': ('lock', 'net', ()),
+ 'hypothesis': ('brain', 'gear', ('sparks',)), 'sample_extraction': ('syringe', 'flask', ()), 'detached_observer': ('eye', 'paper', ()),
+ 'memetic_kill_agent': ('eye', 'skull', ('glow',)), 'glimpse_beyond': ('door', 'eye', ('eyes',)),
+ 'duct_tape': ('bandage', 'gear', ()), 'jury_rigged_mine': ('grenade', 'wrench', ()), 'work_light': ('torch', 'gear', ()),
+ 'capacitor_bank': ('battery', 'bolt', ()), 'turret_upgrade': ('turret', 'gear', ('sparks',)), 'vent_the_system': ('cloud', 'gear', ('lines',)),
+ 'lockdown': ('door', 'shield', ()), 'overload': ('bolt', 'skull', ('impact', 'sparks')), 'phantom_pain': ('hand', None, ('shake', 'drips')), 'flesh_growth': ('wound', 'drop', ('eyes',)),
  'stun_grenade': ('grenade', None, ('impact',)), 'barbed_rig': ('spikes', 'chain', ()), 'wrong_shadow': ('shadow', None, ('drips',)),
 }
 
