@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.0 (2026-12-24)
 
 - The end-of-run screen is redesigned: your character, zone and threat, what killed you, stat tiles and the relics you carried.
 - Two new events from their articles: SCP-005, the key that opens any lock, and SCP-1025, the encyclopedia that gives you the diseases you read about.
