@@ -304,6 +304,7 @@ RELIC = {
  'cattle_prod': 'bolt', 'siren_tooth': 'teeth', 'black_box': 'box', 'clockwork_key': 'gear', 'saints_finger': 'hand',
  'scp_131': 'eye_pod', 'research_log': 'paper', 'prison_tattoo': 'spiral', 'jury_rig': 'wrench', 'lavender_sachet': 'flower', 'scp_500': 'pill',
  'lead_lined_case': 'box', 'flare_pack': 'flare', 'scp_427': 'locket',
+ 'tourniquet': 'bandage', 'night_vision': 'eye', 'thermos': 'flask', 'keycard_level_4': 'lock', 'broken_radio': 'radio', 'o5_seal': 'paper',
 }
 M['flower'] = lambda a, b: st('M0 56 L0 -10', '#5a8a4a', 7) + ''.join(c(dx, dy, 9, '#9a6cd8' if i % 2 else '#8a5cc8') for i, (dx, dy) in enumerate(((0, -50), (-8, -36), (8, -32), (-6, -20), (6, -14)))) + r(-30, 10, 60, 46, a, 18) + r(0, 10, 30, 46, b, 14)
 M['eye_pod'] = lambda a, b: (p('M0 -58 C14 -36 30 -22 30 4 C30 30 16 36 0 36 C-16 36 -30 30 -30 4 C-30 -22 -14 -36 0 -58 Z', '#c8602a')

@@ -22,5 +22,11 @@
   {"id": "lead_lined_case", "rarity": "uncommon", "trigger": "combat_start", "effects": [{"type": "block", "amount": 6}]},
   {"id": "flare_pack", "rarity": "common", "trigger": "combat_start", "effects": [{"type": "add_card", "amount": 1, "card": "flare"}]},
   {"id": "scp_131", "rarity": "uncommon", "trigger": "watch", "effects": [{"type": "energy", "amount": 1}]},
-  {"id": "scp_427", "rarity": "uncommon", "trigger": "combat_won", "effects": [{"type": "heal", "amount": 5}]}
+  {"id": "scp_427", "rarity": "uncommon", "trigger": "combat_won", "effects": [{"type": "heal", "amount": 5}]},
+  {"id": "tourniquet", "rarity": "common", "trigger": "self_harm", "effects": [{"type": "block", "amount": 4}]},
+  {"id": "night_vision", "rarity": "common", "trigger": "combat_start", "effects": [{"type": "apply_status", "status": "vulnerable", "amount": 1, "target": "all_opponents"}]},
+  {"id": "thermos", "rarity": "common", "trigger": "combat_won", "effects": [{"type": "gain_sanity", "amount": 3}]},
+  {"id": "keycard_level_4", "rarity": "uncommon", "trigger": "pickup", "effects": [{"type": "gain_supplies", "amount": 60}]},
+  {"id": "broken_radio", "rarity": "uncommon", "trigger": "enemy_died", "effects": [{"type": "energy", "amount": 1}]},
+  {"id": "o5_seal", "rarity": "rare", "trigger": "contained", "effects": [{"type": "apply_status", "status": "strength", "amount": 2, "target": "self"}]}
 ]

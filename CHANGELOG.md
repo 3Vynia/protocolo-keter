@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Six new relics of Foundation gear: Tourniquet, Night-Vision Goggles, Cold Coffee Thermos, Level 4 Keycard, Broken Radio and O5 Seal.
 - 24 new cards: eight each for the Class-D, the Researcher and the Technician, so their runs repeat less. Every one has its own illustration.
 - New zone 1 boss from its article: SCP-372, the Peripheral Jumper, which hides in your blind spot. Every zone now picks one of two bosses.
 - The three new bosses fight in their own cells: SCP-372's plexiglass cell with its infrared detectors, the overgrown test lab of SCP-610 and the drained Area 25b with SCP-076's open stone cube.

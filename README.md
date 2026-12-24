@@ -27,7 +27,7 @@ Keter Protocol is free and open source. It has no gacha, no microtransactions an
   - Researcher: pays Sanity for power and contains anomalies more easily.
   - Class-D: has little health and hits harder the more it bleeds.
   - Technician: deploys turrets and feeds on the Breach.
-- **Content:** 149 cards, 29 enemies, 35 events with moral dilemmas and 24 relics.
+- **Content:** 149 cards, 29 enemies, 35 events with moral dilemmas and 30 relics.
 - **SCP anomalies whose mechanics come from their articles:**
   - SCP-173 cannot move while you keep your eyes open.
   - SCP-096 stays docile until you look at its face.
