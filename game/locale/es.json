@@ -371,10 +371,15 @@
   "dossier.raises_dead": "Reanima a los enemigos caídos como SCP-049-2, una vez a cada uno.",
 
   "end.contained": "Anomalías contenidas: {count}",
+  "end.killed_by": "Te mató {name}",
   "end.lost": "SEÑAL PERDIDA",
   "end.new_unlock": "Ya puedes requisar: {name}",
   "end.points": "Acreditación ganada: +{points}",
   "end.rooms": "Salas visitadas: {count}",
+  "end.tile_contained": "Contenidas",
+  "end.tile_deck": "Cartas",
+  "end.tile_elites": "Élites",
+  "end.tile_rooms": "Salas",
   "end.won": "PUERTA CERRADA",
 
   "enemy.bone_choir.lore": "Nueve gargantas en una sola caja torácica. El personal de este piso dejó de oírlo a la semana. Después empezó a tararearlo.",

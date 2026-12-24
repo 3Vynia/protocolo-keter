@@ -371,10 +371,15 @@
   "dossier.raises_dead": "Raises fallen enemies as SCP-049-2, once each.",
 
   "end.contained": "Anomalies contained: {count}",
+  "end.killed_by": "Killed by {name}",
   "end.lost": "SIGNAL LOST",
   "end.new_unlock": "You can now requisition: {name}",
   "end.points": "Clearance earned: +{points}",
   "end.rooms": "Rooms visited: {count}",
+  "end.tile_contained": "Contained",
+  "end.tile_deck": "Cards",
+  "end.tile_elites": "Elites",
+  "end.tile_rooms": "Rooms",
   "end.won": "DOOR CLOSED",
 
   "enemy.bone_choir.lore": "Nine throats on one ribcage. The staff on this floor stopped hearing it after a week. Then they started to hum along.",

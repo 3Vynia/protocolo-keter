@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The end-of-run screen is redesigned: your character, zone and threat, what killed you, stat tiles and the relics you carried.
 - Two new events from their articles: SCP-005, the key that opens any lock, and SCP-1025, the encyclopedia that gives you the diseases you read about.
 - Six new relics of Foundation gear: Tourniquet, Night-Vision Goggles, Cold Coffee Thermos, Level 4 Keycard, Broken Radio and O5 Seal.
 - 24 new cards: eight each for the Class-D, the Researcher and the Technician, so their runs repeat less. Every one has its own illustration.
