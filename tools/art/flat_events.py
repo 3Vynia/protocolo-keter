@@ -239,6 +239,39 @@ def scp_1048():
     return frame('#15171c', body, '#e0c49e')
 
 
+def scp_079():
+    # A 1978 Exidy Sorcerer (a beige keyboard unit) wired by RF cable to a
+    # 13-inch black-and-white television showing an ASCII X; batteries beside.
+    xs = ''.join(f'<text x="{x}" y="{y}" font-family="monospace" font-size="15" fill="#e8ecef">X</text>'
+                 for i in range(9) for x, y in ((332 + i * 12, 92 + i * 12), (428 - i * 12, 92 + i * 12)))
+    body = (r(110, 250, 540, 60, '#2a2420', 10)
+            + r(300, 60, 170, 140, '#3a3632', 18) + r(314, 74, 142, 112, '#101214', 14) + xs
+            + r(314, 74, 142, 112, '#ffffff', 14).replace('fill="#ffffff"', 'fill="#ffffff" opacity=".05"')
+            + c(486, 110, 6, '#8a8f99') + c(486, 132, 6, '#8a8f99') + r(330, 200, 110, 14, '#2a2622', 4)
+            + r(220, 214, 220, 44, '#d8ccb0', 8) + r(220, 214, 220, 10, '#c4b696', 5)
+            + ''.join(r(232 + (k % 12) * 16, 228 + (k // 12) * 12, 12, 8, '#8a8070', 2) for k in range(24))
+            + st('M440 232 C480 232 490 210 470 200', '#1a1a1a', 4)
+            + r(500, 200, 50, 54, '#2a3a2a', 6) + r(556, 210, 40, 44, '#2a3a2a', 6) + r(512, 192, 10, 8, '#8a8f99', 2) + r(566, 202, 10, 8, '#8a8f99', 2)
+            + st('M200 250 L200 230 L230 232', '#1a1a1a', 3))
+    return frame('#0f1112', body, '#e8ecef')
+
+
+def scp_1499():
+    # A Soviet GP-5 gas mask in an opened locked box: grey rubber hood, two
+    # round eyepieces and a round filter canister; black towers beyond.
+    towers = ''.join(r(x, y, w, 330 - y, '#07070a', 3) for x, y, w in ((120, 70, 22), (160, 40, 16), (580, 60, 26), (620, 90, 18), (540, 110, 14)))
+    body = (towers
+            + r(220, 200, 320, 110, '#3a2e24', 10) + r(236, 214, 288, 84, '#1a1410', 6)
+            + p('M232 200 L528 200 L560 150 L264 150 Z', '#4a3a2e')
+            + p('M300 120 C300 70 340 50 380 50 C420 50 460 70 460 120 L460 190 C460 226 430 250 380 250 C330 250 300 226 300 190 Z', '#6a6e68')
+            + p('M300 120 C300 70 340 50 380 50 L380 250 C330 250 300 226 300 190 Z', '#5a5e58')
+            + c(346, 140, 26, '#2a2d2a') + c(414, 140, 26, '#2a2d2a') + c(346, 140, 19, '#0d1012') + c(414, 140, 19, '#0d1012')
+            + c(340, 134, 5, '#5a6a70') + c(408, 134, 5, '#5a6a70')
+            + c(380, 222, 30, '#4a4e48') + c(380, 222, 22, '#3a3d38') + ''.join(c(380 + dx, 222 + dy, 3, '#1a1c1a') for dx, dy in ((-8, -8), (8, -8), (-8, 8), (8, 8), (0, 0)))
+            + st('M310 110 C330 96 350 92 366 94', '#8a8e88', 3))
+    return frame('#0a0a0d', body, '#8a8e88')
+
+
 def scp_427():
     # Small spherical locket of ornately carved polished silver; open, a
     # small glowing orb at its centre. Beside it, the exposure log.
@@ -261,6 +294,6 @@ def scene(key):
     return frame(bg, ''.join(put(*it) for it in items))
 
 
-ART = {'events/scp_1048': scp_1048, 'events/scp_261': scp_261, 'events/scp_178': scp_178, 'events/scp_005': scp_005, 'events/scp_1025': scp_1025, 'events/scp_330': scp_330, 'events/scp_427': scp_427, 'events/scp_012': scp_012, 'events/scp_999': scp_999, 'events/scp_131': scp_131, 'events/scp_035': scp_035, 'events/scp_294': scp_294, 'events/scp_500': scp_500, 'events/scp_914': scp_914}
+ART = {'events/scp_079': scp_079, 'events/scp_1499': scp_1499, 'events/scp_1048': scp_1048, 'events/scp_261': scp_261, 'events/scp_178': scp_178, 'events/scp_005': scp_005, 'events/scp_1025': scp_1025, 'events/scp_330': scp_330, 'events/scp_427': scp_427, 'events/scp_012': scp_012, 'events/scp_999': scp_999, 'events/scp_131': scp_131, 'events/scp_035': scp_035, 'events/scp_294': scp_294, 'events/scp_500': scp_500, 'events/scp_914': scp_914}
 for _k in SCENES:
     ART['events/' + _k] = (lambda k=_k: scene(k))
