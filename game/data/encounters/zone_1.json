@@ -11,5 +11,6 @@
   {"id": "night_janitors", "zone": 1, "kind": "combat", "enemies": ["gnawed_janitor", "gnawed_janitor"]},
   {"id": "pa_system", "zone": 1, "kind": "combat", "enemies": ["pa_warden", "gnawed_janitor"]},
   {"id": "janitor_and_crawler", "zone": 1, "kind": "combat", "enemies": ["gnawed_janitor", "vent_crawler"]},
-  {"id": "scp_372", "zone": 1, "kind": "boss", "enemies": ["scp_372"]}
+  {"id": "scp_372", "zone": 1, "kind": "boss", "enemies": ["scp_372"]},
+  {"id": "scp_1048", "zone": 1, "kind": "elite", "enemies": ["scp_1048_a", "scp_1048_c"]}
 ]

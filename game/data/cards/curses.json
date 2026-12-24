@@ -10,5 +10,6 @@
   {"id": "phantom_pain", "type": "curse", "rarity": "special", "cost": 0, "keywords": ["unplayable"], "effects": [], "hand_effects": [{"type": "lose_hp", "amount": 2}]},
   {"id": "flesh_growth", "type": "curse", "rarity": "special", "cost": 0, "keywords": ["unplayable"], "effects": [], "hand_effects": [{"type": "lose_sanity", "amount": 4}]},
   {"id": "scar_tissue", "type": "curse", "rarity": "special", "cost": 0, "keywords": ["unplayable"], "effects": [], "hand_effects": [{"type": "lose_hp", "amount": 3}]},
-  {"id": "hypochondria", "type": "curse", "rarity": "special", "cost": 0, "keywords": ["unplayable"], "effects": [], "hand_effects": [{"type": "lose_hp", "amount": 1}, {"type": "lose_sanity", "amount": 2}]}
+  {"id": "hypochondria", "type": "curse", "rarity": "special", "cost": 0, "keywords": ["unplayable"], "effects": [], "hand_effects": [{"type": "lose_hp", "amount": 1}, {"type": "lose_sanity", "amount": 2}]},
+  {"id": "ear_growth", "type": "curse", "rarity": "special", "cost": 0, "keywords": ["unplayable"], "effects": [], "hand_effects": [{"type": "lose_hp", "amount": 2}]}
 ]

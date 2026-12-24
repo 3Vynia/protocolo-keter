@@ -360,3 +360,59 @@ FIG['scp_372'] = (bg('flower', '#141a16'), shadow(60)
     + f'<path d="M34 214 C22 222 14 236 18 250" stroke="{_PJ_S}" stroke-width="7" fill="none" stroke-linecap="round"></path>'
     + ''.join(f'<path d="M{x} {y} l18 0" stroke="#d8e4d0" stroke-width="2" opacity=".35" stroke-linecap="round"></path>' for x, y in ((150, 40), (24, 190), (196, 80), (60, 236)))
     + '</g>')
+
+# SCP-1048-A: a bear the size of a teddy bear made entirely of human ears,
+# shrieking. Drawn as a bear silhouette packed with ear shapes.
+_EAR, _EAR_S, _EAR_D = '#e0a892', '#c4846e', '#8e5444'
+
+
+def _ear(x, y, s=1.0, flip=False):
+    k = -1 if flip else 1
+    return (f'<path d="M{x} {y} c{8 * s * k} {-14 * s} {22 * s * k} {-8 * s} {18 * s * k} {6 * s} '
+            f'c{-2 * s * k} {8 * s} {-10 * s * k} {8 * s} {-10 * s * k} {16 * s} c0 {6 * s} {-8 * s * k} {8 * s} {-10 * s * k} {2 * s} Z" '
+            f'fill="{_EAR}" stroke="{_EAR_D}" stroke-width="2"></path>'
+            f'<path d="M{x + 5 * s * k} {y - 1 * s} c{4 * s * k} {-6 * s} {10 * s * k} {-3 * s} {8 * s * k} {3 * s}" '
+            f'stroke="{_EAR_S}" stroke-width="2.5" fill="none" stroke-linecap="round"></path>')
+
+
+FIG['scp_1048_a'] = (bg('cookie', '#1c1214'), shadow(56)
+    + '<g class="breathe">'
+    + f'<ellipse cx="120" cy="190" rx="58" ry="52" fill="{_EAR_S}"></ellipse>'
+    + f'<circle cx="120" cy="112" r="46" fill="{_EAR_S}"></circle>'
+    + f'<circle cx="80" cy="74" r="20" fill="{_EAR_S}"></circle><circle cx="160" cy="74" r="20" fill="{_EAR_S}"></circle>'
+    + f'<ellipse cx="74" cy="172" rx="16" ry="26" fill="{_EAR_S}" transform="rotate(30 74 172)"></ellipse>'
+    + f'<ellipse cx="166" cy="172" rx="16" ry="26" fill="{_EAR_S}" transform="rotate(-30 166 172)"></ellipse>'
+    + f'<ellipse cx="94" cy="236" rx="18" ry="14" fill="{_EAR_S}"></ellipse><ellipse cx="146" cy="236" rx="18" ry="14" fill="{_EAR_S}"></ellipse>'
+    + ''.join(_ear(x, y, s, f) for x, y, s, f in (
+        (74, 70, 1.1, False), (154, 70, 1.1, True), (92, 96, .9, False), (138, 96, .9, True),
+        (100, 150, 1.0, False), (130, 160, 1.0, True), (88, 186, 1.1, False), (146, 190, 1.0, True),
+        (112, 208, .9, False), (66, 166, .8, False), (172, 166, .8, True), (86, 232, .8, False), (150, 232, .8, True)))
+    + '<ellipse cx="120" cy="124" rx="16" ry="20" fill="#2a0e10"></ellipse>'
+    + '<ellipse cx="120" cy="130" rx="9" ry="10" fill="#5a1418"></ellipse>'
+    + '<circle cx="104" cy="104" r="4" fill="#0d0607"></circle><circle cx="136" cy="104" r="4" fill="#0d0607"></circle>'
+    + ''.join(f'<path d="M{x} {y} q{dx} {dy} {dx * 2} 0" stroke="#f1dedc" stroke-width="2.5" fill="none" opacity=".5" stroke-linecap="round"></path>'
+              for x, y, dx, dy in ((150, 116, 10, -8), (156, 132, 12, -6), (70, 116, -10, -8), (64, 132, -12, -6)))
+    + drip(112, 140, 16) + drip(128, 142, 10)
+    + '</g>')
+
+# SCP-1048-C: a bear the size of a teddy bear built from rusted scraps of metal.
+_RUST, _RUST_S, _RUST_D = '#a65a32', '#7e4024', '#4e2614'
+FIG['scp_1048_c'] = (bg('clover', '#14100e'), shadow(56)
+    + '<g class="breathe">'
+    + f'<path d="M66 150 L92 138 L150 140 L176 156 L170 226 L140 240 L96 238 L70 222 Z" fill="{_RUST_S}"></path>'
+    + f'<path d="M80 154 L120 146 L118 196 L78 204 Z" fill="{_RUST}"></path>'
+    + f'<path d="M124 150 L164 162 L160 214 L122 206 Z" fill="#8e6a52"></path>'
+    + f'<path d="M84 236 L114 236 L112 254 L80 254 Z" fill="{_RUST_S}"></path><path d="M126 236 L158 236 L162 254 L128 254 Z" fill="{_RUST}"></path>'
+    + f'<path d="M84 210 L156 216 L150 234 L92 232 Z" fill="{_RUST_D}"></path>'
+    + f'<path d="M78 70 L162 66 L170 128 L120 140 L72 130 Z" fill="{_RUST}"></path>'
+    + f'<path d="M78 70 L120 68 L118 104 L76 100 Z" fill="#c07040"></path>'
+    + f'<path d="M66 52 L94 48 L96 76 L70 80 Z" fill="{_RUST_S}"></path><path d="M146 46 L174 52 L170 80 L144 76 Z" fill="#8e6a52"></path>'
+    + f'<path d="M52 160 L72 150 L64 206 L46 200 Z" fill="{_RUST}"></path><path d="M188 160 L170 150 L176 206 L194 200 Z" fill="{_RUST_S}"></path>'
+    + ''.join(f'<path d="M{x} {y} l6 10 l6 -10" stroke="#d8d2c8" stroke-width="2.5" fill="none" stroke-linejoin="round"></path>' for x, y in ((46, 204), (54, 204), (176, 204), (184, 204)))
+    + '<rect x="96" y="92" width="14" height="10" rx="2" fill="#0d0907"></rect><rect x="130" y="90" width="14" height="10" rx="2" fill="#e8c349"></rect>'
+    + '<path d="M100 116 L140 114 L136 124 L104 126 Z" fill="#0d0907"></path>'
+    + ''.join(f'<path d="M{x} 116 l3 8 l3 -8" fill="#d8d2c8"></path>' for x in (106, 114, 122, 130))
+    + ''.join(f'<circle cx="{x}" cy="{y}" r="2.6" fill="#d8b890"></circle>' for x, y in ((84, 76), (114, 74), (82, 96), (84, 160), (114, 152), (84, 198), (128, 156), (158, 166), (154, 208), (98, 226), (146, 228)))
+    + ''.join(f'<path d="M{x} {y} l{a} {b}" stroke="{_RUST_D}" stroke-width="2" stroke-linecap="round"></path>' for x, y, a, b in ((96, 170, 14, 6), (136, 180, 10, 10), (90, 120, 8, -4), (150, 100, 6, 8)))
+    + drip(90, 200, 14) + drip(150, 222, 12)
+    + '</g>')
