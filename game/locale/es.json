@@ -825,6 +825,7 @@
   "library.first": "Archivo de",
   "library.locked": "Aún no desbloqueada: consíguela con acreditación.",
   "library.madness": "Locura",
+  "library.relics": "Reliquias",
   "library.second": "cartas",
   "library.shared": "Compartidas",
   "library.upgraded": "Mejoradas",
@@ -942,6 +943,9 @@
   "relic.thermos.text": "Recupera {gain_sanity} de cordura tras cada victoria.",
   "relic.tourniquet.name": "Torniquete",
   "relic.tourniquet.text": "Cada vez que pierdes vida por una carta, ganas {block} de bloqueo.",
+
+  "relics.first": "Archivo de",
+  "relics.second": "reliquias",
 
   "rest.heal": "Dormir: recuperas {hp} de vida y {sanity} de cordura",
   "rest.purge": "Olvidar: quitas una carta del mazo",

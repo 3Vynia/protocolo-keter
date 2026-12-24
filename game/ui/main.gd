@@ -122,6 +122,7 @@ func _show_archive() -> void:
 	archive.setup(_data, profile)
 	archive.done.connect(show_title)
 	archive.to_cards.connect(_show_card_library)
+	archive.to_relics.connect(_show_relic_library)
 
 
 func _show_card_library() -> void:
@@ -129,6 +130,16 @@ func _show_card_library() -> void:
 	_replace(library)
 	library.setup(_data, profile)
 	library.done.connect(show_title)
+	library.to_anomalies.connect(_show_archive)
+	library.to_relics.connect(_show_relic_library)
+
+
+func _show_relic_library() -> void:
+	var library: RelicLibraryScreen = RelicLibraryScreen.new()
+	_replace(library)
+	library.setup(_data, profile)
+	library.done.connect(show_title)
+	library.to_cards.connect(_show_card_library)
 	library.to_anomalies.connect(_show_archive)
 
 

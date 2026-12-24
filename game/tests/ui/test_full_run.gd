@@ -214,3 +214,19 @@ func test_card_library() -> void:
 	await _press(library.filters["field_agent"])
 	check(library.views.any(func(view: CardView) -> bool: return view.def.is_upgraded), "upgraded versions are shown")
 	await _close()
+
+
+func test_relic_library() -> void:
+	await _open()
+	_main._show_archive()
+	await _frames()
+	await _press((_main.screen as ArchiveScreen).find_child("Relics", true, false) as Button)
+	var relics: RelicLibraryScreen = _main.screen as RelicLibraryScreen
+	check(relics != null, "the archive opens the relic library")
+	check_eq(relics.shown.size(), _main._data.relics.size(), "all relics are shown")
+	await _press(relics.filters["rare"])
+	check(not relics.shown.is_empty(), "there are rare relics")
+	check(relics.shown.all(func(id: String) -> bool: return _main._data.relics[id].rarity == "rare"), "the filter shows only rare relics")
+	await _press(relics.find_child("Cards", true, false) as Button)
+	check(_main.screen is CardLibraryScreen, "the relic library opens the card library")
+	await _close()

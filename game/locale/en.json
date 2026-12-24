@@ -825,6 +825,7 @@
   "library.first": "Card",
   "library.locked": "Not unlocked yet: unlock it with clearance.",
   "library.madness": "Madness",
+  "library.relics": "Relics",
   "library.second": "archive",
   "library.shared": "Shared",
   "library.upgraded": "Upgraded",
@@ -942,6 +943,9 @@
   "relic.thermos.text": "Recover {gain_sanity} Sanity after each victory.",
   "relic.tourniquet.name": "Tourniquet",
   "relic.tourniquet.text": "Whenever you lose HP from a card, gain {block} Block.",
+
+  "relics.first": "Relic",
+  "relics.second": "archive",
 
   "rest.heal": "Sleep: recover {hp} HP and {sanity} Sanity",
   "rest.purge": "Forget: remove a card from your deck",

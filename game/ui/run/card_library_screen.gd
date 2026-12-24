@@ -4,6 +4,7 @@ extends Screen
 ## are shown dimmed with a padlock; "Upgraded" shows their improved version.
 
 signal to_anomalies
+signal to_relics
 
 ## Filter pills, by filter id.
 var filters: Dictionary[String, Button] = {}
@@ -23,8 +24,15 @@ func setup(data: GameData, profile: Profile = null) -> void:
 	build("map", 0.88)
 	var switch: Button = UiKit.shaped_button(Localization.text("library.anomalies"), func() -> void: to_anomalies.emit(),
 			UiKit.CONTAINER_HIGH, UiKit.TEXT, [999, 999, 999, 999], 44)
+	switch.name = "Anomalies"
+	var relics: Button = UiKit.shaped_button(Localization.text("library.relics"), func() -> void: to_relics.emit(),
+			UiKit.CONTAINER_HIGH, UiKit.TEXT, [999, 999, 999, 999], 44)
+	relics.name = "Relics"
+	var switches: HBoxContainer = row(8)
+	switches.add_child(switch)
+	switches.add_child(relics)
 	content.add_child(UiKit.page_header(Localization.text("library.first"), Localization.text("library.second"),
-			func() -> void: done.emit(), switch))
+			func() -> void: done.emit(), switches))
 	var bar: HFlowContainer = HFlowContainer.new()
 	bar.add_theme_constant_override("h_separation", 8)
 	bar.add_theme_constant_override("v_separation", 8)

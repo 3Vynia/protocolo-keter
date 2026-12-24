@@ -4,6 +4,7 @@ extends Screen
 ## illustration and story of the chosen one.
 
 signal to_cards
+signal to_relics
 
 var _portrait: Control
 var _detail: HBoxContainer
@@ -19,8 +20,14 @@ func setup(data: GameData, profile: Profile = null) -> void:
 	var switch: Button = UiKit.shaped_button(Localization.text("library.cards"), func() -> void: to_cards.emit(),
 			UiKit.CONTAINER_HIGH, UiKit.TEXT, [999, 999, 999, 999], 44)
 	switch.name = "Cards"
+	var relics: Button = UiKit.shaped_button(Localization.text("library.relics"), func() -> void: to_relics.emit(),
+			UiKit.CONTAINER_HIGH, UiKit.TEXT, [999, 999, 999, 999], 44)
+	relics.name = "Relics"
+	var switches: HBoxContainer = row(8)
+	switches.add_child(switch)
+	switches.add_child(relics)
 	content.add_child(UiKit.page_header(Localization.text("archive.first"), Localization.text("archive.second"),
-			func() -> void: done.emit(), switch))
+			func() -> void: done.emit(), switches))
 	var body: HBoxContainer = row(16)
 	body.alignment = BoxContainer.ALIGNMENT_BEGIN
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
