@@ -1,0 +1,17 @@
+# Changelog
+
+## 1.0.0 (2026-12-23)
+
+First public release.
+
+- Three zones (Safe, Euclid, Keter) with branching maps, elites and bosses.
+- Four characters: Field Agent, Researcher, Class-D and Technician.
+- 121 cards, 23 enemies, 30 events and 22 relics.
+- SCP-173, 049, 049-2, 096, 106, 682 and 939 as enemies, and SCP-035, 294, 500 and 914 as events, with mechanics taken from their articles.
+- Sanity, Breach and Containment systems.
+- Automatic saving, clearance and unlocks between runs, and run history.
+- Flat Material Expressive art and interface, with animated title screen, map, shop, rewards, rest and events.
+- Screens adapt to any window size and shape.
+- English and Spanish.
+- Accessibility options: text size, colour-blind colours, reduced motion, animation speed, separate volumes and keyboard control.
+- Builds for web, Windows, Linux and macOS.

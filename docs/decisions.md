@@ -1,0 +1,220 @@
+# Decisions
+
+## Phase 1
+
+- **`data` and `tests` inside `game/`.** Godot only reads and exports what sits
+  under `project.godot`. Symbolic links break easily on Windows.
+- **JSON for content.** It reviews well in git, is validated by the tests and can
+  be edited without opening Godot.
+- **Dual licence.** MIT for the code and CC BY-SA 3.0 for the content, which
+  derives from the SCP Foundation Wiki.
+- **Compatibility renderer.** It is the right one for the web export.
+- **Own test runner.** It avoids a third-party addon. It also fails if a test
+  checks nothing or if Godot logs an error.
+- **Strict typing.** Untyped declarations and unsafe accesses are compile errors.
+- **Text seed and independent streams.** Each system (map, shuffling, rewards)
+  derives its own generator, so adding a roll to one does not change the others.
+  `randi()` and `Array.shuffle()` are never used in the logic.
+- **Texts by key.** The data holds no visible text: the key comes from the id
+  (`card.<id>.name`) and the numbers come from the effects.
+- **SCP-173 with its own design.** The original photo of the sculpture is not
+  covered by the wiki's licence, so it is neither used nor imitated.
+
+## Phase 2
+
+- **English and Spanish from the start.** Both languages are always complete. The
+  system language is used, or English if it is not available.
+- **Same effect vocabulary for cards and enemies.** `opponent` is the enemy chosen
+  for a card, and the player for an enemy.
+- **Statuses.** Poison takes health at the start of the turn, ignores Block and
+  loses a stack. Vulnerable (+50 %) and Weak (−25 %) lose a stack each round.
+  Damage rounds down. Strength is added, since powers need it.
+- **Statuses an enemy applies do not expire in that same round.** Otherwise a
+  single stack of Vulnerable would vanish before taking effect.
+- **Block expires** at the start of its owner's next turn.
+- **Maximum hand of 10 cards.** Nothing is drawn while the hand is full.
+- **The intent is computed from the effects** and shows the real damage, with
+  statuses already applied, so it never contradicts the combat.
+- **The combat emits events** (`event_emitted`) and knows nothing about the UI.
+
+## Phase 3
+
+- **Drag or click.** Besides dragging, a card can be clicked and then its target.
+  This works on touch screens and for anyone who cannot drag.
+- **With a single living enemy there is no need to aim.** Dropping the card
+  outside the hand is enough.
+- **The screen is built in code** while the art is provisional. All external art
+  comes in through `UiKit.art()`.
+- **Cards show damage already modified** by the player's statuses. The target's
+  statuses are not included, because it has not been chosen yet.
+- **UI tests use real mouse events** and check that nothing falls outside the
+  window.
+
+## Phase 4
+
+- **Sanity from 0 to 100.** The madness level is the number of thresholds reached
+  (75, 50, 25 and 0). Each time one is crossed downwards, a Madness card of that
+  level enters the deck and stays for the rest of the run.
+- **Altered intents.** From 75 the text changes, from 50 the damage number is
+  hidden and from 25 the intent may be false (half the time). The enemy always
+  does what it was really going to do.
+- **Altered cards.** A card can define `insane`, with other effects and other text
+  from a given madness level.
+- **Breach.** It rises by 1 at the end of each round. At 8 it empties, applies a
+  random breach and brings reinforcements, up to 4 enemies in the room.
+  Reinforcements announce their intent and do not act until the next round.
+- **Containment.** A bar separate from health. At 0 the anomaly stops being an
+  enemy and helps for a few turns. Containing the last one wins the combat.
+- **Allies take no damage.** They only act, at the end of your turn.
+- **`hand_effects`.** Effects that apply if the card is still in hand at the end
+  of the turn. Madness cards use them, and later curses.
+
+## Phase 5
+
+- **Each zone has 3 floors of 3 rooms** and a boss, with 2 to 4 branching paths.
+  There is always at least one shop and one elite, and a rest before the boss.
+- **Each room has its own randomness**, derived from the seed and its position.
+  What you do in one room does not change the others.
+- **Supplies** are the run's currency. Containing anomalies gives 15 extra.
+- **Rest: a single action.** Heal (30 % of health and 10 Sanity), upgrade or purge.
+- **Madness also enters the deck outside combat**, if an event crosses a threshold.
+- **Events can kill.** Known numbers appear on the choice; if the outcome depends
+  on chance, the choice says so.
+- **SCP-173.** It does not act if you end the turn with Energy to watch it. It
+  costs 1, plus 1 more for each turn in a row. When you cannot pay, you blink and
+  it attacks. The Energy is not spent: keeping it is enough.
+- **A zone exists if it has a boss.** Adding the next one only needs data.
+- **Own art and sound from phase 5**, instead of rectangles. They are generated by
+  `tools/art/`, so they can be adjusted by changing the code.
+- **The combat resolves at once and is animated afterwards.** The engine keeps its
+  events and the screen replays them in order. Without animations the result is
+  identical.
+- **Madness distortion must never stop the edge texts from being read.**
+- **Minors are never depicted**, not even as silhouettes.
+
+## Phase 6
+
+- **Each SCP's mechanics come from its article.** 049 raises the fallen; 096 does
+  nothing until you attack it, because aiming means looking at it; 682 adapts to
+  the last card that wounded it; 914 refines one of your cards.
+- **Anything not taken from an article is presented as the game's own fiction**
+  (the common enemies, the Site Directorate, the events) and uses no SCP numbers.
+- **New statuses:** Regeneration, Resolve (more Block), Thorns and Fortify (Block
+  at the end of the turn). Some damage scales with madness, Block or allies, so
+  losing Sanity can also be a strategy.
+- **Enemies can call reinforcements, raise corpses and put cards** into your
+  discard pile. Those cards only last for the combat.
+- **Rewards per zone.** Bosses only give rare cards and elites give no commons. In
+  zones 2 and 3 cards may come upgraded (30 % and 60 %).
+- **Going down a zone** restores 70 % of the health lost and 25 Sanity.
+- **The agent starts with the Field Rations**, which heal 4 after each victory.
+- **Events say what you gained or lost**, naming the specific card or relic.
+- **Balance.** An automatic player that scores each play, without planning, wins
+  about 9 % of runs: it nearly always reaches SCP-173, and one time in three
+  SCP-682. A person should win quite a lot more.
+
+## Phase 7
+
+- **The game saves on reaching each run screen**, not in the middle of a combat.
+  If the game is closed during a combat, that combat starts again identically,
+  with the same seed: closing cannot change a result.
+- **The save only holds decisions and state.** The map and the randomness are
+  rebuilt from the seed; the exact point of the room's randomness is also saved.
+- **A damaged file never stops play.** An unreadable run is discarded and an
+  unreadable profile starts from scratch.
+- **Starting a new descent with another in progress abandons it**, and it counts
+  in the history with the clearance it had earned.
+- **Clearance:** 4 per room, 20 per elite, 50 per boss, 8 per contained anomaly and
+  100 for closing the gate. A descent that reaches zone 2 gives about 80-100.
+- **Unlocks never make you stronger by themselves**: they are characters, and cards
+  and relics that can start appearing. There are no permanent health or damage
+  upgrades, so the balance is the same in the first run as in the hundredth.
+- **The characters:**
+  - Researcher: pays Sanity for strong cards and gains from madness; starts with a
+    journal that draws and recovers Sanity when receiving Madness.
+  - Class-D: less health, cards that cost health and scale with what is missing;
+    their tattoo gives Strength each time they hurt themselves.
+  - Technician: turrets that fire on their own and cards that grow with the Breach;
+    their makeshift fix turns a Breach overflow into a blast in their favour.
+- **Shared cards.** Twelve of the agent's cards are Foundation equipment and can be
+  offered to anyone; the rest belong to each character.
+- **Starting relics are never found** during a run.
+- **The Lavender Sachet** comes from the SCP-049 article, which notes that lavender
+  calms it.
+- **Balance:** with the same automatic player, characters win between 4 % and 10 %.
+- **The anomaly archive** only shows enemies that have already been encountered.
+
+## Phase 8
+
+- **Options are saved in the profile** and apply at once. On closing them the
+  screen is rebuilt so it takes the new language and text size; a combat in
+  progress is not rebuilt, so it is not repeated.
+- **Text size:** normal, large (115 %) and very large (130 %). Screens scroll if
+  large text does not fit, instead of clipping.
+- **Colour-blind palette:** red becomes orange and green becomes blue, which can be
+  told apart in the most common forms of colour blindness. Also, everything with a
+  colour also has an icon or text, so nothing depends on colour alone.
+- **Reduce motion and flashes:** no shaking, soft flashes, madness ripples much
+  less and SCP-173's blink is a fade instead of eyelids.
+- **Combat speed:** normal, fast (×1.7) and very fast (×3).
+- **Keyboard in combat:** 1-9 picks a card and then its target; a card with no
+  target is played by pressing its number again. Enter or E ends the turn and Esc
+  cancels or opens the options. Each card shows its number.
+- **Sound has two volumes** (effects and ambience) instead of the earlier switch.
+
+## Phase 9
+
+- **Four exports:** web, Windows (x86_64), Linux (x86_64) and macOS (universal).
+  The desktop ones are a single executable with the data inside.
+- **The web build uses no threads**, so it works on itch.io without setting
+  headers. The run is saved in the browser.
+- **macOS is signed only locally and not notarised**: notarising requires an Apple
+  developer account. How to open it the first time is explained.
+- **Exports exclude the tests and `assets/external/`**, so third-party art is never
+  distributed even if it is in the local copy.
+- **Every zip carries LICENSE, LICENSE-CONTENT and CREDITS.md**, as CC BY-SA requires.
+- **Own icon:** the eye in the triangle over a containment door.
+- **Tested:** the Linux build starts without errors and the web build loads, plays
+  with mouse and keyboard and continues the run after reloading the page.
+
+## Art style: Material Expressive (December 2026)
+
+- Several directions were compared in a mockup (clay figures, an SCP terminal, flat
+  vector and Material Expressive). Material Expressive was chosen for everything:
+  UI, characters, items and the title screen.
+- **UI:** a dark tonal scheme (surface `#1a1110`, containers `#271d1c` and
+  `#3d3231`, primary `#ffb4a9`). Buttons are pills without outlines that turn into
+  rounded rectangles on hover; the main button uses the primary colour. Panels have
+  large corners. There is no focus ring: with mouse or keyboard the chosen button
+  grows and lights up.
+- **Cards:** tonal colour per type, the cost in a cookie shape that turns, type and
+  rarity pills; on hover they spring up, tilt and change shape. Each illustration is
+  a motif from a shared library (`tools/art/flat_icons.py`) over a background shape
+  that changes with the card.
+- **Figures:** characters and enemies built from the UI's shapes, two tones per
+  colour and a background shape (cookie, clover, flower) behind them. The gore stays,
+  in flat shapes: blood, stitches, teeth and wounds. SCPs only carry what their
+  article describes; details are in CREDITS.md.
+- **Scenes:** a tunnel of rounded frames receding into the distance. Signs use codes
+  and symbols (MED-4, SCP-096, HCl) rather than words, because the game is
+  multilingual.
+- **Title screen:** the menu in a rounded panel on the left and the Guardian in a
+  rounded frame on the right, with "Breach in progress", "Site-19" and the SCP-001
+  credit.
+- **Tall windows:** the combat field grows (ZoomBox) to use the height.
+- **Font:** the engine's own; headlines use an emboldened variant. No third-party
+  fonts are bundled.
+
+## Extensible languages (December 2026)
+
+- Each language describes itself with `language.name` and `language.direction`, so
+  adding one only means creating its JSON (see `docs/languages.md`).
+- Fonts placed in `game/assets/fonts/` are used automatically as fallbacks for
+  scripts the game font lacks. The folder is empty while only English and Spanish
+  ship.
+- Right-to-left languages only change the text direction; the screen layout is not
+  mirrored.
+- The language selector is a row of pills that wraps, so it works for any number of
+  languages.
+- English is the reference for every translation, and the whole repository (code,
+  comments, docs) is in English. Only the game texts are multilingual.

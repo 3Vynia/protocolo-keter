@@ -1,0 +1,281 @@
+class_name Main
+extends Control
+## Game start-up: loads the data and shows the right screen.
+##
+## Options after "--": --seed=TEXT fixes the seed and --lang=en the language.
+
+const SEED_ARG: String = "--seed="
+const LANG_ARG: String = "--lang="
+const SEED_CHARS: String = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+
+## Folder for the profile and the saved run. Tests use another one so they
+## never touch the player's.
+static var data_dir: String = "user://"
+
+var profile: Profile
+
+var run: Run
+var screen: Control
+## Last zone whose entrance has been counted.
+var _zone_told: int = 0
+var _data: GameData
+
+
+func _ready() -> void:
+	var errors: Array[String] = []
+	profile = Profile.open(data_dir.path_join("profile.json"))
+	var language: String = _arg_value(LANG_ARG)
+	Localization.setup(errors, profile.language if language.is_empty() else language)
+	Fx.muted = profile.muted
+	Settings.load_from(profile)
+	_data = GameData.load_all(errors)
+	if not errors.is_empty():
+		_show_errors(errors)
+		return
+	add_child(Fx.new())
+	Settings.apply()
+	show_title()
+
+
+func show_title() -> void:
+	run = null
+	Fx.clear_signal()
+	Fx.set_madness(0)
+	var title: TitleScreen = TitleScreen.new()
+	_replace(title)
+	title.setup(RunSave.exists(save_path()))
+	title.start_pressed.connect(_show_characters)
+	title.continue_pressed.connect(continue_run)
+	title.records_pressed.connect(_show_records)
+	title.archive_pressed.connect(_show_archive)
+	title.language_changed.connect(_on_settings_changed)
+	title.options_pressed.connect(open_options)
+
+
+func save_path() -> String:
+	return data_dir.path_join("run.json")
+
+
+func _on_settings_changed() -> void:
+	profile.language = Localization.choose(TranslationServer.get_locale())
+	profile.muted = Fx.muted
+	profile.save()
+	show_title()
+
+
+func _show_characters() -> void:
+	var select: CharacterScreen = CharacterScreen.new()
+	_replace(select)
+	select.setup(_data, profile)
+	select.chosen.connect(_on_character_chosen)
+	select.done.connect(show_title)
+
+
+func _show_records() -> void:
+	var records: RecordsScreen = RecordsScreen.new()
+	_replace(records)
+	records.setup(_data, profile)
+	records.done.connect(show_title)
+
+
+## Continues the saved run. If it cannot be read, goes back to the title screen.
+func continue_run() -> void:
+	run = RunSave.read(_data, save_path())
+	if run == null:
+		RunSave.delete(save_path())
+		show_title()
+		return
+	_zone_told = run.zone
+	_show_phase()
+
+
+## Whatever is in progress counts as abandoned: it goes into the history.
+func _abandon_saved_run() -> void:
+	var saved: Run = RunSave.read(_data, save_path())
+	if saved != null:
+		saved.phase = Run.Phase.LOST
+		profile.record(saved)
+	RunSave.delete(save_path())
+
+
+func _show_archive() -> void:
+	var archive: ArchiveScreen = ArchiveScreen.new()
+	_replace(archive)
+	archive.setup(_data, profile)
+	archive.done.connect(show_title)
+
+
+func _on_character_chosen(character_id: String) -> void:
+	var seed_text: String = _arg_value(SEED_ARG)
+	start_run(_random_seed() if seed_text.is_empty() else seed_text, character_id)
+
+
+func start_run(seed_text: String, character_id: String = "field_agent") -> void:
+	Fx.clear_signal()
+	_abandon_saved_run()
+	run = Run.new(_data, character_id, seed_text, profile.locked_ids(_data))
+	_zone_told = 1
+	_tell("intro", "title", _tell.bind("zone_1", "zone_1", _show_phase))
+
+
+## Shows a story and then calls next.
+func _tell(id: String, scene: String, next: Callable) -> void:
+	var story: StoryScreen = StoryScreen.new()
+	_replace(story)
+	story.setup(id, scene)
+	story.done.connect(func() -> void: next.call())
+
+
+## Screen for the current phase of the run.
+func _show_phase() -> void:
+	_autosave()
+	if run.phase == Run.Phase.MAP and run.zone != _zone_told:
+		_zone_told = run.zone
+		# Going down: the screen fades in from black with a dull thud.
+		Fx.flash(Color.BLACK, 1.0, 1.4)
+		Fx.sound("breach", -10.0)
+		_tell("zone_%d" % run.zone, "zone_%d" % run.zone, _show_phase)
+		return
+	match run.phase:
+		Run.Phase.MAP:
+			var map: MapScreen = MapScreen.new()
+			_replace(map)
+			map.setup(run)
+			map.done.connect(_on_room_entered)
+		Run.Phase.COMBAT:
+			_show_combat()
+		Run.Phase.REWARD:
+			var reward: RewardScreen = RewardScreen.new()
+			_replace(reward)
+			reward.setup(run)
+			reward.done.connect(_show_phase)
+		Run.Phase.EVENT:
+			var event: EventScreen = EventScreen.new()
+			_replace(event)
+			event.setup(run)
+			event.done.connect(_show_phase)
+		Run.Phase.SHOP:
+			var shop: ShopScreen = ShopScreen.new()
+			_replace(shop)
+			shop.setup(run)
+			shop.done.connect(_show_phase)
+		Run.Phase.REST:
+			var rest: RestScreen = RestScreen.new()
+			_replace(rest)
+			rest.setup(run)
+			rest.done.connect(_show_phase)
+		Run.Phase.WON:
+			_tell("victory", "title", _show_end)
+		Run.Phase.LOST:
+			_tell("defeat", "title", _show_end)
+
+
+func _on_room_entered() -> void:
+	# Bosses and SCPs that introduce themselves have their own story.
+	if run.phase == Run.Phase.COMBAT \
+			and not StoryScreen.pages_of("boss_" + run.encounter.id).is_empty():
+		_tell("boss_" + run.encounter.id, _combat_scene(), _show_phase)
+	else:
+		_show_phase()
+
+
+## SCPs that have their own cell fight in it; the rest, in the zone's corridor.
+func _combat_scene() -> String:
+	var arena: String = "arena_" + run.encounter.id
+	return arena if UiKit.texture("scenes", arena) != null else "zone_%d" % run.zone
+
+
+func _show_combat() -> void:
+	var combat: Combat = run.make_combat()
+	# Now we know who they face: it is recorded in the archive.
+	_autosave()
+	var combat_screen: CombatScreen = CombatScreen.new()
+	_replace(combat_screen)
+	combat_screen.setup(combat, _data, run.character,
+			Localization.text("seed.label", {"seed": run.rng.seed_text}), _combat_scene())
+	combat_screen.finished.connect(func(_won: bool) -> void:
+		run.finish_combat(combat)
+		_show_phase())
+
+
+## Saves on reaching each run screen, so coming back continues from the
+## same point. When it ends, the run is recorded in the profile and deleted.
+func _autosave() -> void:
+	if run.phase in [Run.Phase.WON, Run.Phase.LOST]:
+		return
+	RunSave.write(run, save_path())
+	for enemy_id: String in run.enemies_seen:
+		if not profile.seen_enemies.has(enemy_id):
+			profile.seen_enemies.append(enemy_id)
+			profile.save()
+
+
+## Options over the current screen. On closing, the screen is rebuilt so the
+## texts take the new language and size; a combat carries on as it was.
+func open_options() -> OptionsOverlay:
+	var overlay: OptionsOverlay = OptionsOverlay.open(screen, profile)
+	overlay.closed.connect(func() -> void:
+		profile.save()
+		if run == null:
+			show_title()
+		elif run.phase != Run.Phase.COMBAT:
+			_show_phase())
+	return overlay
+
+
+## Back to the title screen; the run stays saved.
+func leave_run() -> void:
+	show_title()
+
+
+func _show_end() -> void:
+	RunSave.delete(save_path())
+	var affordable_before: Array[UnlockDef] = _affordable()
+	var earned: int = profile.record(run)
+	var news: Array[String] = []
+	for unlock: UnlockDef in _affordable():
+		if not affordable_before.has(unlock):
+			news.append(Localization.text(unlock.name_key()))
+	var end: EndScreen = EndScreen.new()
+	_replace(end)
+	end.setup(run, earned, news)
+	end.done.connect(show_title)
+
+
+func _affordable() -> Array[UnlockDef]:
+	var result: Array[UnlockDef] = []
+	for unlock: UnlockDef in _data.unlocks.values():
+		if profile.can_unlock(unlock):
+			result.append(unlock)
+	return result
+
+
+func _replace(next: Control) -> void:
+	if screen != null:
+		screen.queue_free()
+	screen = next
+	add_child(next)
+
+
+func _show_errors(errors: Array[String]) -> void:
+	for message: String in errors:
+		push_error(message)
+	var message_label: Label = UiKit.label("%s:\n%s" % [
+		Localization.text("error.title"), "\n".join(errors)], 16, UiKit.BLOOD)
+	message_label.position = Vector2(24, 24)
+	add_child(message_label)
+
+
+func _arg_value(prefix: String) -> String:
+	for arg: String in OS.get_cmdline_user_args():
+		if arg.begins_with(prefix):
+			return arg.trim_prefix(prefix)
+	return ""
+
+
+## The only unseeded randomness that affects the run: picking the seed itself.
+func _random_seed() -> String:
+	var result: String = ""
+	for i: int in 8:
+		result += SEED_CHARS[randi() % SEED_CHARS.length()]
+	return result

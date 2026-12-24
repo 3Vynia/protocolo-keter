@@ -1,0 +1,13 @@
+[
+  {"id": "ward_round", "zone": 2, "kind": "combat", "enemies": ["hollow_nurse", "infected_guard"]},
+  {"id": "lone_host", "zone": 2, "kind": "combat", "enemies": ["spined_host"]},
+  {"id": "choir_practice", "zone": 2, "kind": "combat", "enemies": ["bone_choir", "bone_choir"]},
+  {"id": "host_and_crawler", "zone": 2, "kind": "combat", "enemies": ["spined_host", "vent_crawler"]},
+  {"id": "nurse_and_choir", "zone": 2, "kind": "combat", "enemies": ["hollow_nurse", "bone_choir"]},
+  {"id": "scp_096", "zone": 2, "kind": "elite", "enemies": ["scp_096", "deranged_subject"]},
+  {"id": "terminal_ward", "zone": 2, "kind": "elite", "enemies": ["spined_host", "hollow_nurse"]},
+  {"id": "scp_049", "zone": 2, "kind": "boss", "enemies": ["deranged_subject", "scp_049", "deranged_subject"]},
+  {"id": "scp_106", "zone": 2, "kind": "elite", "enemies": ["scp_106"]},
+  {"id": "hound_pack", "zone": 2, "kind": "combat", "enemies": ["suture_hound", "suture_hound"]},
+  {"id": "hound_and_nurse", "zone": 2, "kind": "combat", "enemies": ["suture_hound", "hollow_nurse"]}
+]

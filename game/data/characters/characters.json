@@ -1,0 +1,6 @@
+[
+  {"id": "field_agent", "max_hp": 75, "energy": 3, "starter_relic": "field_rations", "starter_deck": ["baton_strike", "baton_strike", "baton_strike", "baton_strike", "baton_strike", "take_cover", "take_cover", "take_cover", "take_cover", "breaching_shot"]},
+  {"id": "investigator", "max_hp": 70, "energy": 3, "starter_relic": "research_log", "starter_deck": ["scalpel", "scalpel", "scalpel", "scalpel", "step_back", "step_back", "step_back", "step_back", "forbidden_insight", "anatomy_lesson"]},
+  {"id": "d_class", "max_hp": 66, "energy": 3, "starter_relic": "prison_tattoo", "starter_deck": ["fist", "fist", "fist", "fist", "fist", "duck", "duck", "duck", "duck", "bleed_for_it"]},
+  {"id": "technician", "max_hp": 74, "energy": 3, "starter_relic": "jury_rig", "starter_deck": ["wrench", "wrench", "wrench", "wrench", "deploy_barrier", "deploy_barrier", "deploy_barrier", "deploy_barrier", "sentry_gun", "patch_job"]}
+]

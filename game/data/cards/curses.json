@@ -1,0 +1,9 @@
+[
+  {"id": "guilt", "type": "curse", "rarity": "special", "cost": 0, "keywords": ["unplayable"], "effects": [], "hand_effects": [{"type": "lose_sanity", "amount": 2}]},
+  {"id": "infected_bite", "type": "curse", "rarity": "special", "cost": 1, "keywords": ["exhaust"], "effects": [], "hand_effects": [{"type": "apply_status", "status": "poison", "amount": 2, "target": "self"}]},
+  {"id": "dead_weight", "type": "curse", "rarity": "special", "cost": 0, "keywords": ["unplayable"], "effects": []},
+  {"id": "brass_splinter", "type": "curse", "rarity": "special", "cost": 0, "keywords": ["unplayable"], "effects": [], "hand_effects": [{"type": "lose_hp", "amount": 2}]},
+  {"id": "static", "type": "curse", "rarity": "special", "cost": 0, "keywords": ["unplayable", "ethereal"], "effects": []},
+  {"id": "mimicked_voice", "type": "curse", "rarity": "special", "cost": 0, "keywords": ["unplayable", "ethereal"], "effects": [], "hand_effects": [{"type": "lose_sanity", "amount": 3}]},
+  {"id": "amnesia_haze", "type": "curse", "rarity": "special", "cost": 0, "keywords": ["unplayable", "ethereal"], "effects": []}
+]

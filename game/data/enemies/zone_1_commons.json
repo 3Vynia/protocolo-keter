@@ -1,0 +1,5 @@
+[
+  {"id": "vent_crawler", "hp": [19, 23], "containment": 8, "ally": {"turns": 3, "effects": [{"type": "apply_status", "status": "poison", "amount": 2, "target": "random_opponent"}]}, "pattern": {"type": "sequence", "moves": ["drop", "skitter", "bite"]}, "moves": {"drop": [{"type": "damage", "amount": 6}, {"type": "apply_status", "status": "weak", "amount": 1}], "skitter": [{"type": "block", "amount": 9}, {"type": "lose_sanity", "amount": 3}], "bite": [{"type": "damage", "amount": 4}, {"type": "apply_status", "status": "poison", "amount": 2}]}},
+  {"id": "gnawed_janitor", "hp": [18, 22], "pattern": {"type": "sequence", "moves": ["sweep", "gnaw"]}, "moves": {"sweep": [{"type": "damage", "amount": 5}, {"type": "block", "amount": 4}], "gnaw": [{"type": "damage", "amount": 3, "times": 2}]}},
+  {"id": "pa_warden", "hp": [28, 32], "pattern": {"type": "sequence", "moves": ["club", "announce", "feedback"]}, "moves": {"announce": [{"type": "lose_sanity", "amount": 5}, {"type": "raise_breach", "amount": 1}], "feedback": [{"type": "damage", "amount": 5}, {"type": "apply_status", "status": "weak", "amount": 2}], "club": [{"type": "damage", "amount": 11}]}}
+]

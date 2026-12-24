@@ -1,0 +1,47 @@
+[
+  {
+    "id": "infected_guard",
+    "hp": [30, 35],
+    "moves": {
+      "bite": [{ "type": "damage", "amount": 9 }],
+      "vomit": [
+        { "type": "damage", "amount": 5 },
+        { "type": "apply_status", "status": "poison", "amount": 2 }
+      ],
+      "harden": [{ "type": "block", "amount": 8 }]
+    },
+    "pattern": {
+      "type": "random",
+      "weights": { "bite": 50, "vomit": 30, "harden": 20 },
+      "max_repeat": 2
+    }
+  },
+  {
+    "id": "flesh_amalgam",
+    "containment": 12,
+    "ally": { "turns": 3, "effects": [{ "type": "damage", "amount": 7, "target": "random_opponent" }] },
+    "hp": [42, 47],
+    "moves": {
+      "absorb": [
+        { "type": "apply_status", "status": "strength", "amount": 2, "target": "self" },
+        { "type": "block", "amount": 6 },
+        { "type": "lose_sanity", "amount": 4 }
+      ],
+      "flail": [{ "type": "damage", "amount": 4, "times": 2 }],
+      "crush": [{ "type": "damage", "amount": 11 }]
+    },
+    "pattern": { "type": "sequence", "moves": ["absorb", "flail", "crush"] }
+  },
+  {
+    "id": "deranged_subject",
+    "hp": [15, 19],
+    "moves": {
+      "scream": [
+        { "type": "apply_status", "status": "vulnerable", "amount": 2 },
+        { "type": "lose_sanity", "amount": 6 }
+      ],
+      "scratch": [{ "type": "damage", "amount": 5 }]
+    },
+    "pattern": { "type": "sequence", "moves": ["scream", "scratch", "scratch"] }
+  }
+]

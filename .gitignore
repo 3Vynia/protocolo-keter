@@ -1,0 +1,17 @@
+# Godot
+.godot/
+*.translation
+export_credentials.cfg
+
+# Exportaciones
+/build/
+
+# Assets externos: nunca se suben (ver README)
+/game/assets/external/*
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/

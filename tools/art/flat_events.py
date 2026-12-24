@@ -1,0 +1,104 @@
+"""Flat event illustrations (760 × 340). The four SCPs follow their
+wiki files (see CREDITS.md); the rest are composed from the
+flat_icons motifs over a tonal background."""
+from flat_figures import blob
+from flat_icons import M, c, p, r, st
+
+W, H = 760, 340
+
+
+def frame(bg, body, glow='#ffffff'):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
+            f'<rect width="{W}" height="{H}" fill="{bg}"></rect>'
+            f'<path d="{blob(380, 170, 210, 9, 12)}" fill="{glow}" opacity=".06"></path>'
+            f'<path d="M0 270 C200 250 560 290 760 262 L760 340 L0 340 Z" fill="#000" opacity=".25"></path>{body}</svg>')
+
+
+def put(motif, x, y, s, a, b, rot=0):
+    return f'<g transform="translate({x} {y}) rotate({rot}) scale({s})">{M[motif](a, b)}</g>'
+
+
+def scp_035():
+    # White porcelain mask; a viscous liquid seeps from the eyes and mouth.
+    body = (p('M300 60 C300 30 460 30 460 60 L460 170 C460 250 420 290 380 290 C340 290 300 250 300 170 Z', '#f4f1ea')
+            + p('M380 30 C430 30 460 40 460 60 L460 170 C460 250 420 290 380 290 Z', '#d9d3c6')
+            + p('M320 120 C334 98 362 98 370 124 C352 134 334 134 320 120 Z', '#1a1110')
+            + p('M390 124 C398 98 426 98 440 120 C426 134 408 134 390 124 Z', '#1a1110')
+            + p('M336 200 C356 230 404 230 424 200 C404 214 356 214 336 200 Z', '#1a1110')
+            + ''.join(f'<rect x="{x}" y="{y}" width="9" height="{h}" rx="4.5" fill="#2a1a2a"></rect><circle cx="{x + 4.5}" cy="{y + h}" r="7" fill="#2a1a2a"></circle>'
+                      for x, y, h in ((338, 128, 70), (420, 128, 50), (364, 214, 60), (398, 214, 40)))
+            + r(250, 300, 260, 18, '#3d3231', 9))
+    return frame('#22181c', body, '#d6a3ff')
+
+
+def scp_294():
+    # An ordinary coffee machine with a keypad of letters.
+    body = (r(270, 30, 220, 280, '#7a8290', 24) + r(380, 30, 110, 280, '#626a78', 20)
+            + r(296, 60, 168, 54, '#1c2a24', 12) + st('M312 88 L360 88', '#8fd88a', 6)
+            + ''.join(r(300 + (i % 6) * 26, 132 + (i // 6) * 24, 20, 18, '#e8e4ef', 6) for i in range(24))
+            + r(330, 238, 100, 56, '#1a1110', 14) + r(362, 258, 36, 34, '#f4f1ea', 8) + p('M362 262 L398 262 L398 270 L362 270 Z', '#6e3a24')
+            + st('M378 236 C370 220 390 214 382 200', '#c9b8b4', 4))
+    return frame('#1d2026', body, '#ffe08b')
+
+
+def scp_500():
+    # Small plastic bottle with red pills.
+    body = (r(320, 80, 120, 180, '#f1dedc', 26) + r(380, 80, 60, 180, '#d8c2bf', 22)
+            + r(310, 54, 140, 40, '#ffb4a9', 16) + r(336, 140, 88, 50, '#fff', 12)
+            + r(350, 154, 60, 8, '#1a1110', 4) + r(350, 170, 40, 8, '#1a1110', 4)
+            + ''.join(r(x, y, 44, 20, '#e0362c', 10, rot) + r(x + 22, y, 22, 20, '#a8221a', 10, rot, x + 22, y + 10) for x, y, rot in ((470, 250, -20), (520, 270, 15), (230, 262, 30))))
+    return frame('#2a1414', body, '#ff8a7a')
+
+
+def scp_914():
+    # Huge clockwork mechanism: intake and output booths, the five-position
+    # dial (Rough, Coarse, 1:1, Fine, Very Fine) and the key that winds it.
+    body = (r(110, 70, 140, 220, '#8a6a44', 22) + r(130, 100, 100, 170, '#2a1d12', 16)
+            + r(510, 70, 140, 220, '#8a6a44', 22) + r(530, 100, 100, 170, '#2a1d12', 16)
+            + st('M250 120 C300 90 460 90 510 120', '#c87a3a', 12) + st('M250 240 C300 270 460 270 510 240', '#c87a3a', 12)
+            + f'<g transform="translate(380 180)">' + ''.join(r(-10, -96, 20, 30, '#b08a3a', 6, a, 0, 0) for a in range(0, 360, 30)) + c(0, 0, 76, '#c9a22e')
+            + c(0, 0, 54, '#4a3b00') + ''.join(c(46 * __import__('math').cos(__import__('math').radians(a)), 46 * __import__('math').sin(__import__('math').radians(a)), 6, '#f1dedc') for a in (-150, -120, -90, -60, -30))
+            + r(-6, -44, 12, 44, '#ffb4a9', 6, -30, 0, 0) + c(0, 0, 12, '#c9a22e') + '</g>'
+            + r(370, 40, 20, 50, '#e8c349', 8) + c(380, 34, 18, '#e8c349') + c(380, 34, 8, '#1a1d22'))
+    return frame('#1f1a14', body, '#f5cf5a')
+
+
+# The rest: background, and motifs (motif, x, y, scale, light, shadow, rotation).
+SCENES = {
+ 'amnestic_clinic': ('#1d2a2a', [('pill', 300, 170, 1.6, '#8fc4ff', '#5f98d8', -10), ('syringe', 470, 160, 1.4, '#e8e4ef', '#c9c4d4', 20), ('brain', 600, 150, .8, '#d6a3ff', '#a874d8', 0)]),
+ 'blood_bank': ('#2a1414', [('drop', 260, 170, 1.4, '#e0362c', '#a8221a', 0), ('drop', 380, 150, 1.8, '#e0362c', '#a8221a', 0), ('drop', 500, 175, 1.3, '#a8221a', '#7a1f17', 0)]),
+ 'cafeteria': ('#2a2418', [('box', 260, 180, 1.2, '#c9a26b', '#a07a46', 0), ('knife', 400, 160, 1.2, '#e8eef2', '#b8c4cc', -20), ('teeth', 540, 170, 1.0, '#c76b66', '#a8524e', 0)]),
+ 'd_class_roster': ('#2a2014', [('paper', 380, 170, 1.8, '#f1dedc', '#c9b8b4', -6), ('skull', 560, 150, .8, '#ff9f1c', '#e08400', 0)]),
+ 'dead_radio': ('#1d2026', [('box', 360, 180, 1.4, '#55604a', '#3e4a2e', 0), ('mouth', 520, 130, .8, '#ffb4a9', '#d88a80', 0), ('skull', 230, 200, .9, '#c4bfb2', '#a9a497', 0)]),
+ 'decon_shower': ('#16302c', [('cloud', 380, 110, 1.6, '#cfe6e0', '#9fc4bc', 0), ('drop', 300, 220, .7, '#8fc4d6', '#5f98d8', 0), ('drop', 380, 240, .7, '#8fc4d6', '#5f98d8', 0), ('drop', 460, 220, .7, '#8fc4d6', '#5f98d8', 0)]),
+ 'elevator_shaft': ('#16181e', [('door', 380, 170, 2.0, '#6c717b', '#4a4f57', 0), ('arrow_down', 560, 170, .9, '#ffb000', '#d88a00', 0)]),
+ 'evacuation_list': ('#26201a', [('paper', 340, 170, 1.7, '#f1dedc', '#c9b8b4', 8), ('alarm', 520, 160, 1.0, '#ffb000', '#d88a00', 0)]),
+ 'feeding_time': ('#2a1418', [('teeth', 380, 170, 2.0, '#7a1f17', '#4a1712', 0), ('drop', 540, 220, .7, '#e0362c', '#a8221a', 0)]),
+ 'flooded_servers': ('#12222a', [('box', 260, 160, 1.4, '#4a5262', '#323846', 0), ('box', 420, 160, 1.4, '#4a5262', '#323846', 0), ('bolt', 560, 150, 1.1, '#ffe08b', '#d8b860', 0)]),
+ 'incinerator': ('#2a1610', [('flame', 380, 160, 2.0, '#ff9f1c', '#ff5449', 0), ('flame', 260, 200, 1.0, '#ffd23f', '#ff9f1c', 0), ('flame', 500, 200, 1.1, '#ffd23f', '#ff9f1c', 0)]),
+ 'last_call': ('#1d1a2a', [('mouth', 300, 170, 1.2, '#d6a3ff', '#a874d8', 0), ('box', 470, 180, 1.0, '#6c717b', '#4a4f57', 0)]),
+ 'last_confession': ('#1a1620', [('paper', 300, 170, 1.4, '#f1dedc', '#c9b8b4', -10), ('mouth', 470, 160, 1.0, '#ffb4a9', '#d88a80', 0)]),
+ 'locked_armory': ('#1f2428', [('door', 300, 170, 1.8, '#6c717b', '#4a4f57', 0), ('rifle', 500, 150, 1.4, '#a3aac2', '#7c84a0', -10), ('bullets', 520, 230, .7, '#e8c349', '#c9a22e', 0)]),
+ 'mirror_hall': ('#1c1e26', [('shadow', 300, 180, 1.6, '#3d3a4a', '#2b2840', 0), ('shadow', 460, 180, 1.6, '#2b2840', '#1a1820', 0)]),
+ 'operating_table': ('#16262a', [('bed', 380, 190, 2.2, '#e8f0ee', '#a8c4bc', 0), ('knife', 560, 130, .9, '#e8eef2', '#b8c4cc', 30), ('drop', 400, 140, .6, '#e0362c', '#a8221a', 0)]),
+ 'ration_crate': ('#26221a', [('box', 380, 180, 2.0, '#8a6a44', '#6e5234', 0)]),
+ 'scalpel_and_mirror': ('#1c1e26', [('knife', 300, 170, 1.6, '#e8eef2', '#b8c4cc', -20), ('eye', 480, 170, 1.3, '#d8e8e4', '#9fc4bc', 0)]),
+ 'sealed_door': ('#1f1c16', [('door', 380, 170, 2.1, '#8a6a44', '#5c4630', 0), ('chain', 380, 170, 1.4, '#a3aac2', '#7c84a0', 0)]),
+ 'test_chamber': ('#1d2026', [('target', 380, 170, 1.8, '#ffb4a9', '#d88a80', 0), ('eye', 560, 110, .8, '#e8e4ef', '#c9c4d4', 0)]),
+ 'the_double': ('#1c1820', [('shadow', 300, 180, 1.6, '#ff9f1c', '#e08400', 0), ('shadow', 460, 180, 1.6, '#c76b66', '#a8524e', 0)]),
+ 'the_nest': ('#1d1410', [('spiral', 380, 170, 2.0, '#7a3434', '#5a2424', 0), ('eye', 300, 230, .6, '#e8b0a0', '#c27f6f', 0), ('eye', 470, 110, .6, '#e8b0a0', '#c27f6f', 0)]),
+ 'the_recording': ('#1a1d22', [('box', 340, 180, 1.4, '#3d3231', '#2b2222', 0), ('mouth', 490, 160, .9, '#d6a3ff', '#a874d8', 0)]),
+ 'the_vote': ('#20201a', [('hand', 280, 180, 1.1, '#d9a07a', '#b7805c', -10), ('hand', 380, 160, 1.2, '#c4bfb2', '#a9a497', 0), ('hand', 480, 180, 1.1, '#ff9f1c', '#e08400', 10)]),
+ 'underground_chapel': ('#1d1620', [('flare', 300, 190, 1.0, '#e8dccb', '#bfb3a2', 0), ('flare', 460, 190, 1.0, '#e8dccb', '#bfb3a2', 0), ('skull', 380, 150, 1.0, '#e8e2cf', '#ccc5b0', 0)]),
+ 'wounded_guard': ('#1a1f2a', [('shield', 320, 170, 1.4, '#2f3f6e', '#243258', 0), ('bandage', 470, 170, 1.2, '#e8e4ef', '#c9c4d4', 0), ('drop', 400, 240, .6, '#e0362c', '#a8221a', 0)]),
+}
+
+
+def scene(key):
+    bg, items = SCENES[key]
+    return frame(bg, ''.join(put(*it) for it in items))
+
+
+ART = {'events/scp_035': scp_035, 'events/scp_294': scp_294, 'events/scp_500': scp_500, 'events/scp_914': scp_914}
+for _k in SCENES:
+    ART['events/' + _k] = (lambda k=_k: scene(k))

@@ -1,0 +1,27 @@
+name: Bug report
+description: Something in the game does not work as it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what you saw instead.
+    validations:
+      required: true
+  - type: input
+    id: seed
+    attributes:
+      label: Seed
+      description: Shown in the top corner during a run. It lets us replay the same run.
+  - type: input
+    id: version
+    attributes:
+      label: Version and platform
+      placeholder: "1.0.0, Windows 11 / web on Firefox / built from source"
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or logs

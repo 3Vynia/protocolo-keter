@@ -1,0 +1,129 @@
+# Credits
+
+## SCP Foundation
+
+This game's universe is based on the [SCP Foundation Wiki](https://scp-wiki.wikidot.com/)
+and the work of its authors, published under the
+[Creative Commons Attribution-ShareAlike 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+licence.
+
+The game content derived from the wiki is distributed under that same licence.
+
+### Articles used
+
+Each SCP is added here when it enters the game, with its title, its authors, a
+link to the article and the changes made.
+
+| SCP | Title | Authors | Source | Changes |
+|---|---|---|---|---|
+| SCP-173 | [SCP-173](https://scp-wiki.wikidot.com/scp-173) | Moto42 | https://scpwiki.com/scp-173 | Adapted as a boss. "It does not move while you look at it" becomes an Energy mechanic, and blinking is the moment it attacks. Its look in the game is an original design, unrelated to the photo that once accompanied the article. |
+| SCP-049 | [SCP-049](https://scp-wiki.wikidot.com/scp-049) | Gabriel Jade; rewritten by djkaktus and Gabriel Jade | https://scpwiki.com/scp-049 | Zone 2 boss. Its lethal touch becomes a heavy blow, and its surgery the raising of the fallen as SCP-049-2. The lavender that calms it appears as a relic (Lavender Sachet); containing it is the alternative to defeating it. Original design: the article's images and audio are not used. |
+| SCP-049-2 | [SCP-049](https://scp-wiki.wikidot.com/scp-049) | Gabriel Jade; rewritten by djkaktus and Gabriel Jade | https://scpwiki.com/scp-049 | Minor enemy created by SCP-049. Original design. |
+| SCP-096 | [SCP-096](https://scp-wiki.wikidot.com/scp-096) | Dr Dan | https://scpwiki.com/scp-096 | Zone 2 elite. "Seeing its face" becomes attacking it; the distress phase lasts one turn and then it attacks. Poison, allies and Containment do not provoke it. It is shown covering its face. |
+| SCP-682 | [SCP-682](https://scp-wiki.wikidot.com/scp-682) | Dr Gears and Epic Phail Spy | https://scpwiki.com/scp-682 | Zone 3 boss. Its regeneration and immunity to what already harmed it become healing and adaptation to the last card that wounded it. Defeating it means submerging it in the acid, not destroying it. Original design: the article's image (which has its own licence) is not used. |
+| SCP-914 | [SCP-914](https://scp-wiki.wikidot.com/scp-914) | Dr Gears | https://scpwiki.com/scp-914 | Event. The five settings transform a card: Rough destroys it, Coarse takes it apart, 1:1 swaps it for an equivalent one, Fine upgrades it and Very Fine may go very well or very badly. The article's photo (CC BY-SA 2.0, by Thomas Claveirole) is not used. |
+| SCP-106 | [SCP-106](https://scp-wiki.wikidot.com/scp-106) | Dr Gears | https://scpwiki.com/scp-106 | Zone 2 elite. "Direct physical damage does not appear to affect it" becomes that only cards with Light hurt it (its aversion to direct, sudden light); its withdrawal to the pocket dimension ends the combat after a few rounds. Its corrosion is Poison. The Lead-Lined Case relic refers to its aversion to lead. Original design: the article's images are not used. |
+| SCP-939 | [SCP-939](https://scp-wiki.wikidot.com/scp-939) | Adam Smascher and EchoFourDelta | https://scpwiki.com/scp-939 | Zone 3 elite, in pairs. The voices of earlier victims are the Mimicked Voice curse; the amnestic AMN-C227, the Amnestic Haze curse; the bite to the skull or neck, its heavy blow. Original design. |
+| SCP-294 | [SCP-294](https://scp-wiki.wikidot.com/scp-294) | Arcibi | https://scpwiki.com/scp-294 | Event. The requests come from its test log: "a cup of Joe" (incident 294-01), "a cup of gold" (molten gold, 294i) and "a cup of music" (294w). The article's image (by StaticFactory) is not used. |
+| SCP-035 | [SCP-035](https://scp-wiki.wikidot.com/scp-035) | Kain Pathos Crow | https://scpwiki.com/scp-035 | Event. The urge to put it on, the corrosive liquid from the eyes and mouth, the mask shifting from comedy to tragedy and the door that closes on its own come from the article. Putting it on does not cause the brain death of the file in the game: this is an adaptation so the choice is playable. The article's image (by VolgunStrife) is not used. |
+| SCP-500 | [SCP-500](https://scp-wiki.wikidot.com/scp-500) | snorlison | https://scpwiki.com/scp-500 | Event and relic. One pill cures every disease: in the game, healing and maximum health. Level 4 clearance and the theft to cure a hangover come from the file. |
+| SCP-001 (Dr. Clef's proposal, "The Gate Guardian") | [Dr Clef's Proposal](https://scp-wiki.wikidot.com/dr-clef-s-proposal) | DrClef | https://scpwiki.com/dr-clef-s-proposal | Animated title background. The article's image (by syuzhet, CC BY-SA 3.0) is not used; original drawing. |
+
+### Faithfulness to the articles
+
+Everything the game says or shows about an SCP comes from its article. Anything
+adapted for the game is stated here. Checked against the wiki on 20 December 2026.
+
+- **SCP-173.** From the file: concrete and rebar with traces of Krylon spray paint;
+  it does not move while observed; it kills by snapping the neck or strangling; at
+  least three people must enter and two always keep eye contact; the reddish-brown
+  stain of faeces and blood is on the cell floor. The file does not describe its
+  shape, size or face: the in-game silhouette is original and carries no blood.
+- **SCP-049.** From the file: the look of a medieval plague doctor, 1.9 m; robe and
+  gloves are a thick skin grown over it and the mask is chitin growing from the
+  facial bones; a black bag of instruments (long syringes); its touch stops
+  biological functions; it speaks of the Pestilence; it often says the patient is
+  cured; lavender calms it. The line "They are all sick. But I can save you" adapts
+  one of its own from the file. It wears no hat: the file does not mention one.
+- **SCP-049-2.** From the file: a corpse after SCP-049's crude surgery, with an
+  elongated opening in the sternum; no memories or mental functions; it barely
+  moves, and is extremely aggressive if provoked or directed by SCP-049. The
+  unstitched cuts represent that crude surgery.
+- **SCP-096.** From the file: 2.38 m, skin without pigment or hair, very little
+  muscle, mild malnutrition, 1.5 m arms; it paces along the east wall of a 5 m steel
+  cube; seeing its face, even in a photo, triggers it; it covers its face with its
+  hands, screams and weeps, and runs at whoever saw it one or two minutes later. In
+  the game that wait is one turn. It is drawn with a featureless face, because the
+  game never shows it, and without tears or clothes, which the description does not
+  mention.
+- **SCP-682.** From the file: a large, vaguely reptilian creature, highly
+  intelligent, that hates all life; it has moved and spoken with 87 % of its body
+  destroyed or rotted; nothing can destroy it and the hydrochloric acid of its 5 m
+  steel chamber immobilises it; it regenerates; it has filtering gills in its
+  nostrils; it called some humans "disgusting". The file records that it became
+  immune to SCP-409; the game generalises this as adaptation to the last card that
+  wounded it. Its colour and exact shape are original: the file does not describe
+  them.
+- **SCP-914.** From the file: several tons of clockwork, more than eight million
+  parts, mostly tin and copper; Intake and Output booths joined by copper tubing; a
+  panel with a knob and the Rough, Coarse, 1:1, Fine and Very Fine settings; a key
+  that winds the mainspring; it takes five to ten minutes. What comes out of each
+  setting follows the test log (pieces as if laser-cut, objects taken apart,
+  "another brand and model"). What it does to cards is an adaptation.
+- **SCP-106.** From the file: a humanoid that looks elderly and badly decomposed; it
+  corrodes the solid matter it touches and the corrosion continues for six hours;
+  it passes through matter and drags its prey to its pocket dimension; it attacks
+  organs, muscles and tendons; direct physical damage does not appear to affect it;
+  aversion to direct, sudden light. Its colour and face are not described: they are
+  original. The file states the age of its prey; the game does not mention it.
+- **SCP-939.** From the file: 2.2 m standing and 250 kg, translucent red skin, no
+  eyes or eye sockets, three-fingered claws with an opposable digit, fangs up to
+  6 cm and dorsal spines; it mimics human speech with the voices of earlier
+  victims; it exhales AMN-C227, an amnestic causing temporary anterograde amnesia;
+  it kills with a bite to the skull or neck; nine were lost from containment in the
+  "Silent Night" breach.
+- **SCP-294, SCP-035 and SCP-500.** See the table above: what their events show
+  comes from their files and logs. SCP-1162 was left out because its article deals
+  with the death of a child.
+- **SCP-001, the Gate Guardian (title screen).** From the file: a humanoid entity
+  about 700 cubits tall, standing before an immense gate near the confluence of the
+  Tigris and Euphrates, its head bowed in supplication; it holds with both hands,
+  point down, a weapon (perhaps a sword) that gives off flames; wing-like luminous
+  appendages at the shoulders, back, temples, wrists and ankles (four large ones,
+  above and to the sides, as in the article's photo caption); behind the gate,
+  long-range photos show what appears to be a grove; it is observed from Site 0,
+  more than 10 km away; whoever sees it nearly always hears the order "FORGET"
+  (in Spanish, «OLVIDA»). The file does not describe its face, its colour, the
+  gate's material or the terrain: the figure is a featureless silhouette of light,
+  and the gate and the plain are original design.
+- **SCP Foundation logo.** Redrawn for the game (a ring split in three, three
+  arrows towards the centre and an inner circle). According to the wiki's licensing
+  guide, the logo is released under CC BY-SA 3.0. Source:
+  https://scp-wiki.wikidot.com/licensing-guide
+- **The grove behind the gate.** The article only says that long-range photos show
+  "what appears to be a pastoral grove", with other entities of the same
+  composition as SCP-001 and two immense fruit trees near the centre. On the title
+  screen it can barely be glimpsed: where the gate leads is unknown.
+- **The boss and elite cells.** What is shown comes from each article's containment
+  procedures (checked on 20 December 2026): SCP-173, a locked container and a
+  reddish-brown stain of faeces and blood on the floor; SCP-049, a "standard secure
+  humanoid containment cell" in Research Sector 02 of Site-19, corpses delivered to
+  it and the chamber's emergency system; SCP-096, an airtight 5 m steel cube with
+  no cameras or optics, with pressure sensors and laser detectors, and wear along
+  the east wall where it paces; SCP-682, a 5 m chamber lined with acid-resistant
+  steel plates and filled with hydrochloric acid. The files do not describe the
+  lighting, doors, tiles or signs: those are original, generic design.
+
+The headless guards, the freight lift and the rest of the breach are the game's own
+story: they are not attributed to any SCP.
+
+## Art and sound
+
+Every illustration and sound is original and generated by `tools/art/`. The art is
+flat, in the Material Expressive style: rounded shapes and tonal colours. The SCP
+figures follow the descriptions above. They are distributed under CC BY-SA 3.0, like
+the rest of the content.
+
+## Engine
+
+[Godot Engine](https://godotengine.org/), under the MIT licence.

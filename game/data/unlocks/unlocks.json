@@ -1,0 +1,9 @@
+[
+  {"id": "investigator", "cost": 100, "characters": ["investigator"]},
+  {"id": "d_class", "cost": 200, "characters": ["d_class"]},
+  {"id": "technician", "cost": 300, "characters": ["technician"]},
+  {"id": "heavy_arsenal", "cost": 80, "cards": ["last_magazine", "off_the_leash"]},
+  {"id": "forbidden_research", "cost": 120, "cards": ["nothing_left", "stolen_blood"]},
+  {"id": "site_requisitions", "cost": 100, "relics": ["saints_finger", "clockwork_key", "black_box"]},
+  {"id": "recovered_oddities", "cost": 150, "relics": ["cattle_prod", "siren_tooth", "spent_casing"]}
+]

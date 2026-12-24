@@ -1,0 +1,14 @@
+[
+  {"id": "lone_guard", "zone": 1, "kind": "combat", "enemies": ["infected_guard"]},
+  {"id": "lone_amalgam", "zone": 1, "kind": "combat", "enemies": ["flesh_amalgam"]},
+  {"id": "deranged_pair", "zone": 1, "kind": "combat", "enemies": ["deranged_subject", "deranged_subject"]},
+  {"id": "guard_and_subject", "zone": 1, "kind": "combat", "enemies": ["infected_guard", "deranged_subject"]},
+  {"id": "crawler_pair", "zone": 1, "kind": "combat", "enemies": ["vent_crawler", "vent_crawler"]},
+  {"id": "crawler_and_subject", "zone": 1, "kind": "combat", "enemies": ["vent_crawler", "deranged_subject"]},
+  {"id": "stitched_squad", "zone": 1, "kind": "elite", "enemies": ["stitched_squad"]},
+  {"id": "night_shift", "zone": 1, "kind": "elite", "enemies": ["flesh_amalgam", "infected_guard"]},
+  {"id": "scp_173", "zone": 1, "kind": "boss", "enemies": ["scp_173"]},
+  {"id": "night_janitors", "zone": 1, "kind": "combat", "enemies": ["gnawed_janitor", "gnawed_janitor"]},
+  {"id": "pa_system", "zone": 1, "kind": "combat", "enemies": ["pa_warden", "gnawed_janitor"]},
+  {"id": "janitor_and_crawler", "zone": 1, "kind": "combat", "enemies": ["gnawed_janitor", "vent_crawler"]}
+]

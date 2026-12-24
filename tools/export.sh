@@ -1,0 +1,35 @@
+#!/bin/sh
+# Exports the game for web, Windows, Linux and macOS into build/ and prepares a zip
+# per platform to upload to itch.io. Needs the export templates of
+# Godot installed (see docs/publishing.md).
+# Usage: tools/export.sh [Web|Windows|Linux|macOS ...]
+set -e
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+GODOT="${GODOT:-godot}"
+PRESETS="${*:-Web Windows Linux macOS}"
+cd "$ROOT/game"
+"$GODOT" --headless --path . --import >/dev/null 2>&1 || true
+for preset in $PRESETS; do
+	case "$preset" in
+		Web) dir=web ;;
+		Windows) dir=windows ;;
+		Linux) dir=linux ;;
+		macOS) dir=macos ;;
+		*) echo "Unknown platform: $preset" >&2; exit 1 ;;
+	esac
+	rm -rf "$ROOT/build/$dir"
+	mkdir -p "$ROOT/build/$dir"
+	echo "== $preset"
+	"$GODOT" --headless --path . --export-release "$preset"
+	# The licence and credit texts travel with every version.
+	if [ "$dir" != macos ]; then
+		cp "$ROOT/LICENSE" "$ROOT/LICENSE-CONTENT" "$ROOT/CREDITS.md" "$ROOT/build/$dir/" 2>/dev/null || true
+	fi
+	if [ "$dir" = macos ]; then
+		cp "$ROOT/build/macos/ProtocoloKeter.zip" "$ROOT/build/protocolo-keter-macos.zip"
+	else
+		python3 -c 'import shutil, sys; shutil.make_archive(sys.argv[1], "zip", sys.argv[2])' \
+			"$ROOT/build/protocolo-keter-$dir" "$ROOT/build/$dir"
+	fi
+	echo "   build/protocolo-keter-$dir.zip"
+done

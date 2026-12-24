@@ -1,0 +1,32 @@
+[
+  {
+    "id": "stitched_squad",
+    "hp": [66, 72],
+    "moves": {
+      "volley": [{ "type": "damage", "amount": 4, "times": 3 }],
+      "suture": [
+        { "type": "block", "amount": 12 },
+        { "type": "apply_status", "status": "strength", "amount": 2, "target": "self" }
+      ],
+      "howl": [{ "type": "damage", "amount": 8 }, { "type": "lose_sanity", "amount": 6 }]
+    },
+    "pattern": { "type": "sequence", "moves": ["howl", "volley", "suture"] }
+  },
+  {
+    "id": "scp_173",
+    "hp": [125, 125],
+    "trait": "observed",
+    "moves": {
+      "snap_neck": [{ "type": "damage", "amount": 21 }],
+      "strangle": [
+        { "type": "damage", "amount": 12 },
+        { "type": "apply_status", "status": "weak", "amount": 2 }
+      ],
+      "scrape": [
+        { "type": "lose_sanity", "amount": 8 },
+        { "type": "apply_status", "status": "strength", "amount": 2, "target": "self" }
+      ]
+    },
+    "pattern": { "type": "sequence", "moves": ["scrape", "snap_neck", "strangle"] }
+  }
+]
