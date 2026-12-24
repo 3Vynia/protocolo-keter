@@ -487,7 +487,7 @@
   "event.dead_radio.off.done": "Los dedos del cuerpo se mueven hacia el botón.",
   "event.dead_radio.text": "La radio sigue enganchada a un cuerpo. Entre la estática, alguien repite tu indicativo.",
   "event.dead_radio.title": "La radio de un compañero",
-  "event.decon_shower.leave": "Seguir sucio.",
+  "event.decon_shower.leave": "Seguir con la suciedad encima.",
   "event.decon_shower.leave.done": "Te quedas con lo que llevas.",
   "event.decon_shower.scrub": "Frotarte hasta que duela. (Pierdes {lose_hp} de vida, quitas todas las maldiciones)",
   "event.decon_shower.scrub.done": "Te arrancas piel y lo que se te había pegado. Las dos cosas se van por el desagüe.",
