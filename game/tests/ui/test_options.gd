@@ -106,3 +106,35 @@ func test_keyboard_plays_cards() -> void:
 	await _frames()
 	check(screen.combat.turn > turn or screen.combat.is_over(), "E ends the turn")
 	await _close()
+
+
+func test_version_log_folds_and_credits_list_articles() -> void:
+	await _open()
+	var overlay: OptionsOverlay = _main.open_options()
+	await _frames()
+	# About sits below the fold, so press the buttons directly.
+	overlay.buttons["versions"].pressed.emit()
+	await _frames()
+	var pages: Array[Node] = overlay.get_children().filter(func(n: Node) -> bool: return n is VersionLogOverlay)
+	check_eq(pages.size(), 1, "the version log opens from About")
+	var log: VersionLogOverlay = pages[0] as VersionLogOverlay
+	var current: String = Changelog.current_version()
+	check(log.bodies[current].visible, "the installed version starts open")
+	var older: String = log.bodies.keys().filter(func(v: String) -> bool: return v != current)[0]
+	check(not log.bodies[older].visible, "older versions start folded")
+	await _click(log.toggles[older])
+	check(log.bodies[older].visible, "a version opens on click")
+	await _click(log.toggles[older])
+	check(not log.bodies[older].visible, "and folds again")
+	log.close()
+	await _frames()
+	overlay.buttons["credits"].pressed.emit()
+	await _frames()
+	var credits: CreditsOverlay = overlay.get_children().filter(func(n: Node) -> bool: return n is CreditsOverlay)[0] as CreditsOverlay
+	check(credits.tiles.size() >= 20, "every article is credited")
+	check(credits.tiles.has("SCP-173"), "with its number")
+	var hidden: Button = credits.tiles["SCP-001"]
+	check(not (hidden.find_child("*", true, false) as Control).find_children("*", "Label", true, false).any(
+			func(l: Node) -> bool: return (l as Label).text.contains("001")), "SCP-001 stays redacted")
+	credits.close()
+	await _close()

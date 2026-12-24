@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Version log: its own page, with every version as a card that folds open and its changes grouped into New, Changed and Fixed.
+- Options > About: creator, engine, licences, and buttons to the version log, the credits and the repository.
+- Credits page: the SCP Wiki and its licence, and every article used with its authors.
+
 ## 1.7.0 (2026-12-24)
 
 - Info in Options: your version, a check for updates and every version's changes.

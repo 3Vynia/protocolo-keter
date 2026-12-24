@@ -18,6 +18,9 @@ func test_every_version_has_english_and_spanish() -> void:
 		var es: Array[String] = Changelog.changes(item, "es")
 		check(not en.is_empty(), "%s has changes" % version)
 		check_eq(es.size(), en.size(), "%s has every change in Spanish" % version)
+		var kinds: Array = item.get("kinds", [])
+		check_eq(kinds.size(), en.size(), "%s gives every change a kind" % version)
+		check(kinds.all(func(kind: Variant) -> bool: return Changelog.KINDS.has(str(kind))), "%s uses known kinds" % version)
 		if not previous.is_empty():
 			check(Changelog.is_newer(previous, version), "%s comes after %s" % [previous, version])
 		previous = version
@@ -28,6 +31,14 @@ func test_versions_compare_by_number() -> void:
 	check(Changelog.is_newer("v2.0.0", "1.7.0"), "a leading v is ignored")
 	check(not Changelog.is_newer("1.7.0", "1.7.0"), "the same version is not newer")
 	check(not Changelog.is_newer("1.6.9", "1.7.0"), "an older version is not newer")
+
+
+func test_changes_are_grouped_by_kind() -> void:
+	var item: Dictionary = {"version": "1.0.0", "changes": {"en": ["A", "B", "C"]}, "kinds": ["fixed", "new", "fixed"]}
+	var groups: Dictionary[String, Array] = Changelog.grouped(item, "en")
+	check_eq(groups["new"], ["B"], "new")
+	check_eq(groups["fixed"], ["A", "C"], "fixed, in order")
+	check_eq(groups["changed"], [], "changed")
 
 
 func test_unknown_language_falls_back_to_english() -> void:

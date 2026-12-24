@@ -1,9 +1,14 @@
 class_name Changelog
 extends RefCounted
 ## Every version's changes, read from /data/changelog, newest first.
-## Each entry: {"version", "date", "changes": {"en": [...], "es": [...]}}.
+## Each entry: {"version", "date", "changes": {"en": [...], "es": [...]},
+## "kinds": ["new", "changed", "fixed", ...]}: one kind per change, in order.
+## ("kinds" sits beside "changes" so that 1.7.0, which only reads "changes",
+## still understands newer files.)
 
 const PATH: String = "res://data/changelog/changelog.json"
+## The groups a version's changes are shown in, in this order.
+const KINDS: Array[String] = ["new", "changed", "fixed"]
 
 ## Entries as read, newest first.
 var entries: Array[Dictionary] = []
@@ -46,6 +51,22 @@ static func changes(item: Dictionary, language: String) -> Array[String]:
 	if lines is Array:
 		for line: Variant in lines:
 			result.append(str(line))
+	return result
+
+
+## An entry's changes grouped by kind (see KINDS); changes without a kind
+## count as new.
+static func grouped(item: Dictionary, language: String) -> Dictionary[String, Array]:
+	var result: Dictionary[String, Array] = {}
+	for kind: String in KINDS:
+		result[kind] = [] as Array[String]
+	var kinds: Variant = item.get("kinds", [])
+	var lines: Array[String] = changes(item, language)
+	for i: int in lines.size():
+		var kind: String = str((kinds as Array)[i]) if kinds is Array and i < (kinds as Array).size() else "new"
+		if not KINDS.has(kind):
+			kind = "new"
+		(result[kind] as Array[String]).append(lines[i])
 	return result
 
 

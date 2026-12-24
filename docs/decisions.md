@@ -260,3 +260,9 @@
   release notes' points are shown. The check never runs in windowless runs (tests)
   or on the web, and can be turned off. The in-game changelog must start with the
   build's version (a test checks it), so update it with every release.
+- **Version log and credits.** Each changelog entry gives every change a kind
+  (new, changed, fixed) in a "kinds" list beside "changes", so that 1.7.0, which
+  only reads "changes", still understands newer files. The in-game credits read
+  game/data/credits/articles.json, generated from CREDITS.md by
+  tools/sync_credits.py; run it whenever an article is added. SCP-001 is marked
+  redacted there and shown blacked out, like on the title screen.

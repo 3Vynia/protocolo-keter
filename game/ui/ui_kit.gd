@@ -340,10 +340,11 @@ static func dossier(def: EnemyDef) -> String:
 
 ## Page header: two-tone bold title, something optional beside it and
 ## "← Back" as a pill on the right.
-static func page_header(first: String, second: String, back: Callable, extra: Control = null) -> HBoxContainer:
+static func page_header(first: String, second: String, back: Callable, extra: Control = null,
+		title_size: int = 46) -> HBoxContainer:
 	var header: HBoxContainer = HBoxContainer.new()
 	header.add_theme_constant_override("separation", 14)
-	var heading: Control = headline(first, second, 46)
+	var heading: Control = headline(first, second, title_size)
 	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(heading)
 	if extra != null:
@@ -562,13 +563,14 @@ static func news_dialog(parent: Control, title_text: String, subtitle: String, l
 
 
 ## A line of text with a small coloured dot in front.
-static func bullet(content: String, width: float, color: Color = Color("d8c2bf")) -> HBoxContainer:
+static func bullet(content: String, width: float, color: Color = Color("d8c2bf"),
+		dot_color: Color = PRIMARY) -> HBoxContainer:
 	var line: HBoxContainer = HBoxContainer.new()
 	line.add_theme_constant_override("separation", 10)
 	var dot: Panel = Panel.new()
 	dot.custom_minimum_size = Vector2(8, 8)
 	dot.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	dot.add_theme_stylebox_override("panel", pill_style(PRIMARY, 4))
+	dot.add_theme_stylebox_override("panel", pill_style(dot_color, 4))
 	var holder: MarginContainer = MarginContainer.new()
 	holder.add_theme_constant_override("margin_top", 8)
 	holder.add_child(dot)
