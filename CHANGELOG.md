@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Card library: from the Anomaly archive, browse every card, filtered by character, shared cards, Madness or curses, and see their upgraded versions.
 - New zone 2 boss from its article: SCP-610, the Flesh that Hates, rooted in a test lab with its infected. Zone 2 now picks one of two bosses.
 - New zone 3 boss from its article: SCP-076-2, out of his stone box in a drained Area 25b. Zone 3 now picks one of two bosses.
 - Daily descent: a toggle on the character screen that uses the day's seed, so everyone plays the same map, rewards and events that day.

@@ -726,6 +726,17 @@
   "language.direction": "ltr",
   "language.name": "English",
 
+  "library.all": "All",
+  "library.anomalies": "Anomalies",
+  "library.cards": "Cards",
+  "library.curse": "Curses",
+  "library.first": "Card",
+  "library.locked": "Not unlocked yet: unlock it with clearance.",
+  "library.madness": "Madness",
+  "library.second": "archive",
+  "library.shared": "Shared",
+  "library.upgraded": "Upgraded",
+
   "map.floor": "Floor {floor}",
   "map.title": "Choose the next room",
 

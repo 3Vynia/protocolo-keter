@@ -197,3 +197,20 @@ func test_screens_fit_any_window() -> void:
 			check(view.encloses(button.get_global_rect()), "room inside at %s: %s" % [window, button.get_global_rect()])
 	tree.root.size = Vector2i(1280, 720)
 	await _close()
+
+
+func test_card_library() -> void:
+	await _open()
+	_main._show_archive()
+	await _frames()
+	await _press((_main.screen as ArchiveScreen).find_child("Cards", true, false) as Button)
+	var library: CardLibraryScreen = _main.screen as CardLibraryScreen
+	check(library != null, "the archive opens the card library")
+	check_eq(library.views.size(), _main._data.cards.size(), "all cards are shown")
+	await _press(library.filters["curse"])
+	check(not library.views.is_empty(), "there are curses")
+	check(library.views.all(func(view: CardView) -> bool: return view.def.type == "curse"), "the filter shows only curses")
+	await _press(library.upgraded_button)
+	await _press(library.filters["field_agent"])
+	check(library.views.any(func(view: CardView) -> bool: return view.def.is_upgraded), "upgraded versions are shown")
+	await _close()

@@ -3,6 +3,8 @@ extends Screen
 ## Anomaly archive: list of files on the left and, on the right, the
 ## illustration and story of the chosen one.
 
+signal to_cards
+
 var _portrait: Control
 var _detail: HBoxContainer
 var _profile: Profile
@@ -14,8 +16,11 @@ var _selected: String = ""
 func setup(data: GameData, profile: Profile = null) -> void:
 	_profile = profile
 	build("map", 0.88)
+	var switch: Button = UiKit.shaped_button(Localization.text("library.cards"), func() -> void: to_cards.emit(),
+			UiKit.CONTAINER_HIGH, UiKit.TEXT, [999, 999, 999, 999], 44)
+	switch.name = "Cards"
 	content.add_child(UiKit.page_header(Localization.text("archive.first"), Localization.text("archive.second"),
-			func() -> void: done.emit()))
+			func() -> void: done.emit(), switch))
 	var body: HBoxContainer = row(16)
 	body.alignment = BoxContainer.ALIGNMENT_BEGIN
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL

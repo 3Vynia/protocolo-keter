@@ -726,6 +726,17 @@
   "language.direction": "ltr",
   "language.name": "Español",
 
+  "library.all": "Todas",
+  "library.anomalies": "Anomalías",
+  "library.cards": "Cartas",
+  "library.curse": "Maldiciones",
+  "library.first": "Archivo de",
+  "library.locked": "Aún no desbloqueada: consíguela con acreditación.",
+  "library.madness": "Locura",
+  "library.second": "cartas",
+  "library.shared": "Compartidas",
+  "library.upgraded": "Mejoradas",
+
   "map.floor": "Piso {floor}",
   "map.title": "Elige la siguiente sala",
 

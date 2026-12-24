@@ -121,6 +121,15 @@ func _show_archive() -> void:
 	_replace(archive)
 	archive.setup(_data, profile)
 	archive.done.connect(show_title)
+	archive.to_cards.connect(_show_card_library)
+
+
+func _show_card_library() -> void:
+	var library: CardLibraryScreen = CardLibraryScreen.new()
+	_replace(library)
+	library.setup(_data, profile)
+	library.done.connect(show_title)
+	library.to_anomalies.connect(_show_archive)
 
 
 func _on_character_chosen(character_id: String, threat: int = 0, daily: bool = false) -> void:
