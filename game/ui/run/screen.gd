@@ -71,15 +71,33 @@ func stagger(nodes: Array[Node], step: float = 0.06, distance: float = 34.0) -> 
 					.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 
-## Centred container that fills the free space.
-func centered() -> VBoxContainer:
+## Centred container that fills the free space. With on_card, the column sits on
+## a rounded tonal card so busy backgrounds do not run through the text.
+func centered(on_card: bool = false) -> VBoxContainer:
 	# Centred and, if it does not fit in the window, shrunk just enough.
 	var center: FitBox = FitBox.new()
 	content.add_child(center)
 	var column: VBoxContainer = VBoxContainer.new()
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.add_theme_constant_override("separation", 18)
-	center.add_child(column)
+	if not on_card:
+		center.add_child(column)
+		return column
+	var card: PanelContainer = PanelContainer.new()
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style: StyleBoxFlat = StyleBoxFlat.new()
+	style.bg_color = Color(UiKit.SURFACE, 0.88)
+	style.set_corner_radius_all(32)
+	style.corner_radius_top_right = 64
+	style.content_margin_left = 40
+	style.content_margin_right = 40
+	style.content_margin_top = 28
+	style.content_margin_bottom = 30
+	style.shadow_color = Color(0, 0, 0, 0.45)
+	style.shadow_size = 24
+	card.add_theme_stylebox_override("panel", style)
+	card.add_child(column)
+	center.add_child(card)
 	return column
 
 

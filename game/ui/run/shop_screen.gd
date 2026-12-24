@@ -18,7 +18,7 @@ func setup(run: Run) -> void:
 	build("shop", 0.35)
 	_header.setup(run, self)
 	content.add_child(_header)
-	var column: VBoxContainer = centered()
+	var column: VBoxContainer = centered(true)
 	column.add_theme_constant_override("separation", 14)
 	title(Localization.text("shop.title"), column, 30, UiKit.GOLD)
 	title(Localization.text("shop.text"), column, 16, UiKit.MUTED)

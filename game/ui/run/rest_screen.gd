@@ -15,7 +15,7 @@ func setup(run: Run) -> void:
 	build("rest", 0.3)
 	_header.setup(run, self)
 	content.add_child(_header)
-	var column: VBoxContainer = centered()
+	var column: VBoxContainer = centered(true)
 	title(Localization.text("rest.title"), column, 34, UiKit.HEAL)
 	var text: Label = UiKit.paragraph(Localization.text("rest.text"), 720, 18)
 	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
