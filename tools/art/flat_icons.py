@@ -2,7 +2,9 @@
 motif of rounded shapes over a background shape in its type's tone; the
 background shape varies with the card so they do not repeat."""
 import json
+import math
 import pathlib
+import random
 import zlib
 
 from flat_figures import blob
@@ -109,19 +111,165 @@ CARD_MOTIF = {
  'emp_burst': 'bolt', 'arc_lamp': 'sun',
 }
 
+# Per-card compositions: (main motif, second motif or None, effects). Every
+# card gets its own combination, so cards that share a theme still differ.
+CARD_ART = {
+ 'human_shield': ('shield', 'hand', ('blood',)), 'nothing_to_lose': ('shield', 'skull', ('cracks',)),
+ 'take_cover': ('shield', 'bullets', ('impact',)), 'ballistic_shield': ('shield', None, ('cracks', 'sparks')),
+ 'dig_in': ('shield', 'box', ('smoke',)), 'shield_charge': ('shield', None, ('lines', 'impact')),
+ 'last_stand': ('shield', 'knife', ('blood', 'cracks')), 'deploy_barrier': ('shield', 'wrench', ('glow',)),
+ 'reinforced_casing': ('shield', 'gear', ()),
+ 'mimicked_voice': ('mouth', 'ear', ('waves',)), 'last_words': ('mouth', 'skull', ('drips',)),
+ 'whispered_name': ('ear', 'mouth', ('smoke',)), 'unspeakable_truth': ('mouth', 'eye', ('eyes',)),
+ 'it_speaks_through_me': ('mouth', 'shadow', ('waves', 'drips')), 'whispers': ('mouth', None, ('many', 'waves')),
+ 'familiar_voice': ('radio', 'mouth', ('waves',)),
+ 'brass_splinter': ('knife', 'gear', ('blood',)), 'shiv': ('knife', None, ('blood',)), 'cornered': ('knife', 'shadow', ()),
+ 'scalpel': ('scalpel', None, ('glow',)), 'anatomy_lesson': ('scalpel', 'bone', ()), 'dissection': ('scalpel', 'wound', ('blood',)),
+ 'static': ('radio', 'bolt', ('lines',)), 'spark_gap': ('bolt', None, ('sparks',)), 'arc_welder': ('bolt', 'wrench', ('glow', 'sparks')),
+ 'short_circuit': ('bolt', 'battery', ('smoke',)), 'emp_charge': ('grenade', 'bolt', ('sparks',)), 'emp_burst': ('bolt', None, ('impact', 'waves')),
+ 'termination_order': ('paper', 'skull', ()), 'quarantine_order': ('paper', 'lock', ()), 'cross_reference': ('paper', 'eye', ()),
+ 'transcribe_the_screaming': ('paper', 'mouth', ('drips',)), 'forbidden_index': ('paper', 'spiral', ()), 'redacted_truth': ('paper', None, ('redact',)),
+ 'sweeping_fire': ('rifle', 'bullets', ('lines',)), 'quick_reload': ('bullets', 'hand', ()), 'suppressive_burst': ('bullets', None, ('impact',)),
+ 'advance_under_fire': ('dodge', 'bullets', ('lines',)), 'last_magazine': ('bullets', 'skull', ()), 'suppressing_fire': ('rifle', None, ('sparks', 'smoke')),
+ 'breaching_shot': ('rifle', 'door', ('impact',)), 'rifle_butt': ('rifle', 'teeth', ('blood',)),
+ 'fist': ('fist', None, ('impact',)), 'scrap_fight': ('fist', 'wrench', ()), 'cheap_shot': ('fist', None, ('lines',)),
+ 'frenzied_assault': ('fist', None, ('many', 'blood')), 'raw_knuckles': ('fist', None, ('blood', 'drips')),
+ 'infected_bite': ('teeth', 'drop', ('drips',)), 'bite_back': ('teeth', None, ('impact',)), 'off_the_leash': ('teeth', 'chain', ()),
+ 'count_your_teeth': ('teeth', None, ('many',)),
+ 'bleed_for_it': ('drop', 'knife', ()), 'berserk': ('drop', None, ('impact', 'blood')), 'cold_blood': ('drop', None, ('frost',)),
+ 'stolen_blood': ('drop', 'syringe', ()),
+ 'toxic_dart': ('syringe', None, ('drips',)), 'combat_stimulant': ('syringe', 'heart', ()), 'tranquilizer': ('syringe', None, ('lines',)),
+ 'sedate': ('syringe', 'brain', ()),
+ 'seal_bulkhead': ('door', 'lock', ()), 'emergency_override': ('door', 'alarm', ()), 'let_it_in': ('door', 'shadow', ()),
+ 'you_are_the_door': ('door', None, ('eyes', 'drips')),
+ 'look_closer': ('eye', None, ('glow',)), 'forbidden_insight': ('eye', 'brain', ()), 'cognitohazard_slide': ('eye', 'spiral', ()),
+ 'too_many_eyes': ('eye', None, ('many', 'eyes')),
+ 'sentry_gun': ('turret', None, ('sparks',)), 'second_turret': ('turret', None, ('many',)), 'automated_defense': ('turret', 'shield', ()),
+ 'relay_turret': ('turret', 'radio', ('waves',)),
+ 'guilt': ('chain', 'hand', ()), 'dead_weight': ('chain', 'skull', ()), 'tripwire': ('chain', 'grenade', ()),
+ 'duck': ('dodge', None, ('lines',)), 'roll_aside': ('dodge', None, ('smoke',)), 'step_back': ('dodge', 'teeth', ()),
+ 'expendable': ('skull', 'paper', ()), 'cannon_fodder': ('skull', None, ('many',)), 'nothing_left': ('skull', None, ('cracks', 'smoke')),
+ 'spite': ('flame', 'heart', ()), 'incendiary_round': ('flame', 'bullets', ()), 'burn_the_wing': ('flame', None, ('smoke', 'sparks')),
+ 'lucid_moment': ('brain', None, ('glow',)), 'knowledge_is_power': ('brain', 'bolt', ()), 'psych_profile': ('brain', 'paper', ()),
+ 'amnesia_haze': ('cloud', 'brain', ()), 'flood_with_gas': ('cloud', 'skull', ()),
+ 'swallow_it': ('pill', 'mouth', ()), 'amnestic_dose': ('pill', 'cloud', ()),
+ 'survivor': ('heart', 'bandage', ()), 'steady_breathing': ('heart', None, ('waves',)),
+ 'baton_strike': ('baton', None, ('impact',)), 'restraint_baton': ('baton', 'bolt', ()),
+ 'double_tap': ('pistol', None, ('sparks', 'lines')), 'mercy_shot': ('pistol', 'skull', ()),
+ 'containment_net': ('net', None, ()), 'ritual_containment': ('net', 'eye', ()),
+ 'field_dressing': ('bandage', None, ('blood',)), 'field_triage': ('bandage', 'syringe', ()),
+ 'caustic_spray': ('flask', None, ('drips', 'smoke')), 'specimen_jar': ('flask', 'eye', ()),
+ 'flare': ('flare', None, ('glow',)), 'magnesium_rounds': ('bullets', 'flare', ('glow',)),
+ 'floodlight': ('sun', None, ('glow',)), 'arc_lamp': ('sun', 'bolt', ()),
+ 'breach_protocol': ('alarm', None, ('waves',)), 'cascade_failure': ('alarm', 'gear', ('sparks',)),
+ 'steady_hands': ('hand', 'scalpel', ()), 'shaking_hands': ('hand', None, ('shake',)),
+ 'the_pattern': ('spiral', None, ('many',)), 'under_skin': ('wound', 'spiral', ()),
+ 'wrench': ('wrench', None, ('sparks',)), 'patch_job': ('wrench', 'bandage', ()),
+ 'overclock': ('gear', 'bolt', ('sparks',)), 'pressure_valve': ('gear', 'cloud', ()),
+ 'stun_grenade': ('grenade', None, ('impact',)), 'barbed_rig': ('spikes', 'chain', ()), 'wrong_shadow': ('shadow', None, ('drips',)),
+}
+
+
+
+# New motifs used by the card compositions.
+M['ear'] = lambda a, b: (p('M-10 -52 C30 -56 46 -30 40 -2 C36 18 18 22 14 40 C10 56 -14 58 -22 42', a)
+    + p('M-10 -52 C30 -56 46 -30 40 -2 C36 18 18 22 14 40 C10 56 -14 58 -22 42 C-30 30 -36 -40 -10 -52 Z', a)
+    + st('M-4 -30 C16 -34 24 -16 16 0 C10 10 0 8 2 20', b, 7))
+M['radio'] = lambda a, b: (r(-44, -24, 88, 66, a, 12) + r(0, -24, 44, 66, b, 10) + st('M-30 -24 L-44 -60', a, 5)
+    + c(-20, 10, 16, ink) + c(-20, 10, 7, b) + ''.join(r(8, y, 26, 5, ink, 2) for y in (-8, 4, 16, 28)))
+M['lock'] = lambda a, b: (st('M-24 -6 L-24 -26 C-24 -58 24 -58 24 -26 L24 -6', b, 12) + r(-40, -10, 80, 64, a, 12)
+    + r(0, -10, 40, 64, b, 10) + c(0, 16, 9, ink) + r(-4, 18, 8, 20, ink, 3))
+M['bone'] = lambda a, b: (r(-46, -10, 92, 20, a, 10, -24, 0, 0) + ''.join(c(x, y, 13, a) for x, y in ((-50, 8), (-38, 28), (38, -28), (50, -8)))
+    + r(-46, 2, 92, 8, b, 4, -24, 0, 0))
+M['wound'] = lambda a, b: (p('M-56 -10 C-20 -34 20 -34 56 -10 C20 22 -20 22 -56 -10 Z', '#e7b3a6')
+    + p('M-46 -8 C-16 -22 16 -22 46 -8 C16 10 -16 10 -46 -8 Z', '#7a1410')
+    + ''.join(st(f'M{x} -24 L{x + 8} 8', '#2a1a18', 4) for x in (-36, -18, 0, 18)))
+M['scalpel'] = lambda a, b: (r(-64, -6, 80, 14, a, 6, -18, 0, 0) + p('M16 -16 C40 -26 62 -18 66 -10 L18 2 Z', '#e8eef2', ' transform="rotate(-18)"')
+    + p('M16 -6 L66 -10 L18 2 Z', '#b8c4cc', ' transform="rotate(-18)"'))
+M['battery'] = lambda a, b: (r(-50, -26, 92, 52, a, 10) + r(-4, -26, 46, 52, b, 8) + r(42, -10, 12, 20, b, 4)
+    + p('M-12 -16 L-28 4 L-16 4 L-22 18 L-4 -4 L-16 -4 Z', ink))
+
+BLOOD, BLOOD_DARK = '#b3261e', '#6e140e'
+
+
+def _fx_back(fx, rng, a, b):
+    out = ''
+    if 'glow' in fx:
+        out += ''.join(f'<circle r="{rr}" fill="{a}" opacity="{o}"></circle>' for rr, o in ((96, .08), (74, .12), (54, .16)))
+    if 'impact' in fx:
+        pts = ' '.join(f'{(78 if i % 2 else 40) * math.cos(i * math.pi / 8):.1f},{(62 if i % 2 else 32) * math.sin(i * math.pi / 8):.1f}' for i in range(16))
+        out += f'<polygon points="{pts}" fill="{a}" opacity=".22"></polygon>'
+    if 'smoke' in fx:
+        out += ''.join(c(rng.randint(-110, 110), rng.randint(-50, 50), rng.randint(14, 30), '#8a8380') for _ in range(7)).replace('fill=', 'opacity=".22" fill=')
+    return out
+
+
+def _fx_front(fx, rng, a, b):
+    out = ''
+    if 'blood' in fx:
+        for _ in range(9):
+            x, y = rng.randint(-120, 120), rng.randint(-60, 60)
+            out += c(x, y, rng.randint(3, 9), rng.choice((BLOOD, BLOOD_DARK)))
+        x, y = rng.randint(-70, 70), rng.randint(-30, 30)
+        out += p(f'M{x} {y} q12 -18 26 -4 q14 -10 10 8 q14 8 -4 14 q-6 14 -16 2 q-18 6 -16 -8 q-14 -8 0 -12 Z', BLOOD, ' opacity=".9"')
+    if 'drips' in fx:
+        for _ in range(5):
+            x, h = rng.randint(-90, 90), rng.randint(16, 46)
+            out += r(x - 3, -75, 6, h, BLOOD, 3) + c(x, -75 + h, 5, BLOOD)
+    if 'sparks' in fx:
+        for _ in range(9):
+            ang = rng.uniform(0, 2 * math.pi); d0 = rng.randint(40, 60); d1 = d0 + rng.randint(12, 26)
+            out += st(f'M{d0 * math.cos(ang):.0f} {d0 * math.sin(ang):.0f} L{d1 * math.cos(ang):.0f} {d1 * math.sin(ang):.0f}', '#ffd23f', 4)
+    if 'cracks' in fx:
+        for _ in range(3):
+            x, y = rng.randint(-100, 100), rng.randint(-50, 50)
+            d = f'M{x} {y}' + ''.join(f' l{rng.randint(-18, 18)} {rng.randint(6, 18) * rng.choice((-1, 1))}' for _ in range(4))
+            out += st(d, ink, 3)
+    if 'lines' in fx:
+        out += ''.join(st(f'M{-140 + i * 6} {y} L{-90 + i * 4} {y}', a, 4) for i, y in enumerate((-40, -18, 6, 30, 50)))
+    if 'waves' in fx:
+        out += ''.join(f'<path d="M{70 + i * 16} -30 Q{86 + i * 16} 0 {70 + i * 16} 30" stroke="{a}" stroke-width="5" fill="none" opacity="{.8 - i * .2}" stroke-linecap="round"></path>' for i in range(3))
+    if 'eyes' in fx:
+        for _ in range(5):
+            x, y, s = rng.randint(-125, 125), rng.randint(-60, 60), rng.randint(6, 10)
+            out += p(f'M{x - s * 1.6} {y} Q{x} {y - s * 1.4} {x + s * 1.6} {y} Q{x} {y + s * 1.4} {x - s * 1.6} {y} Z', '#f1ecd2') + c(x, y, s * .55, ink)
+    if 'redact' in fx:
+        out += ''.join(r(-46, y, w, 12, ink, 2) for y, w in ((-30, 70), (-10, 90), (12, 60), (32, 80)))
+    if 'frost' in fx:
+        for _ in range(10):
+            x, y = rng.randint(-120, 120), rng.randint(-60, 60)
+            out += st(f'M{x - 5} {y} L{x + 5} {y} M{x} {y - 5} L{x} {y + 5}', '#e8f4ff', 2)
+    return out
+
+
+def _place(motif, a, b, x, y, scale, rot=0, extra=''):
+    return f'<g transform="translate({x} {y}) rotate({rot}) scale({scale})"{extra}>{M[motif](a, b)}</g>'
+
 
 def card(card_id, kind):
     surface, light, shade = TYPE[kind]
     seed = zlib.crc32(card_id.encode())
+    rng = random.Random(seed)
     lobes, rot = 4 + seed % 9, seed % 90
     x = 150 + (seed >> 8) % 60 - 30
     back = f'<path d="{blob(x, 75, 92, lobes, 9, rot)}" fill="{shade}" opacity=".35"></path>'
     dots = ''.join(f'<circle cx="{(seed >> (i * 3)) % 300}" cy="{(seed >> (i * 2 + 5)) % 150}" r="{3 + i % 3}" fill="{light}" opacity=".25"></circle>' for i in range(6))
-    motif = M[CARD_MOTIF.get(card_id, 'question')](light, shade)
+    main, second, fx = CARD_ART.get(card_id, (CARD_MOTIF.get(card_id, 'question'), None, ()))
     tilt = (seed >> 4) % 21 - 10
+    body = _fx_back(fx, rng, light, shade)
+    mx = -34 if second else 0
+    if 'many' in fx:
+        body += ''.join(_place(main, light, shade, mx + dx, dy, .55, tilt + dr) for dx, dy, dr in ((-58, -14, -14), (8, 18, 6), (68, -16, 18)))
+    else:
+        if 'shake' in fx:
+            body += ''.join(_place(main, light, shade, mx + dx, 0, .95, tilt + dr, ' opacity=".3"') for dx, dr in ((-14, -8), (14, 8)))
+        body += _place(main, light, shade, mx, 0, .95, tilt)
+    if second:
+        body += _place(second, light, shade, 70, 14, .6, -tilt)
+    body += _fx_front(fx, rng, light, shade)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="300" height="150" viewBox="0 0 300 150">'
             f'<rect width="300" height="150" fill="{surface}"></rect>{back}{dots}'
-            f'<g transform="translate(150 75) rotate({tilt}) scale(.95)">{motif}</g></svg>')
+            f'<g transform="translate(150 75)">{body}</g></svg>')
 
 
 # Icons for statuses, intents and rooms: the motif alone, on a transparent background.
