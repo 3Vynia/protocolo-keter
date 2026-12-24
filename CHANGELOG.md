@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Daily descent: a toggle on the character screen that uses the day's seed, so everyone plays the same map, rewards and events that day.
 - Threat levels: each win opens the next of five, chosen on the character screen. They add up: tougher elites and bosses, tougher enemies, less healing at rest, Guilt from the start and enemies with Strength. The level shows in the run header, and Clearance shows the highest one opened.
 - The SCP-330 and SCP-427 choices now name the curse and relic they give.
 

@@ -312,6 +312,9 @@
   "combat.withdrew": "IT SINKS INTO THE WALL",
   "combat.won": "THREAT NEUTRALIZED",
 
+  "daily.hint": "Today's seed, {seed}: the same map, rewards and events for every player today.",
+  "daily.label": "Daily descent",
+
   "dossier.containable": "Can be contained. Reduce its Containment ({amount}) to 0 and it will fight for you for {turns} turns.",
   "dossier.raises_dead": "Raises fallen enemies as SCP-049-2, once each.",
 

@@ -84,7 +84,8 @@ func _show_characters() -> void:
 	var select: CharacterScreen = CharacterScreen.new()
 	_replace(select)
 	select.setup(_data, profile)
-	select.chosen.connect(func(character_id: String) -> void: _on_character_chosen(character_id, select.threat))
+	select.chosen.connect(func(character_id: String) -> void:
+		_on_character_chosen(character_id, select.threat, select.daily))
 	select.done.connect(show_title)
 
 
@@ -122,9 +123,17 @@ func _show_archive() -> void:
 	archive.done.connect(show_title)
 
 
-func _on_character_chosen(character_id: String, threat: int = 0) -> void:
+func _on_character_chosen(character_id: String, threat: int = 0, daily: bool = false) -> void:
 	var seed_text: String = _arg_value(SEED_ARG)
+	if daily:
+		seed_text = daily_seed()
 	start_run(_random_seed() if seed_text.is_empty() else seed_text, character_id, threat)
+
+
+## Seed of the daily descent: the same for every player on the same (UTC) day.
+static func daily_seed() -> String:
+	var today: Dictionary = Time.get_date_dict_from_system(true)
+	return "DAILY-%04d%02d%02d" % [today["year"], today["month"], today["day"]]
 
 
 func start_run(seed_text: String, character_id: String = "field_agent", threat: int = 0) -> void:

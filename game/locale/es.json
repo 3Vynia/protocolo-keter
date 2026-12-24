@@ -312,6 +312,9 @@
   "combat.withdrew": "SE HUNDE EN LA PARED",
   "combat.won": "AMENAZA NEUTRALIZADA",
 
+  "daily.hint": "La semilla de hoy, {seed}: el mismo mapa, recompensas y eventos para todo el mundo hoy.",
+  "daily.label": "Descenso diario",
+
   "dossier.containable": "Se puede contener. Baja su contención ({amount}) a 0 y luchará por ti {turns} turnos.",
   "dossier.raises_dead": "Reanima a los enemigos caídos como SCP-049-2, una vez a cada uno.",
 

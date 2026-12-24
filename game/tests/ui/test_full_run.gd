@@ -141,6 +141,15 @@ func test_title_menu() -> void:
 		check(_main.screen is CharacterScreen, "character select in %s" % code)
 		await _press((_main.screen as CharacterScreen).start_buttons["field_agent"])
 		check(_main.screen is StoryScreen, "starts in %s" % code)
+	# Daily descent: the button turns it on and the run uses today's seed.
+	_main.show_title()
+	await _frames()
+	await _press((_main.screen as TitleScreen).start_button)
+	var select: CharacterScreen = _main.screen as CharacterScreen
+	await _press(select.daily_button)
+	check(select.daily, "the daily descent is on")
+	await _press(select.start_buttons["field_agent"])
+	check_eq(_main.run.rng.seed_text, Main.daily_seed(), "the run uses the day's seed")
 	await _close()
 
 

@@ -17,6 +17,9 @@ var threat: int = 0
 ## One pill per unlocked threat level, by level.
 var threat_buttons: Array[Button] = []
 var _threat_text: Label
+## Daily descent: the day's seed, the same for everyone.
+var daily: bool = false
+var daily_button: Button
 
 
 func setup(data: GameData, profile: Profile) -> void:
@@ -53,9 +56,18 @@ func setup(data: GameData, profile: Profile) -> void:
 		radii.assign(shapes[i % shapes.size()] as Array)
 		cards.add_child(_dossier(data, character, radii))
 		i += 1
+	var options: HBoxContainer = HBoxContainer.new()
+	options.alignment = BoxContainer.ALIGNMENT_CENTER
+	options.add_theme_constant_override("separation", 24)
+	content.add_child(options)
+	daily_button = UiKit.shaped_button("", _toggle_daily, UiKit.CONTAINER_HIGH, UiKit.TEXT, [999, 999, 999, 999], 38)
+	daily_button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	daily_button.tooltip_text = Localization.text("daily.hint", {"seed": Main.daily_seed()})
+	options.add_child(daily_button)
+	_toggle_daily(false)
 	if profile.threat_unlocked > 0:
 		threat = profile.threat_unlocked
-		content.add_child(_threat_row(profile.threat_unlocked))
+		options.add_child(_threat_row(profile.threat_unlocked))
 	_refresh()
 	# Entrance: they only fade in; moving them would fight the width layout.
 	if Fx.animations:
@@ -204,3 +216,13 @@ func _pick_threat(level: int) -> void:
 			threat_buttons[i].add_theme_stylebox_override(state, style)
 		threat_buttons[i].add_theme_color_override("font_color", UiKit.ON_PRIMARY if chosen_one else UiKit.TEXT)
 	_threat_text.text = Localization.text("threat.%d" % level)
+
+
+## With no argument it flips the daily descent on or off.
+func _toggle_daily(on: Variant = null) -> void:
+	daily = not daily if on == null else on == true
+	daily_button.text = ("☀ " if daily else "") + Localization.text("daily.label")
+	var style: StyleBoxFlat = UiKit.pill_style(Color("ffe08b") if daily else UiKit.CONTAINER_HIGH)
+	for state: String in ["normal", "hover", "pressed", "focus"]:
+		daily_button.add_theme_stylebox_override(state, style)
+	daily_button.add_theme_color_override("font_color", Color("3d3000") if daily else UiKit.TEXT)
