@@ -218,6 +218,27 @@ def scp_178():
     return frame('#121418', body, '#e0483c')
 
 
+def scp_1048():
+    # A small teddy bear, about 33 cm tall, standing in a corridor and waving;
+    # a poster on the wall bans teddy bears from the site.
+    fur, fur_s, muzzle = '#b98a5e', '#9a6e46', '#e0c49e'
+    body = (r(120, 250, 520, 60, '#2a2e34', 12)
+            + r(470, 70, 120, 150, '#e8e4dc', 8) + c(530, 130, 40, '#e0483c') + c(530, 130, 30, '#e8e4dc')
+            + c(522, 118, 10, fur) + c(538, 118, 10, fur) + c(530, 134, 16, fur)
+            + st('M502 102 L558 158', '#e0483c', 8)
+            + ''.join(r(490, 186 + k * 12, 80 - k * 14, 6, '#8a8f99', 3) for k in range(2))
+            + c(300, 230, 46, fur_s) + c(300, 222, 42, fur) + c(300, 232, 22, muzzle)
+            + c(300, 150, 42, fur) + c(266, 116, 16, fur) + c(334, 116, 16, fur) + c(266, 116, 8, muzzle) + c(334, 116, 8, muzzle)
+            + c(300, 162, 16, muzzle) + c(300, 156, 6, '#2a1a14') + c(284, 142, 5, '#1a1110') + c(316, 142, 5, '#1a1110')
+            + st('M294 168 C298 172 302 172 306 168', '#2a1a14', 3)
+            + p('M262 210 C244 196 238 176 246 160 L258 164 C254 178 260 192 272 202 Z', fur_s)
+            + c(250, 160, 11, fur)
+            + r(318, 204, 30, 18, fur_s, 9, 30, 330, 212)
+            + c(280, 276, 16, fur_s) + c(320, 276, 16, fur_s)
+            + st('M224 150 C216 156 216 166 222 172 M212 142 C200 152 200 170 210 180', '#f1dedc', 3))
+    return frame('#15171c', body, '#e0c49e')
+
+
 def scp_427():
     # Small spherical locket of ornately carved polished silver; open, a
     # small glowing orb at its centre. Beside it, the exposure log.
@@ -240,6 +261,6 @@ def scene(key):
     return frame(bg, ''.join(put(*it) for it in items))
 
 
-ART = {'events/scp_261': scp_261, 'events/scp_178': scp_178, 'events/scp_005': scp_005, 'events/scp_1025': scp_1025, 'events/scp_330': scp_330, 'events/scp_427': scp_427, 'events/scp_012': scp_012, 'events/scp_999': scp_999, 'events/scp_131': scp_131, 'events/scp_035': scp_035, 'events/scp_294': scp_294, 'events/scp_500': scp_500, 'events/scp_914': scp_914}
+ART = {'events/scp_1048': scp_1048, 'events/scp_261': scp_261, 'events/scp_178': scp_178, 'events/scp_005': scp_005, 'events/scp_1025': scp_1025, 'events/scp_330': scp_330, 'events/scp_427': scp_427, 'events/scp_012': scp_012, 'events/scp_999': scp_999, 'events/scp_131': scp_131, 'events/scp_035': scp_035, 'events/scp_294': scp_294, 'events/scp_500': scp_500, 'events/scp_914': scp_914}
 for _k in SCENES:
     ART['events/' + _k] = (lambda k=_k: scene(k))
