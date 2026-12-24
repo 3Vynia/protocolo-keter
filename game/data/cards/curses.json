@@ -6,5 +6,7 @@
   {"id": "static", "type": "curse", "rarity": "special", "cost": 0, "keywords": ["unplayable", "ethereal"], "effects": []},
   {"id": "mimicked_voice", "type": "curse", "rarity": "special", "cost": 0, "keywords": ["unplayable", "ethereal"], "effects": [], "hand_effects": [{"type": "lose_sanity", "amount": 3}]},
   {"id": "amnesia_haze", "type": "curse", "rarity": "special", "cost": 0, "keywords": ["unplayable", "ethereal"], "effects": []},
-  {"id": "golgotha_score", "type": "curse", "rarity": "special", "cost": 0, "keywords": ["unplayable"], "effects": [], "hand_effects": [{"type": "lose_hp", "amount": 3}, {"type": "lose_sanity", "amount": 2}]}
+  {"id": "golgotha_score", "type": "curse", "rarity": "special", "cost": 0, "keywords": ["unplayable"], "effects": [], "hand_effects": [{"type": "lose_hp", "amount": 3}, {"type": "lose_sanity", "amount": 2}]},
+  {"id": "phantom_pain", "type": "curse", "rarity": "special", "cost": 0, "keywords": ["unplayable"], "effects": [], "hand_effects": [{"type": "lose_hp", "amount": 2}]},
+  {"id": "flesh_growth", "type": "curse", "rarity": "special", "cost": 0, "keywords": ["unplayable"], "effects": [], "hand_effects": [{"type": "lose_sanity", "amount": 4}]}
 ]

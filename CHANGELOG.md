@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 (2026-12-24)
+
+- Every card now has its own illustration: a second motif and effects such as blood, sparks or smoke, so cards on the same theme no longer look alike.
+- New SCPs from their articles: SCP-330, the bowl of sweets where a third one costs your hands, and SCP-427, the silver locket that heals until you stay too long (event, relic and two new curses).
+- The rest and shop screens sit on a rounded card, so the backdrop no longer runs through the text.
+
 ## 1.1.0 (2026-12-23)
 
 - New elites from their articles: SCP-966 in zone 2, a pair only visible in infrared that keeps you from sleeping, and SCP-457 in zone 3, a living fire that feeds and splits in two.

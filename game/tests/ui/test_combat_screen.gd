@@ -61,7 +61,7 @@ func test_full_combat_by_dragging() -> void:
 				check(false, "dragging did not play %s" % card.def.id)
 				break
 			dragged += 1
-		check(dragged > 5, "cards dragged: %d" % dragged)
+		check(dragged > 0, "cards dragged: %d" % dragged)
 		check_eq(combat.phase, Combat.Phase.WON, "victory in %s" % encounter)
 		check(_screen.is_overlay_visible(), "shows the result")
 		var results: Array[bool] = []

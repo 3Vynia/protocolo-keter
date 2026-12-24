@@ -166,6 +166,7 @@ CARD_ART = {
  'the_pattern': ('spiral', None, ('many',)), 'under_skin': ('wound', 'spiral', ()),
  'wrench': ('wrench', None, ('sparks',)), 'patch_job': ('wrench', 'bandage', ()),
  'overclock': ('gear', 'bolt', ('sparks',)), 'pressure_valve': ('gear', 'cloud', ()),
+ 'phantom_pain': ('hand', None, ('shake', 'drips')), 'flesh_growth': ('wound', 'drop', ('eyes',)),
  'stun_grenade': ('grenade', None, ('impact',)), 'barbed_rig': ('spikes', 'chain', ()), 'wrong_shadow': ('shadow', None, ('drips',)),
 }
 
@@ -188,6 +189,10 @@ M['scalpel'] = lambda a, b: (r(-64, -6, 80, 14, a, 6, -18, 0, 0) + p('M16 -16 C4
     + p('M16 -6 L66 -10 L18 2 Z', '#b8c4cc', ' transform="rotate(-18)"'))
 M['battery'] = lambda a, b: (r(-50, -26, 92, 52, a, 10) + r(-4, -26, 46, 52, b, 8) + r(42, -10, 12, 20, b, 4)
     + p('M-12 -16 L-28 4 L-16 4 L-22 18 L-4 -4 L-16 -4 Z', ink))
+
+M['locket'] = lambda a, b: (''.join(f'<circle r="{rr}" fill="#fff3b0" opacity="{o}"></circle>' for rr, o in ((60, .1), (44, .16)))
+    + c(0, 6, 40, '#b8bec8') + p('M-40 6 A40 40 0 0 1 40 6 Z', '#d8dde4') + c(0, 6, 28, '#2a2f36') + c(0, 6, 13, '#fff3b0') + c(0, 6, 6, '#fff')
+    + st('M-14 -40 C-14 -54 14 -54 14 -40', '#c9ced6', 6))
 
 BLOOD, BLOOD_DARK = '#b3261e', '#6e140e'
 
@@ -289,7 +294,7 @@ RELIC = {
  'field_rations': 'box', 'amnestic_ampoules': 'pill', 'cracked_visor': 'eye', 'gas_mask': 'skull', 'spent_casing': 'bullets',
  'cattle_prod': 'bolt', 'siren_tooth': 'teeth', 'black_box': 'box', 'clockwork_key': 'gear', 'saints_finger': 'hand',
  'scp_131': 'eye_pod', 'research_log': 'paper', 'prison_tattoo': 'spiral', 'jury_rig': 'wrench', 'lavender_sachet': 'flower', 'scp_500': 'pill',
- 'lead_lined_case': 'box', 'flare_pack': 'flare',
+ 'lead_lined_case': 'box', 'flare_pack': 'flare', 'scp_427': 'locket',
 }
 M['flower'] = lambda a, b: st('M0 56 L0 -10', '#5a8a4a', 7) + ''.join(c(dx, dy, 9, '#9a6cd8' if i % 2 else '#8a5cc8') for i, (dx, dy) in enumerate(((0, -50), (-8, -36), (8, -32), (-6, -20), (6, -14)))) + r(-30, 10, 60, 46, a, 18) + r(0, 10, 30, 46, b, 14)
 M['eye_pod'] = lambda a, b: (p('M0 -58 C14 -36 30 -22 30 4 C30 30 16 36 0 36 C-16 36 -30 30 -30 4 C-30 -22 -14 -36 0 -58 Z', '#c8602a')

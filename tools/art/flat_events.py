@@ -138,12 +138,47 @@ SCENES = {
  'wounded_guard': ('#1a1f2a', [('shield', 320, 170, 1.4, '#2f3f6e', '#243258', 0), ('bandage', 470, 170, 1.2, '#e8e4ef', '#c9c4d4', 0), ('drop', 400, 240, .6, '#e0362c', '#a8221a', 0)]),
 }
 
+def scp_330():
+    # Small round stainless steel bowl of individually wrapped sweets with a
+    # handwritten note taped to its side, on an office desk.
+    wrappers = ''.join(r(x, y, 34, 18, col, 9, rot) + p(f'M{x} {y + 9} L{x - 12} {y} L{x - 12} {y + 18} Z', col)
+                       + p(f'M{x + 34} {y + 9} L{x + 46} {y} L{x + 46} {y + 18} Z', col)
+                       for x, y, rot, col in ((300, 132, -10, '#ff8ab0'), (346, 120, 6, '#8fc4ff'), (396, 126, -4, '#ffe08b'),
+                                              (440, 134, 12, '#8fd88a'), (326, 146, 14, '#d6a3ff'), (412, 146, -14, '#ff8a7a')))
+    body = (r(80, 236, 600, 30, '#5a3f2e', 10) + r(80, 256, 600, 84, '#3f2b20', 0)
+            + wrappers
+            + p('M250 150 L510 150 C506 214 452 246 380 246 C308 246 254 214 250 150 Z', '#c8ced6')
+            + p('M380 150 L510 150 C506 214 452 246 380 246 Z', '#9aa2ad')
+            + r(244, 144, 272, 14, '#e8edf2', 7)
+            + r(300, 176, 120, 50, '#f4f1ea', 4, -3, 360, 200) + r(296, 172, 30, 10, '#e8dcc0', 2, -3)
+            + st('M312 192 C322 186 330 196 340 190 C350 184 358 196 368 190 C378 184 388 194 398 190', '#1a1110', 3)
+            + st('M312 208 C326 202 338 212 352 206 C362 202 372 210 380 206', '#1a1110', 3)
+            + st('M392 206 L392 214 M400 206 L400 214', '#1a1110', 3))
+    return frame('#1c1714', body, '#ffe08b')
+
+
+def scp_427():
+    # Small spherical locket of ornately carved polished silver; open, a
+    # small glowing orb at its centre. Beside it, the exposure log.
+    glow = ''.join(f'<circle cx="400" cy="170" r="{rr}" fill="#fff3b0" opacity="{o}"></circle>' for rr, o in ((150, .05), (110, .08), (76, .12)))
+    body = (r(110, 230, 540, 80, '#2a2f36', 16) + r(130, 214, 500, 40, '#4a5260', 12)
+            + r(170, 70, 150, 190, '#e8e4dc', 6, -6, 245, 165)
+            + ''.join(r(186, 96 + i * 22, 110 - (i % 3) * 18, 6, '#6a6f78', 3, -6, 245, 165) for i in range(6))
+            + r(186, 228, 60, 6, '#a8221a', 3, -6, 245, 165)
+            + glow
+            + p('M330 170 A70 70 0 0 1 470 170 L452 170 A52 52 0 0 0 348 170 Z', '#c9ced6')
+            + c(400, 190, 64, '#b8bec8') + c(400, 190, 48, '#2a2f36') + c(400, 190, 64, '#8a909a').replace('fill="#8a909a"', 'fill="none" stroke="#e8edf2" stroke-width="5"')
+            + ''.join(st(f'M{400 + 56 * __import__("math").cos(a / 10)} {190 + 56 * __import__("math").sin(a / 10)} l6 6', '#e8edf2', 3) for a in range(0, 63, 7))
+            + c(400, 190, 22, '#fff3b0') + c(400, 190, 12, '#ffffff')
+            + st('M360 262 C380 280 420 280 440 262', '#c9ced6', 5))
+    return frame('#141820', body, '#fff3b0')
+
 
 def scene(key):
     bg, items = SCENES[key]
     return frame(bg, ''.join(put(*it) for it in items))
 
 
-ART = {'events/scp_012': scp_012, 'events/scp_999': scp_999, 'events/scp_131': scp_131, 'events/scp_035': scp_035, 'events/scp_294': scp_294, 'events/scp_500': scp_500, 'events/scp_914': scp_914}
+ART = {'events/scp_330': scp_330, 'events/scp_427': scp_427, 'events/scp_012': scp_012, 'events/scp_999': scp_999, 'events/scp_131': scp_131, 'events/scp_035': scp_035, 'events/scp_294': scp_294, 'events/scp_500': scp_500, 'events/scp_914': scp_914}
 for _k in SCENES:
     ART['events/' + _k] = (lambda k=_k: scene(k))
