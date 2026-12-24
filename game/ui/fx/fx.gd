@@ -17,6 +17,7 @@ var _material: ShaderMaterial = ShaderMaterial.new()
 var _players: Array[AudioStreamPlayer] = []
 var _next_voice: int = 0
 var _ambient: AudioStreamPlayer = AudioStreamPlayer.new()
+var _ambient_track: String = ""
 
 
 func _ready() -> void:
@@ -37,11 +38,7 @@ func _ready() -> void:
 		add_child(voice)
 		_players.append(voice)
 	add_child(_ambient)
-	var stream: AudioStreamWAV = load(SOUND_DIR.path_join("ambient.wav")) as AudioStreamWAV
-	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	stream.loop_end = floori(stream.get_length() * stream.mix_rate)
-	_ambient.stream = stream
-	_ambient.play()
+	_play_ambient("ambient")
 	set_muted(muted)
 	apply_settings()
 
@@ -62,6 +59,32 @@ static func apply_settings() -> void:
 		return
 	_current._ambient.volume_db = -14.0 + Settings.volume_db(Settings.ambient_volume)
 	_current._material.set_shader_parameter("madness_scale", 0.35 if Settings.reduce_motion else 1.0)
+
+
+## Changes the background loop: "ambient" (zone 1 and menus), "ambient_2",
+## "ambient_3" or "ambient_boss". The old loop fades out and the new one in.
+static func ambient(track: String) -> void:
+	if _current == null or _current._ambient_track == track:
+		return
+	var player: AudioStreamPlayer = _current._ambient
+	var target_db: float = player.volume_db
+	var fade: Tween = _current.create_tween()
+	fade.tween_property(player, "volume_db", -60.0, 0.8)
+	fade.tween_callback(func() -> void:
+		_current._play_ambient(track)
+		player.volume_db = -60.0)
+	fade.tween_property(player, "volume_db", target_db, 1.2)
+
+
+func _play_ambient(track: String) -> void:
+	var stream: AudioStreamWAV = load(SOUND_DIR.path_join(track + ".wav")) as AudioStreamWAV
+	if stream == null:
+		return
+	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	stream.loop_end = floori(stream.get_length() * stream.mix_rate)
+	_ambient_track = track
+	_ambient.stream = stream
+	_ambient.play()
 
 
 static func sound(sound_name: String, volume_db: float = -4.0) -> void:

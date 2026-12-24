@@ -57,6 +57,7 @@ func show_title() -> void:
 	run = null
 	Fx.clear_signal()
 	Fx.set_madness(0)
+	Fx.ambient("ambient")
 	var title: TitleScreen = TitleScreen.new()
 	_replace(title)
 	title.setup(RunSave.exists(save_path()))
@@ -145,6 +146,8 @@ func _tell(id: String, scene: String, next: Callable) -> void:
 ## Screen for the current phase of the run.
 func _show_phase() -> void:
 	_autosave()
+	if run.phase not in [Run.Phase.WON, Run.Phase.LOST]:
+		Fx.ambient("ambient" if run.zone == 1 else "ambient_%d" % run.zone)
 	if run.phase == Run.Phase.MAP and run.zone != _zone_told:
 		_zone_told = run.zone
 		# Going down: the screen fades in from black with a dull thud.
@@ -205,6 +208,8 @@ func _show_combat() -> void:
 	var combat: Combat = run.make_combat()
 	# Now we know who they face: it is recorded in the archive.
 	_autosave()
+	if run.encounter.kind == "boss":
+		Fx.ambient("ambient_boss")
 	var combat_screen: CombatScreen = CombatScreen.new()
 	_replace(combat_screen)
 	combat_screen.setup(combat, _data, run.character,

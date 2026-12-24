@@ -76,6 +76,62 @@ def ambient(seconds=16):
     return mix(body, gain(air[:n], 2.2))
 
 
+def _loop_noise(seconds, cutoff):
+    """Filtered noise whose end blends into its start."""
+    air, n, fade = noise(seconds + 1, cutoff), int(seconds * RATE), RATE
+    for i in range(fade):
+        air[i] = air[i] * i / fade + air[n + i] * (1 - i / fade)
+    return air[:n]
+
+
+def _place(seconds, event, times):
+    """Adds the event at each time, wrapping past the end so the loop stays seamless."""
+    n = int(seconds * RATE)
+    out = [0.0] * n
+    for t in times:
+        start = int(t * RATE)
+        for i, s in enumerate(event):
+            out[(start + i) % n] += s
+    return out
+
+
+def ambient_medical(seconds=16):
+    """Zone 2, the medical wing: a softer hum, a heart monitor and dripping."""
+    def snap(f):
+        return round(f * seconds) / seconds
+    hum = tone(seconds, lambda t: .6 * math.sin(math.tau * snap(50) * t) + .25 * math.sin(math.tau * snap(100) * t))
+    beep = gain(decay(sweep(.12, 988, 988), 18, .005), .45)
+    monitor = _place(seconds, beep, [i * 1.0 for i in range(16)])
+    drop = gain(decay(sweep(.18, 1400, 600), 30, .002), .35)
+    drips = _place(seconds, drop, [1.7, 5.2, 6.1, 9.8, 13.3, 14.9])
+    return mix(hum, monitor, drips, gain(_loop_noise(seconds, .03), 1.4))
+
+
+def ambient_deep(seconds=16):
+    """Zone 3, the depths: a deep organic drone that breathes, with wet pulses."""
+    def snap(f):
+        return round(f * seconds) / seconds
+    breath = lambda t: .55 + .45 * math.sin(math.tau * t / 8 - math.pi / 2)
+    drone = tone(seconds, lambda t: breath(t) * (math.sin(math.tau * snap(32.7) * t) + .6 * math.sin(math.tau * snap(49) * t)
+                                                 + .2 * math.sin(math.tau * snap(69.3) * t)))
+    pulse = gain(decay(sweep(.5, 70, 40), 7, .02), 1.2)
+    beats = _place(seconds, pulse, [0, .35, 4, 4.35, 8, 8.35, 12, 12.35])
+    wet = _loop_noise(seconds, .02)
+    wet = [s * breath(i / RATE) for i, s in enumerate(wet)]
+    return mix(drone, beats, gain(wet, 2.6))
+
+
+def ambient_boss(seconds=8):
+    """Boss fights: a dissonant pulse that does not let up."""
+    def snap(f):
+        return round(f * seconds) / seconds
+    drone = tone(seconds, lambda t: math.sin(math.tau * snap(55) * t) + .7 * math.sin(math.tau * snap(58.3) * t)
+                 + .3 * math.sin(math.tau * snap(110) * t))
+    hit = gain(decay(sweep(.35, 90, 45), 9, .01), 1.6)
+    pulse = _place(seconds, hit, [i * .5 for i in range(16)])
+    return mix(gain(drone, .7), pulse, gain(_loop_noise(seconds, .06), 1.2))
+
+
 save("hit", mix(decay(noise(.3, .35), 16), decay(sweep(.3, 150, 45), 13), gain(decay(noise(.12, .9), 45), .5)))
 save("block", mix(decay(sweep(.35, 520, 470, square), 14), decay(noise(.2, .6), 30), gain(decay(sweep(.35, 1310, 1290), 11), .5)), .5)
 save("card", decay(noise(.14, .5), 28, .02), .4)
@@ -101,3 +157,7 @@ save("swell", mix(*[gain([s * math.sin(min(1, i / RATE / 2.2) * math.pi / 2) * m
                    gain(decay(noise(4.5, .05), .6, 1.5), 1.5)), .5)
 # Security camera static cutting out: bursts of white noise with drop-outs.
 save("static", [s * (1.0 if (i // 1400) % 3 else 0.25) * math.exp(-i / RATE * 0.9) for i, s in enumerate(noise(1.6, .95))], .4)
+# Zone and boss loops, last so the sounds above keep their random sequence.
+save("ambient_2", ambient_medical(), .45)
+save("ambient_3", ambient_deep(), .45)
+save("ambient_boss", ambient_boss(), .45)

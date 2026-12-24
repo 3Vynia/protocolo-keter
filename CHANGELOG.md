@@ -3,6 +3,7 @@
 ## Unreleased
 
 - New SCPs from their articles: SCP-012 (event and the Unfinished Score curse), SCP-131 (event, and a relic that helps you watch SCP-173) and SCP-999 (event).
+- Each zone has its own background sound (ventilation hum, the medical wing's heart monitor and drips, the depths' breathing drone), and bosses get a tense pulse of their own.
 - On touch screens, hover effects and tooltips no longer stick after lifting a finger.
 
 ## 1.0.0 (2026-12-23)
