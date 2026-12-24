@@ -186,6 +186,38 @@ def scp_1025():
     return frame('#14181c', body, '#8fd88a')
 
 
+def scp_261():
+    # A large black vending machine with no front glass panel and a small
+    # keypad on the right side; snack packets inside, the tray lit.
+    rows = ''.join(r(210 + col * 62, 74 + row * 62, 48, 44, colr, 8)
+                   for row, cols in enumerate((('#e8c349', '#e8584a', '#7ac0e8'), ('#8fd88a', '#f29a3c', '#c78ad8'), ('#e8584a', '#1a1a1a', '#e8c349')))
+                   for col, colr in enumerate(cols))
+    body = (r(180, 40, 300, 290, '#121214', 14) + r(196, 58, 206, 200, '#26262b', 8) + rows
+            + ''.join(r(204, 116 + k * 62, 190, 6, '#3a3a40', 3) for k in range(3))
+            + r(414, 90, 50, 110, '#1e1e22', 8)
+            + ''.join(r(422 + (k % 3) * 14, 100 + (k // 3) * 16, 10, 10, '#8fd88a', 3) for k in range(12))
+            + r(420, 214, 38, 10, '#3a3a40', 4)
+            + r(206, 272, 190, 40, '#060607', 8) + r(220, 284, 60, 22, '#e8c349', 5)
+            + c(300, 290, 70, '#8fd88a').replace('fill="#8fd88a"', 'fill="#8fd88a" opacity=".06"'))
+    return frame('#0e1012', body, '#8fd88a')
+
+
+def scp_178():
+    # White cardboard 3-D glasses, blue lens on the left and red on the
+    # right, frame discoloured with age; behind, a tall shape leaning over.
+    body = (p('M520 330 L540 120 C548 70 600 50 640 70 C660 82 664 110 650 140 L620 330 Z', '#30363f')
+            + p('M600 90 C570 110 520 150 470 170', 'none', ' stroke="#1f2328" stroke-width="26" stroke-linecap="round"')
+            + c(612, 96, 30, '#30363f')
+            + r(140, 230, 480, 80, '#2a2e34', 16)
+            + r(220, 150, 320, 90, '#ece6d6', 14) + r(220, 150, 320, 14, '#d8ceb4', 7)
+            + r(244, 168, 116, 56, '#4a8ce0', 12) + r(400, 168, 116, 56, '#e0483c', 12)
+            + r(244, 168, 116, 56, '#ffffff', 12).replace('fill="#ffffff"', 'fill="#ffffff" opacity=".18"')
+            + r(366, 196, 28, 44, '#2a2e34', 8)
+            + r(170, 162, 56, 14, '#ece6d6', 6, -8, 220, 170) + r(534, 162, 56, 14, '#ece6d6', 6, 8, 540, 170)
+            + c(286, 190, 6, '#d8e8ff') + c(442, 190, 6, '#ffd8d4'))
+    return frame('#121418', body, '#e0483c')
+
+
 def scp_427():
     # Small spherical locket of ornately carved polished silver; open, a
     # small glowing orb at its centre. Beside it, the exposure log.
@@ -208,6 +240,6 @@ def scene(key):
     return frame(bg, ''.join(put(*it) for it in items))
 
 
-ART = {'events/scp_005': scp_005, 'events/scp_1025': scp_1025, 'events/scp_330': scp_330, 'events/scp_427': scp_427, 'events/scp_012': scp_012, 'events/scp_999': scp_999, 'events/scp_131': scp_131, 'events/scp_035': scp_035, 'events/scp_294': scp_294, 'events/scp_500': scp_500, 'events/scp_914': scp_914}
+ART = {'events/scp_261': scp_261, 'events/scp_178': scp_178, 'events/scp_005': scp_005, 'events/scp_1025': scp_1025, 'events/scp_330': scp_330, 'events/scp_427': scp_427, 'events/scp_012': scp_012, 'events/scp_999': scp_999, 'events/scp_131': scp_131, 'events/scp_035': scp_035, 'events/scp_294': scp_294, 'events/scp_500': scp_500, 'events/scp_914': scp_914}
 for _k in SCENES:
     ART['events/' + _k] = (lambda k=_k: scene(k))
