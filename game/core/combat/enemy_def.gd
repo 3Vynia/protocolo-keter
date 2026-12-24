@@ -55,7 +55,7 @@ static func from_dict(data: Dictionary, errors: Array[String]) -> EnemyDef:
 	enemy._parse_moves(data.get("moves"), errors)
 	enemy._parse_pattern(data.get("pattern"), errors)
 	enemy.object_class = str(data.get("class", ""))
-	if not CLASSES.has(enemy.object_class):
+	if data.has("class") and not CLASSES.has(enemy.object_class):
 		errors.append("%s: 'class' must be one of %s" % [enemy.id, ", ".join(CLASSES)])
 	enemy.provisional = data.get("provisional", false) == true
 	enemy.trait_id = str(data.get("trait", ""))

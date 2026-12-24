@@ -22,7 +22,9 @@ static func load_all(errors: Array[String], root: String = ROOT) -> GameData:
 			data.cards[card.id] = card
 	for entry: Dictionary in JsonData.read_entries(root.path_join("enemies"), errors):
 		var enemy: EnemyDef = EnemyDef.from_dict(entry, errors)
-		if enemy != null and _is_new(data.enemies, enemy.id, errors):
+		if enemy != null and enemy.object_class.is_empty():
+			errors.append("%s: every entity needs a 'class'" % enemy.id)
+		elif enemy != null and _is_new(data.enemies, enemy.id, errors):
 			data.enemies[enemy.id] = enemy
 	for entry: Dictionary in JsonData.read_entries(root.path_join("characters"), errors):
 		var character: CharacterDef = CharacterDef.from_dict(entry, errors)
