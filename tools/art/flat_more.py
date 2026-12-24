@@ -276,3 +276,41 @@ FIG['scp_457'] = (bg('cookie', '#2a1008'), f'<ellipse cx="120" cy="272" rx="70" 
     + limb(84, 150, 48, 200, 18, '#ff5449', -10) + limb(156, 150, 192, 196, 18, '#e0362c', 10)
     + f'<path d="M48 200 C36 196 34 182 42 174 C46 186 52 190 48 200 Z M192 196 C204 190 206 176 198 170 C194 182 188 186 192 196 Z" fill="#ffd23f"></path>'
     + '</g>')
+
+# SCP-610: the infection's rooted mass. A victim who stopped moving and took root:
+# scar-like blemishes all over, flesh branching out of split skin, the growth
+# spreading over the floor around it.
+_F, _FS, _SCAR, _RAW = '#c8806a', '#a2604e', '#ecc6b4', '#7a1f17'
+
+
+def _scars(points):
+    return ''.join(f'<path d="M{x} {y} q{w / 2} -6 {w} 0" stroke="{_SCAR}" stroke-width="4" fill="none" stroke-linecap="round"></path>' for x, y, w in points)
+
+
+FIG['scp_610'] = (bg('clover', '#2a1412'), shadow(104)
+    + ''.join(f'<path d="M{x} 270 C{x + d * 20} 262 {x + d * 44} 268 {x + d * 66} 258" stroke="{_FS}" stroke-width="{w}" fill="none" stroke-linecap="round"></path>' for x, d, w in ((96, -1, 12), (144, 1, 12), (110, -1, 7), (132, 1, 7)))
+    + '<g class="breathe">'
+    + f'<path d="M58 270 C40 220 52 170 76 150 C70 120 92 96 118 98 C146 92 172 116 168 146 C196 166 204 222 184 270 Z" fill="{_F}"></path>'
+    + f'<path d="M118 98 C146 92 172 116 168 146 C196 166 204 222 184 270 L120 270 Z" fill="{_FS}"></path>'
+    + head(112, 84, 18, _F, _FS, 34)
+    + limb(76, 160, 34, 128, 14, _F, -8) + limb(166, 150, 206, 110, 14, _FS, 10) + limb(150, 190, 212, 200, 12, _FS, 6)
+    + f'<path d="M96 150 C88 130 104 116 116 128 C128 112 146 126 138 146 C132 168 104 170 96 150 Z" fill="{_RAW}"></path>'
+    + ''.join(f'<path d="M{x} {y} C{x + dx / 2} {y - 30} {x + dx} {y - 34} {x + dx} {y - 58}" stroke="{_F}" stroke-width="9" fill="none" stroke-linecap="round"></path>'
+              f'<circle cx="{x + dx}" cy="{y - 60}" r="8" fill="{_SCAR}"></circle>' for x, y, dx in ((104, 136, -26), (126, 132, 18), (118, 140, 2)))
+    + _scars(((74, 196, 26), (132, 214, 30), (86, 236, 22), (150, 176, 20), (100, 62, 18), (40, 134, 14), (190, 120, 14)))
+    + f'<ellipse cx="106" cy="80" rx="5" ry="3" fill="{ink}"></ellipse>'
+    + '</g>')
+
+# SCP-610 infected: a victim past the scar stage, faster than a person, features
+# gone, a misshapen head, a third limb and flesh splitting open into branches.
+FIG['scp_610_infected'] = (bg('cookie', '#2c1614'), shadow()
+    + legs(_F, _FS, 228, 44, 24, 18)
+    + '<g class="breathe">'
+    + cap(80, 126, 80, 112, _F, _FS, 34)
+    + head(118, 92, 24, _F, _FS, 36)
+    + limb(84, 140, 52, 200, 16, _F, -12) + limb(156, 140, 192, 196, 16, _FS, 12) + limb(150, 170, 200, 150, 12, _FS, -6)
+    + f'<path d="M126 128 C140 110 162 110 166 92 C170 110 158 128 140 140 Z" fill="{_RAW}"></path>'
+    + limb(150, 116, 178, 70, 8, _F, 8) + f'<circle cx="178" cy="68" r="7" fill="{_SCAR}"></circle>'
+    + _scars(((92, 160, 24), (120, 190, 26), (96, 212, 20), (104, 80, 20), (128, 104, 14)))
+    + f'<path d="M116 70 C110 86 112 102 118 116 C124 102 126 86 120 70 Z" fill="{_RAW}"></path>'
+    + '</g>')

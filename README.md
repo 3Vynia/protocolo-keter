@@ -27,7 +27,7 @@ Keter Protocol is free and open source. It has no gacha, no microtransactions an
   - Researcher: pays Sanity for power and contains anomalies more easily.
   - Class-D: has little health and hits harder the more it bleeds.
   - Technician: deploys turrets and feeds on the Breach.
-- **Content:** 124 cards, 25 enemies, 35 events with moral dilemmas and 24 relics.
+- **Content:** 125 cards, 27 enemies, 35 events with moral dilemmas and 24 relics.
 - **SCP anomalies whose mechanics come from their articles:**
   - SCP-173 cannot move while you keep your eyes open.
   - SCP-096 stays docile until you look at its face.
@@ -35,6 +35,7 @@ Keter Protocol is free and open source. It has no gacha, no microtransactions an
   - SCP-682 adapts to the card that last wounded it.
   - SCP-966 can only be seen in infrared, and SCP-457 feeds and splits in two.
   - SCP-131 helps you watch SCP-173.
+  - SCP-610 infects you on contact and grows new infected out of its flesh.
   - SCP-049, SCP-939, SCP-012, SCP-035, SCP-294, SCP-330, SCP-427, SCP-500, SCP-914 and SCP-999 also appear.
 - **Sanity:** as it drops, Madness cards enter your deck and enemy intents start to lie.
 - **Breach:** a meter that rises every round. Drag a fight on and something breaks.

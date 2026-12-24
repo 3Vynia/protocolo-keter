@@ -10,5 +10,6 @@
   {"id": "scp_106", "zone": 2, "kind": "elite", "enemies": ["scp_106"]},
   {"id": "scp_966", "zone": 2, "kind": "elite", "enemies": ["scp_966", "scp_966"]},
   {"id": "hound_pack", "zone": 2, "kind": "combat", "enemies": ["suture_hound", "suture_hound"]},
-  {"id": "hound_and_nurse", "zone": 2, "kind": "combat", "enemies": ["suture_hound", "hollow_nurse"]}
+  {"id": "hound_and_nurse", "zone": 2, "kind": "combat", "enemies": ["suture_hound", "hollow_nurse"]},
+  {"id": "scp_610", "zone": 2, "kind": "boss", "enemies": ["scp_610_infected", "scp_610"]}
 ]

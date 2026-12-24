@@ -166,7 +166,7 @@ CARD_ART = {
  'the_pattern': ('spiral', None, ('many',)), 'under_skin': ('wound', 'spiral', ()),
  'wrench': ('wrench', None, ('sparks',)), 'patch_job': ('wrench', 'bandage', ()),
  'overclock': ('gear', 'bolt', ('sparks',)), 'pressure_valve': ('gear', 'cloud', ()),
- 'phantom_pain': ('hand', None, ('shake', 'drips')), 'flesh_growth': ('wound', 'drop', ('eyes',)),
+ 'scar_tissue': ('wound', 'hand', ('drips',)), 'phantom_pain': ('hand', None, ('shake', 'drips')), 'flesh_growth': ('wound', 'drop', ('eyes',)),
  'stun_grenade': ('grenade', None, ('impact',)), 'barbed_rig': ('spikes', 'chain', ()), 'wrong_shadow': ('shadow', None, ('drips',)),
 }
 
