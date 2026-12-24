@@ -63,6 +63,51 @@ def scp_914():
     return frame('#1f1a14', body, '#f5cf5a')
 
 
+def scp_012():
+    # Handwritten score "On Mount Golgotha", written in blood, out of its
+    # iron-shielded box, which normally hangs in a darkened room.
+    staves = ''.join(st(f'M262 {y} L498 {y}', '#8a7f72', 2) for y0 in (92, 162, 232) for y in range(y0, y0 + 40, 10))
+    notes = ''.join(c(x, y, 7, '#8a1810') + st(f'M{x + 6} {y} L{x + 6} {y - 28}', '#8a1810', 3)
+                    for x, y in ((290, 120), (322, 108), (356, 126), (390, 102), (428, 118), (300, 186), (340, 178), (372, 196),
+                                 (300, 256), (330, 248)))
+    drips = ''.join(r(x, y, 6, h, '#a8221a', 3) for x, y, h in ((356, 132, 40), (404, 200, 70), (336, 262, 30)))
+    body = (st('M140 0 L170 76', '#5a5f68', 6) + st('M260 0 L230 76', '#5a5f68', 6)
+            + r(120, 70, 160, 120, '#3a3f48', 14) + r(132, 82, 136, 96, '#14161a', 10)
+            + r(240, 50, 280, 260, '#e8dcc0', 10, 3, 380, 180) + r(380, 50, 140, 260, '#d4c6a6', 8, 3, 380, 180)
+            + f'<g transform="rotate(3 380 180)">{staves}{notes}{drips}</g>'
+            + ''.join(r(x, 290, 10, 22, '#a8221a', 5) + c(x + 5, 314, 8, '#a8221a') for x in (300, 430)))
+    return frame('#140f10', body, '#ff5449')
+
+
+def scp_999():
+    # Large translucent orange gelatinous mass, a dome about 2 m wide;
+    # it lives on sweets and loves to play.
+    body = (p('M150 286 C150 120 260 70 380 70 C500 70 610 120 610 286 Z', '#ff9a3c', ' opacity=".92"')
+            + p('M380 70 C500 70 610 120 610 286 L380 286 Z', '#e07a22', ' opacity=".7"')
+            + p('M210 230 C220 160 270 120 330 110 C280 140 250 180 240 236 Z', '#ffd3a0', ' opacity=".8"')
+            + c(300, 150, 14, '#ffe6c8') + c(470, 190, 22, '#ffb870') + c(420, 240, 14, '#ffb870') + c(270, 250, 10, '#ffb870')
+            + p('M610 286 C640 240 690 250 700 280 C680 270 650 272 610 286 Z', '#ff9a3c')
+            + ''.join(r(x, y, 34, 18, col, 9, rot) + p(f'M{x} {y + 9} L{x - 12} {y} L{x - 12} {y + 18} Z', col)
+                      + p(f'M{x + 34} {y + 9} L{x + 46} {y} L{x + 46} {y + 18} Z', col)
+                      for x, y, rot, col in ((110, 296, -12, '#8fc4ff'), (640, 300, 10, '#ff8ab0'), (520, 310, -6, '#8fd88a'), (240, 312, 8, '#ffe08b'))))
+    return frame('#2a1a10', body, '#ffb870')
+
+
+def _eye_pod(x, base, tone):
+    # Teardrop body about 30 cm tall, one blue eye, a wheel-like base.
+    return (p(f'M{x} {base - 150} C{x + 30} {base - 100} {x + 60} {base - 70} {x + 60} {base - 40} '
+              f'C{x + 60} {base - 6} {x + 32} {base + 4} {x} {base + 4} C{x - 32} {base + 4} {x - 60} {base - 6} {x - 60} {base - 40} '
+              f'C{x - 60} {base - 70} {x - 30} {base - 100} {x} {base - 150} Z', tone)
+            + c(x, base - 56, 30, '#f4f1ea') + c(x + 4, base - 56, 19, '#2f7fd8') + c(x + 6, base - 58, 9, '#0d1a2a') + c(x + 12, base - 66, 5, '#fff')
+            + r(x - 30, base, 60, 22, '#3a3f48', 11) + c(x, base + 11, 8, '#8a8f98'))
+
+
+def scp_131():
+    # SCP-131-A (burnt orange) and SCP-131-B (mustard yellow), the "Eye Pods".
+    body = _eye_pod(300, 250, '#c8602a') + _eye_pod(470, 262, '#d8b02e')
+    return frame('#1a1d22', body, '#8fc4ff')
+
+
 # The rest: background, and motifs (motif, x, y, scale, light, shadow, rotation).
 SCENES = {
  'amnestic_clinic': ('#1d2a2a', [('pill', 300, 170, 1.6, '#8fc4ff', '#5f98d8', -10), ('syringe', 470, 160, 1.4, '#e8e4ef', '#c9c4d4', 20), ('brain', 600, 150, .8, '#d6a3ff', '#a874d8', 0)]),
@@ -99,6 +144,6 @@ def scene(key):
     return frame(bg, ''.join(put(*it) for it in items))
 
 
-ART = {'events/scp_035': scp_035, 'events/scp_294': scp_294, 'events/scp_500': scp_500, 'events/scp_914': scp_914}
+ART = {'events/scp_012': scp_012, 'events/scp_999': scp_999, 'events/scp_131': scp_131, 'events/scp_035': scp_035, 'events/scp_294': scp_294, 'events/scp_500': scp_500, 'events/scp_914': scp_914}
 for _k in SCENES:
     ART['events/' + _k] = (lambda k=_k: scene(k))

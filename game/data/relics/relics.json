@@ -20,5 +20,6 @@
   {"id": "lavender_sachet", "rarity": "uncommon", "trigger": "turn_start", "effects": [{"type": "gain_sanity", "amount": 2}]},
   {"id": "scp_500", "rarity": "rare", "trigger": "combat_won", "effects": [{"type": "heal", "amount": 7}]},
   {"id": "lead_lined_case", "rarity": "uncommon", "trigger": "combat_start", "effects": [{"type": "block", "amount": 6}]},
-  {"id": "flare_pack", "rarity": "common", "trigger": "combat_start", "effects": [{"type": "add_card", "amount": 1, "card": "flare"}]}
+  {"id": "flare_pack", "rarity": "common", "trigger": "combat_start", "effects": [{"type": "add_card", "amount": 1, "card": "flare"}]},
+  {"id": "scp_131", "rarity": "uncommon", "trigger": "watch", "effects": [{"type": "energy", "amount": 1}]}
 ]

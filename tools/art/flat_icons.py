@@ -83,7 +83,7 @@ TYPE = {'attack': ('#4a1712', '#ff8a7a', '#d8604f'), 'defense': ('#15304d', '#8f
 
 CARD_MOTIF = {
  'guilt': 'chain', 'infected_bite': 'teeth', 'dead_weight': 'chain', 'brass_splinter': 'knife', 'static': 'bolt',
- 'mimicked_voice': 'mouth', 'amnesia_haze': 'cloud', 'fist': 'fist', 'duck': 'dodge', 'bleed_for_it': 'drop', 'shiv': 'knife',
+ 'golgotha_score': 'score', 'mimicked_voice': 'mouth', 'amnesia_haze': 'cloud', 'fist': 'fist', 'duck': 'dodge', 'bleed_for_it': 'drop', 'shiv': 'knife',
  'human_shield': 'shield', 'scrap_fight': 'fist', 'cheap_shot': 'fist', 'swallow_it': 'pill', 'last_words': 'mouth',
  'survivor': 'heart', 'expendable': 'skull', 'spite': 'flame', 'berserk': 'drop', 'cannon_fodder': 'skull', 'bite_back': 'teeth',
  'nothing_to_lose': 'shield', 'termination_order': 'paper', 'baton_strike': 'baton', 'take_cover': 'shield',
@@ -140,10 +140,16 @@ RELIC = {
  'riot_plate': 'shield', 'adrenal_pump': 'syringe', 'interview_tape': 'paper', 'bone_charm': 'teeth', 'dead_mans_tags': 'chain',
  'field_rations': 'box', 'amnestic_ampoules': 'pill', 'cracked_visor': 'eye', 'gas_mask': 'skull', 'spent_casing': 'bullets',
  'cattle_prod': 'bolt', 'siren_tooth': 'teeth', 'black_box': 'box', 'clockwork_key': 'gear', 'saints_finger': 'hand',
- 'research_log': 'paper', 'prison_tattoo': 'spiral', 'jury_rig': 'wrench', 'lavender_sachet': 'flower', 'scp_500': 'pill',
+ 'scp_131': 'eye_pod', 'research_log': 'paper', 'prison_tattoo': 'spiral', 'jury_rig': 'wrench', 'lavender_sachet': 'flower', 'scp_500': 'pill',
  'lead_lined_case': 'box', 'flare_pack': 'flare',
 }
 M['flower'] = lambda a, b: st('M0 56 L0 -10', '#5a8a4a', 7) + ''.join(c(dx, dy, 9, '#9a6cd8' if i % 2 else '#8a5cc8') for i, (dx, dy) in enumerate(((0, -50), (-8, -36), (8, -32), (-6, -20), (6, -14)))) + r(-30, 10, 60, 46, a, 18) + r(0, 10, 30, 46, b, 14)
+M['eye_pod'] = lambda a, b: (p('M0 -58 C14 -36 30 -22 30 4 C30 30 16 36 0 36 C-16 36 -30 30 -30 4 C-30 -22 -14 -36 0 -58 Z', '#c8602a')
+    + c(0, 4, 14, '#f4f1ea') + c(2, 4, 9, '#2f7fd8') + c(3, 3, 4, '#0d1a2a') + r(-16, 36, 32, 12, '#3a3f48', 6))
+M['score'] = lambda a, b: (r(-40, -50, 80, 100, '#e8dcc0', 8) + r(0, -50, 40, 100, '#d4c6a6', 6)
+    + ''.join(st(f'M-32 {y} L32 {y}', '#8a7f72', 2) for y in (-34, -26, -18, 6, 14, 22))
+    + ''.join(c(x, y, 5, '#a8221a') for x, y in ((-20, -26), (-2, -32), (16, -20), (-14, 14), (8, 10)))
+    + r(10, 26, 5, 22, '#a8221a', 2))
 RARITY = {'common': '#3d3231', 'uncommon': '#1f3a57', 'rare': '#4a3b00', 'starter': '#3d2a2a'}
 
 

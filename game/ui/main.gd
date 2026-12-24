@@ -37,6 +37,22 @@ func _ready() -> void:
 	show_title()
 
 
+## On touch screens the emulated mouse stays where the finger lifted, so hover
+## effects and tooltips would stick. Holding a finger still shows them (like a
+## long press); lifting it moves the pointer away.
+func _input(event: InputEvent) -> void:
+	var touch: InputEventScreenTouch = event as InputEventScreenTouch
+	if touch != null and not touch.pressed and OS.has_feature("mobile"):
+		_release_pointer.call_deferred()
+
+
+func _release_pointer() -> void:
+	var away: InputEventMouseMotion = InputEventMouseMotion.new()
+	away.position = Vector2(-1000, -1000)
+	away.global_position = away.position
+	Input.parse_input_event(away)
+
+
 func show_title() -> void:
 	run = null
 	Fx.clear_signal()

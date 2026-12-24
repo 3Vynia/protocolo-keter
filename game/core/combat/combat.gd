@@ -131,7 +131,7 @@ func end_turn() -> void:
 	if is_over():
 		return
 	for enemy: Enemy in living_enemies():
-		enemy.update_watch(energy)
+		enemy.update_watch(energy + watch_help())
 	phase = Phase.ENEMY_TURN
 	_emit("enemy_turn_started", {})
 	# Copy: whoever arrives during the round does not act until the next one.
@@ -263,6 +263,23 @@ func _take_enemy_turn(enemy: Enemy) -> void:
 	if not is_over() and enemy.is_alive():
 		_gain_fortify(enemy)
 		_choose_move(enemy)
+
+
+## Energy that "watch" relics add when keeping an "observed" enemy in sight.
+func watch_help() -> int:
+	var help: int = 0
+	for relic: RelicDef in relics:
+		if relic.trigger != "watch":
+			continue
+		for effect: Dictionary in relic.effects:
+			if effect["type"] == "energy":
+				help += effect["amount"] as int
+	return help
+
+
+## Energy the player must keep at the end of the turn to keep watching enemy.
+func energy_to_watch(enemy: Enemy) -> int:
+	return maxi(0, enemy.watch_cost - watch_help())
 
 
 func _trigger_relics(trigger: String) -> void:

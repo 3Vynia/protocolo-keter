@@ -82,8 +82,15 @@ func test_defeat_is_shown() -> void:
 
 
 func test_click_card_then_target() -> void:
-	await _open("CLIC", "guard_and_subject")
-	var card: CardInstance = _find_in_hand(true)
+	# The deck holds every card, so look for a seed whose hand has a targeted one.
+	var card: CardInstance = null
+	for attempt: int in 20:
+		await _open("CLIC-%d" % attempt, "guard_and_subject")
+		card = _find_in_hand(true)
+		if card != null:
+			break
+		await _close()
+	check(card != null, "some seed deals a card that needs a target")
 	await _click(_view_of(card))
 	check(_screen.combat.piles.hand.has(card), "selecting does not play it")
 	await _click(_enemy_view(_screen.combat.enemies[1]))

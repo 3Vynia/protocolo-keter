@@ -145,6 +145,6 @@ static func _status_score(status: String, amount: int, combat: Combat, target: E
 ## Keeps Energy to watch an enemy while it stays cheap.
 static func _breaks_watch(card: CardInstance, combat: Combat) -> bool:
 	for enemy: Enemy in combat.living_enemies():
-		if enemy.def.trait_id == "observed" and enemy.watch_cost <= 2:
-			return card.cost() > 0 and combat.energy - card.cost() < enemy.watch_cost
+		if enemy.def.trait_id == "observed" and combat.energy_to_watch(enemy) <= 2:
+			return card.cost() > 0 and combat.energy - card.cost() < combat.energy_to_watch(enemy)
 	return false

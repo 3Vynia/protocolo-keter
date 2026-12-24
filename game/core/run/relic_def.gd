@@ -7,7 +7,9 @@ const RARITIES: Array[String] = ["starter", "common", "uncommon", "rare"]
 ## With these triggers it uses combat effects (EffectSpec).
 const COMBAT_TRIGGERS: Array[String] = [
 	"combat_start", "turn_start", "enemy_died", "contained", "breach", "madness_gained",
-	"self_harm"]
+	"self_harm", "watch"]
+## "watch" relics never apply their effects: the Energy in them only counts
+## towards watching an "observed" enemy (see Combat.energy_to_watch).
 ## With these it uses run effects (RunEffectSpec).
 const RUN_TRIGGERS: Array[String] = ["pickup", "combat_won"]
 

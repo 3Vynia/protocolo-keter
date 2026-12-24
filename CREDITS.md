@@ -27,6 +27,9 @@ link to the article and the changes made.
 | SCP-294 | [SCP-294](https://scp-wiki.wikidot.com/scp-294) | Arcibi | https://scpwiki.com/scp-294 | Event. The requests come from its test log: "a cup of Joe" (incident 294-01), "a cup of gold" (molten gold, 294i) and "a cup of music" (294w). The article's image (by StaticFactory) is not used. |
 | SCP-035 | [SCP-035](https://scp-wiki.wikidot.com/scp-035) | Kain Pathos Crow | https://scpwiki.com/scp-035 | Event. The urge to put it on, the corrosive liquid from the eyes and mouth, the mask shifting from comedy to tragedy and the door that closes on its own come from the article. Putting it on does not cause the brain death of the file in the game: this is an adaptation so the choice is playable. The article's image (by VolgunStrife) is not used. |
 | SCP-500 | [SCP-500](https://scp-wiki.wikidot.com/scp-500) | snorlison | https://scpwiki.com/scp-500 | Event and relic. One pill cures every disease: in the game, healing and maximum health. Level 4 clearance and the theft to cure a hangover come from the file. |
+| SCP-012 | [SCP-012](https://scp-wiki.wikidot.com/scp-012) | ITIFAMCO | https://scpwiki.com/scp-012 | Event and curse card. A handwritten score titled "On Mount Golgotha", written in human blood, kept in an iron-shielded box in a darkened room; those who see it try to finish it with their own blood and call it "impossible to complete". The page has no image. |
+| SCP-131 | [SCP-131](https://scp-wiki.wikidot.com/scp-131) | Unknown author (as credited on the page) | https://scpwiki.com/scp-131 | Event and relic. Two teardrop-shaped "Eye Pods", burnt orange and mustard yellow, about 30 cm tall, one blue eye each, a wheel-like base; they bond with whoever shows them affection, never blink, and Addendum 131-1 shows them watching SCP-173 "as if aware that it could only move if unobserved". The article's image (by VolgunStrife, CC BY-SA 3.0) is not used; original drawing. |
+| SCP-999 | [SCP-999](https://scp-wiki.wikidot.com/scp-999) | ProfSnider | https://scpwiki.com/scp-999 | Event. A large translucent orange gelatinous mass, a dome about 2 m wide; playful, it hugs people and touching it causes euphoria; it lives on candy and sweets; it must be in its pen from 8 PM to 9 PM. Brand names from the file are left out. The page has no image. |
 | SCP-001 (Dr. Clef's proposal, "The Gate Guardian") | [Dr Clef's Proposal](https://scp-wiki.wikidot.com/dr-clef-s-proposal) | DrClef | https://scpwiki.com/dr-clef-s-proposal | Animated title background. The article's image (by syuzhet, CC BY-SA 3.0) is not used; original drawing. |
 
 ### Faithfulness to the articles
@@ -82,6 +85,12 @@ adapted for the game is stated here. Checked against the wiki on 20 December 202
   victims; it exhales AMN-C227, an amnestic causing temporary anterograde amnesia;
   it kills with a bite to the skull or neck; nine were lost from containment in the
   "Silent Night" breach.
+- **SCP-012, SCP-131 and SCP-999** (checked 23 December 2026). Adapted for the
+  game: finishing one bar of SCP-012 hurts and costs Sanity instead of being fatal,
+  and the music stays with you as a curse card. The SCP-131 relic turns their
+  watching SCP-173 into one less Energy needed to watch it. SCP-999 heals and
+  restores Sanity, standing in for its euphoria. The recovery kit under SCP-012's
+  box is a game detail, not from the file.
 - **SCP-294, SCP-035 and SCP-500.** See the table above: what their events show
   comes from their files and logs. SCP-1162 was left out because its article deals
   with the death of a child.

@@ -212,6 +212,19 @@ func test_scp_173_cannot_move_while_watched() -> void:
 	check_eq(combat.player.hp, 75 - 23, "unwatched, it attacks with its Strength: 21 + 2")
 
 
+func test_scp_131_helps_watch_scp_173() -> void:
+	var run: Run = _run_in("boss")
+	run._gain_relic(_data.relics["scp_131"])
+	var combat: Combat = run.make_combat()
+	combat.start(_data)
+	var statue: Enemy = combat.enemies[0]
+	check_eq(combat.energy_to_watch(statue), 0, "the Eye Pods pay the first point")
+	combat.energy = 0
+	combat.end_turn()
+	check_eq([combat.player.hp, combat.player.sanity], [75, 100], "watched with no Energy left")
+	check_eq(combat.energy_to_watch(statue), 1, "the next turn costs one less than 2")
+
+
 func test_same_seed_gives_identical_run() -> void:
 	for i: int in 5:
 		var results: Array[Array] = []

@@ -353,7 +353,7 @@ func _refresh_enemies() -> void:
 		if enemy.def.containment > 0:
 			extra = Localization.text("combat.containment", {"amount": enemy.containment})
 		elif enemy.def.trait_id == "observed":
-			extra = Localization.text("combat.watch", {"cost": enemy.watch_cost})
+			extra = Localization.text("combat.watch", {"cost": combat.energy_to_watch(enemy)})
 		elif enemy.def.trait_id == "intangible":
 			extra = Localization.text("combat.intangible", {
 				"turns": maxi(1, enemy.def.withdraws - combat.turn + 1)})
