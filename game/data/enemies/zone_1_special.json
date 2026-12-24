@@ -28,5 +28,18 @@
       ]
     },
     "pattern": { "type": "sequence", "moves": ["scrape", "snap_neck", "strangle"] }
+  },
+  {
+    "id": "scp_372",
+    "hp": [110, 110],
+    "containment": 30,
+    "ally": { "turns": 2, "effects": [{ "type": "damage", "amount": 8, "target": "random_opponent" }] },
+    "moves": {
+      "blind_spot": [{ "type": "block", "amount": 16 }, { "type": "apply_status", "status": "strength", "amount": 1, "target": "self" }],
+      "predict": [{ "type": "apply_status", "status": "vulnerable", "amount": 2 }, { "type": "damage", "amount": 5 }],
+      "wound": [{ "type": "damage", "amount": 17 }],
+      "flicker": [{ "type": "lose_sanity", "amount": 7 }, { "type": "apply_status", "status": "weak", "amount": 1 }]
+    },
+    "pattern": { "type": "sequence", "moves": ["flicker", "predict", "wound", "blind_spot"] }
   }
 ]

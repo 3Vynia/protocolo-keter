@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- New zone 1 boss from its article: SCP-372, the Peripheral Jumper, which hides in your blind spot. Every zone now picks one of two bosses.
+
 ## 1.3.0 (2026-12-24)
 
 - Card library: from the Anomaly archive, browse every card, filtered by character, shared cards, Madness or curses, and see their upgraded versions.

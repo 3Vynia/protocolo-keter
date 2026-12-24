@@ -344,3 +344,19 @@ FIG['scp_076_2'] = (bg('square', '#16141a'), shadow()
     + f'<path d="M186 168 L218 86 L224 92 L194 172 Z" fill="#050506"></path>'
     + f'<path d="M58 200 L40 250 L46 252 L64 204 Z" fill="#050506"></path>'
     + '</g>')
+
+# SCP-372: a long, thin body about 2 m from head to tail with eight pairs of
+# narrow limbs, clinging to the wall; no eyes or ears, only a sensory organ.
+# It is drawn half out of frame and blurred, as it is only ever seen at the edge.
+_PJ, _PJ_S = '#6f7a6a', '#566052'
+FIG['scp_372'] = (bg('flower', '#141a16'), shadow(60)
+    + '<g class="breathe">'
+    + f'<path d="M40 210 C70 190 90 150 110 120 C128 92 150 70 182 54" stroke="{_PJ}" stroke-width="22" fill="none" stroke-linecap="round"></path>'
+    + f'<path d="M48 214 C78 194 98 154 118 124 C136 96 156 76 186 60" stroke="{_PJ_S}" stroke-width="9" fill="none" stroke-linecap="round"></path>'
+    + ''.join(f'<path d="M{x} {y} l{-28 if i % 2 else 28} {-14 if i % 2 else 18} l{-10 if i % 2 else 10} {16}" stroke="{_PJ_S if i % 2 else _PJ}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>'
+              for i, (x, y) in enumerate(((56, 202), (62, 198), (80, 178), (86, 174), (98, 152), (104, 146), (116, 128), (122, 122), (130, 108), (136, 102), (148, 88), (154, 84), (166, 72), (172, 68), (40, 212), (46, 210))))
+    + f'<ellipse cx="192" cy="50" rx="18" ry="12" fill="{_PJ}"></ellipse>'
+    + f'<path d="M200 44 C214 40 220 48 214 56 C208 52 204 50 200 44 Z" fill="#c8d2b8"></path>'
+    + f'<path d="M34 214 C22 222 14 236 18 250" stroke="{_PJ_S}" stroke-width="7" fill="none" stroke-linecap="round"></path>'
+    + ''.join(f'<path d="M{x} {y} l18 0" stroke="#d8e4d0" stroke-width="2" opacity=".35" stroke-linecap="round"></path>' for x, y in ((150, 40), (24, 190), (196, 80), (60, 236)))
+    + '</g>')
