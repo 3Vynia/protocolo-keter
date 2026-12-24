@@ -194,7 +194,7 @@ func test_minimum_content() -> void:
 	for card: CardDef in _data.cards.values():
 		var group: String = "bad" if card.type in ["madness", "curse"] else card.character
 		count[group] = count.get(group, 0) + 1
-	check(count["field_agent"] >= 40 and count["bad"] >= 15, "cartas")
+	check(count["field_agent"] >= 40 and count["bad"] >= 15, "cards")
 	for character: String in ["investigator", "d_class", "technician"]:
 		check(count[character] >= 13, "cards of %s" % character)
 	var found: int = _data.relics.values().filter(

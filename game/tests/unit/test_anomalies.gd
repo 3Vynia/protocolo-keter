@@ -62,7 +62,7 @@ func test_each_threshold_adds_its_madness_card() -> void:
 	check_eq(combat.madness_gained[0].madness_level, 1, "card of its level")
 	check_eq(combat.piles.total(), 3, "enters the deck")
 	combat.play_card(plunge)
-	check_eq(combat.player.sanity, 15, "cordura")
+	check_eq(combat.player.sanity, 15, "sanity")
 	var levels: Array[int] = []
 	for card: CardDef in combat.madness_gained:
 		levels.append(card.madness_level)

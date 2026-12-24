@@ -80,7 +80,7 @@ func test_combat_result_carries_over() -> void:
 	var supplies: int = run.supplies
 	run.finish_combat(combat)
 	check_eq(run.player.hp, 33 + 4, "health, plus what the starting rations heal")
-	check_eq(run.player.sanity, 70, "cordura")
+	check_eq(run.player.sanity, 70, "sanity")
 	check_eq(run.deck.size(), 11, "Madness stays in the deck")
 	check_eq(run.phase, Run.Phase.REWARD, "recompensa")
 	check_eq(run.supplies, supplies + run.reward.supplies, "suministros")

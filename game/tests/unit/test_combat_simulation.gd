@@ -48,7 +48,7 @@ func test_golden_combat() -> void:
 	var combat: Combat = _make("KETER", GROUPS[3])
 	AutoPlayer.play(combat, _data)
 	check_eq(combat.phase, Combat.Phase.WON, "victoria")
-	check_eq(combat.turn, 3, "turnos")
+	check_eq(combat.turn, 3, "turns")
 	check_eq(combat.player.hp, 66, "health left")
 
 

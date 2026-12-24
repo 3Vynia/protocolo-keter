@@ -48,7 +48,7 @@ func _initialize() -> void:
 	for zone: int in reached:
 		print("  zone %d: %d reach it, %d reach the boss" % [zone, reached[zone], bosses[zone]])
 	print("  at the end: average Sanity %d, average deck %d" % [sanity / total, deck / total])
-	print("\n%-20s %6s %8s %7s %9s" % ["encuentro", "veces", "muertes", "turnos", "vida/comb."])
+	print("\n%-20s %6s %8s %7s %9s" % ["encounter", "times", "deaths", "turns", "hp/combat"])
 	for encounter: EncounterDef in data.encounters.values():
 		if tallies.has(encounter.id):
 			var tally: Tally = tallies[encounter.id]
