@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Three new events from their articles: SCP-1048, the Builder Bear that only wants a hug; SCP-079, the old AI that deletes what it does not like; and SCP-1499, the gas mask that takes you somewhere black.
+- 18 new cards: six each for the Class-D, the Researcher and the Technician.
+- The Researcher hits and guards a little harder: Scalpel deals 8 damage (11 upgraded) and Step Back gives 6 Block (9 upgraded).
+- Spanish event choices consistently use the second person, and Weak is always "Debilidad".
+
 ## 1.5.0 (2026-12-24)
 
 - Relic archive: from the Anomaly or Card archive, browse every relic with its icon, rarity and effect, filtered by rarity.
