@@ -314,3 +314,33 @@ FIG['scp_610_infected'] = (bg('cookie', '#2c1614'), shadow()
     + _scars(((92, 160, 24), (120, 190, 26), (96, 212, 20), (104, 80, 20), (128, 104, 14)))
     + f'<path d="M116 70 C110 86 112 102 118 116 C124 102 126 86 120 70 Z" fill="{_RAW}"></path>'
     + '</g>')
+
+# SCP-076-2: a lean man, olive skin, black hair, grey eyes, covered in tattoos of
+# leering demonic faces; he draws a black, non-reflective blade from a small rift.
+_OLIVE, _OLIVE_S, _TAT = '#b48a62', '#93704e', '#2a1d18'
+
+
+def _tattoo_face(x, y, s=1.0):
+    """A leering demonic face: horns, slanted eyes, a wide grin full of fangs."""
+    def P(*pts):
+        return ' '.join(f'{x + a * s:.1f},{y + b * s:.1f}' for a, b in pts)
+    return (f'<polygon points="{P((-9, -4), (-12, -16), (-4, -8), (4, -8), (12, -16), (9, -4), (8, 6), (0, 12), (-8, 6))}" fill="{_TAT}" opacity=".85"></polygon>'
+            f'<polygon points="{P((-7, -3), (-2, -1), (-6, 0))}" fill="#c84a2a"></polygon>'
+            f'<polygon points="{P((7, -3), (2, -1), (6, 0))}" fill="#c84a2a"></polygon>'
+            f'<polygon points="{P((-6, 3), (6, 3), (4, 5), (2, 3), (0, 6), (-2, 3), (-4, 5))}" fill="{_OLIVE}"></polygon>')
+
+
+FIG['scp_076_2'] = (bg('square', '#16141a'), shadow()
+    + legs('#2a2a30', '#202026', 222, 50, 22, 18)
+    + '<g class="breathe">'
+    + cap(84, 120, 72, 108, _OLIVE, _OLIVE_S, 30)
+    + head(120, 84, 22, _OLIVE, _OLIVE_S, 26)
+    + f'<path d="M98 76 C98 52 142 50 142 76 C134 66 108 64 98 76 Z" fill="#141014"></path>'
+    + f'<ellipse cx="112" cy="86" rx="3" ry="2" fill="#9aa0a8"></ellipse><ellipse cx="128" cy="86" rx="3" ry="2" fill="#9aa0a8"></ellipse>'
+    + limb(88, 134, 60, 196, 15, _OLIVE, -10) + limb(152, 134, 186, 168, 15, _OLIVE_S, 6)
+    + ''.join(f'<path d="M{a} {b} q{c} {d} {e} {f}" stroke="{_TAT}" stroke-width="2.5" fill="none" opacity=".7"></path>' for a, b, c, d, e, f in ((92, 132, 14, 10, 28, 0), (120, 212, 10, -8, 24, 4), (64, 180, 6, 8, 4, 16), (160, 144, 8, 6, 18, 2)))
+    + ''.join(_tattoo_face(x, y, s) for x, y, s in ((106, 152, 1.2), (134, 176, 1.1), (110, 204, 1.0), (70, 174, .8), (172, 156, .8)))
+    + f'<ellipse cx="198" cy="150" rx="16" ry="20" fill="#000"></ellipse><ellipse cx="198" cy="150" rx="20" ry="24" fill="none" stroke="#6a4aa0" stroke-width="3" opacity=".7"></ellipse>'
+    + f'<path d="M186 168 L218 86 L224 92 L194 172 Z" fill="#050506"></path>'
+    + f'<path d="M58 200 L40 250 L46 252 L64 204 Z" fill="#050506"></path>'
+    + '</g>')
