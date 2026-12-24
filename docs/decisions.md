@@ -252,3 +252,11 @@
   (number blacked out, "[DATA EXPUNGED]", "Class: ???", Level 5 clearance), as its
   file is the most secret in the Foundation; Dr. Clef's proposal is credited in
   CREDITS.md.
+- **Updates.** The game cannot replace itself while running, and Android asks
+  before every install, so "Download" opens the right release file for the
+  platform (the APK on Android, the zip on desktop) instead of patching in place.
+  The news of a newer version come from that version's game/data/changelog file
+  in the repository, so they show in the player's language; if it is missing, the
+  release notes' points are shown. The check never runs in windowless runs (tests)
+  or on the web, and can be turned off. The in-game changelog must start with the
+  build's version (a test checks it), so update it with every release.

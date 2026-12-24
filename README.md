@@ -47,6 +47,7 @@ Keter Protocol is free and open source. It has no gacha, no microtransactions an
 - **Card and relic archives:** every card in the game, by character, with its upgraded version, and every relic by rarity.
 - **Daily descent:** one seed per day, the same for every player, to compare runs.
 - **Threat levels:** each win opens the next of five threat levels, which add up: tougher elites and bosses, then tougher enemies, less healing at rest, Guilt from the start and, at the top, enemies with Strength.
+- **Updates and news:** the game checks GitHub for a newer release when it opens and, if there is one, shows what is new and a button to the right download. Options > Info lists every version's changes. The check only asks GitHub for the latest release and sends nothing about you; it can be turned off in Options, and the web build never checks.
 - **Languages:** English and Spanish. Adding a language only takes a new file (see [docs/languages.md](docs/languages.md)).
 - **Accessibility:**
   - text size and colour-blind colours;

@@ -35,7 +35,7 @@ static func available() -> Array[String]:
 	return codes
 
 
-## Name of the language in its own tongue ("Español", "日本語"…).
+## Name of the language in its own tongue ("English", "Español"…).
 static func native_name(code: String) -> String:
 	var errors: Array[String] = []
 	return read_texts(code, errors).get("language.name", code)
@@ -65,6 +65,11 @@ static func _install_fonts() -> void:
 		if font != null and not fallbacks.has(font):
 			fallbacks.append(font)
 	base.fallbacks = fallbacks
+
+
+## The language in use.
+static func current() -> String:
+	return choose(TranslationServer.get_locale())
 
 
 ## Available language for a code such as "es_MX".

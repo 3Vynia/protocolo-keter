@@ -15,6 +15,10 @@ static var effects_volume: int = 8
 static var ambient_volume: int = 6
 static var combat_speed: int = 0
 static var fullscreen: bool = false
+## Ask GitHub for a newer version when the game opens.
+static var check_updates: bool = true
+## Last version whose "what's new" the player has seen.
+static var seen_version: String = ""
 
 
 static func text_scale() -> float:
@@ -39,13 +43,16 @@ static func load_from(profile: Profile) -> void:
 	ambient_volume = clampi(JsonData.to_int(raw.get("ambient_volume", 6), 6), 0, VOLUME_STEPS)
 	combat_speed = clampi(JsonData.to_int(raw.get("combat_speed", 0)), 0, COMBAT_SPEEDS.size() - 1)
 	fullscreen = raw.get("fullscreen", false) == true
+	check_updates = raw.get("check_updates", true) != false
+	seen_version = str(raw.get("seen_version", ""))
 	apply()
 
 
 static func save_to(profile: Profile) -> void:
 	profile.settings = {"text_size": text_size, "colorblind": colorblind,
 		"reduce_motion": reduce_motion, "effects_volume": effects_volume,
-		"ambient_volume": ambient_volume, "combat_speed": combat_speed, "fullscreen": fullscreen}
+		"ambient_volume": ambient_volume, "combat_speed": combat_speed, "fullscreen": fullscreen,
+		"check_updates": check_updates, "seen_version": seen_version}
 	profile.save()
 
 

@@ -29,7 +29,7 @@ func _initialize() -> void:
 func _run_file(path: String) -> void:
 	var script: GDScript = load(path) as GDScript
 	if script == null or not script.can_instantiate():
-		print("FALLA  %s: no compila" % path.get_file())
+		print("FAIL   %s: does not compile" % path.get_file())
 		_total += 1
 		_failed += 1
 		return

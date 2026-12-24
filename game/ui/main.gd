@@ -22,6 +22,9 @@ var screen: Control
 ## Last zone whose entrance has been counted.
 var _zone_told: int = 0
 var _data: GameData
+var _checker: UpdateChecker
+## The update news card already popped up in this session.
+var _news_shown: bool = false
 
 
 func _ready() -> void:
@@ -42,6 +45,9 @@ func _ready() -> void:
 	add_child(Fx.new())
 	Settings.apply()
 	show_title()
+	_greet()
+	if Settings.check_updates:
+		check_for_updates()
 
 
 ## On touch screens the emulated mouse stays where the finger lifted, so hover
@@ -60,6 +66,46 @@ func _release_pointer() -> void:
 	Input.parse_input_event(away)
 
 
+## After an update, shows what is new in this version, once. Brand-new
+## players are not shown it.
+func _greet() -> void:
+	var version: String = Changelog.current_version()
+	if Settings.seen_version == version:
+		return
+	var updated: bool = not Settings.seen_version.is_empty() or profile.runs > 0
+	Settings.seen_version = version
+	Settings.save_to(profile)
+	if not updated:
+		return
+	var errors: Array[String] = []
+	var item: Dictionary = Changelog.load_file(errors).entry(version)
+	if not item.is_empty():
+		UiKit.news_dialog(screen, Localization.text("update.updated_title"), version,
+				Changelog.changes(item, Localization.current()))
+
+
+## Asks GitHub for a newer version (never in windowless runs, such as tests).
+func check_for_updates() -> void:
+	if not UpdateChecker.supported() or DisplayServer.get_name() == "headless":
+		return
+	if _checker == null:
+		_checker = UpdateChecker.new()
+		add_child(_checker)
+		_checker.finished.connect(_on_update_checked)
+	_checker.check()
+
+
+## While a newer version exists, every time the game opens the news card pops
+## up once (and the banner stays on the title screen).
+func _on_update_checked() -> void:
+	var title: TitleScreen = screen as TitleScreen
+	if title != null and UpdateChecker.state == UpdateChecker.State.AVAILABLE:
+		title.show_update(UpdateChecker.latest_version, UpdateChecker.news, UpdateChecker.download_url)
+		if not _news_shown and title.find_children("NewsDialog", "", true, false).is_empty():
+			_news_shown = true
+			title.open_update_news()
+
+
 func show_title() -> void:
 	run = null
 	Fx.clear_signal()
@@ -68,6 +114,8 @@ func show_title() -> void:
 	var title: TitleScreen = TitleScreen.new()
 	_replace(title)
 	title.setup(RunSave.exists(save_path()))
+	if UpdateChecker.state == UpdateChecker.State.AVAILABLE:
+		title.show_update(UpdateChecker.latest_version, UpdateChecker.news, UpdateChecker.download_url)
 	title.start_pressed.connect(_show_characters)
 	title.continue_pressed.connect(continue_run)
 	title.records_pressed.connect(_show_records)

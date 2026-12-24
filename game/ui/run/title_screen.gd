@@ -11,6 +11,10 @@ signal language_changed
 
 var start_button: Button
 var continue_button: Button
+## Banner shown when a newer version is out. Null until then.
+var update_banner: Control
+var _column: VBoxContainer
+var _open_news: Callable = Callable()
 
 
 func setup(can_continue: bool = false) -> void:
@@ -25,6 +29,53 @@ func setup(can_continue: bool = false) -> void:
 	row.add_child(_menu_panel(can_continue))
 	row.add_child(_guardian_frame())
 	Fx.sound("swell", -8.0)
+
+
+## Shows a banner at the top of the menu: a newer version, "What's new" and
+## "Update".
+func show_update(version: String, news: Array[String], url: String) -> void:
+	if update_banner != null or _column == null:
+		return
+	var banner: PanelContainer = PanelContainer.new()
+	var style: StyleBoxFlat = UiKit.pill_style(Color("ffe08b"), 22)
+	style.corner_radius_top_left = 8
+	style.content_margin_left = 18
+	style.content_margin_right = 10
+	style.content_margin_top = 8
+	style.content_margin_bottom = 8
+	banner.add_theme_stylebox_override("panel", style)
+	var line: HBoxContainer = HBoxContainer.new()
+	line.add_theme_constant_override("separation", 8)
+	banner.add_child(line)
+	var text: Label = UiKit.label(Localization.text("update.available", {"version": version}), 15, Color("3d3000"))
+	text.add_theme_font_override("font", UiKit.heavy_font(0.6))
+	text.add_theme_constant_override("outline_size", 0)
+	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	text.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	line.add_child(text)
+	var lines: Array[String] = news.duplicate()
+	if lines.is_empty():
+		lines.append(Localization.text("update.no_news"))
+	var open_news: Callable = func() -> void:
+		UiKit.news_dialog(self, Localization.text("update.news_title"), version, lines,
+				Localization.text("update.download"), func() -> void: OS.shell_open(url))
+	_open_news = open_news
+	var more: Button = UiKit.shaped_button(Localization.text("update.whats_new"), open_news,
+			Color("3d3000"), Color("ffe08b"), [999, 999, 999, 999], 36)
+	more.name = "WhatsNew"
+	line.add_child(more)
+	_column.add_child(banner)
+	_column.move_child(banner, 0)
+	update_banner = banner
+	if Fx.animations and not Settings.reduce_motion:
+		banner.modulate.a = 0.0
+		create_tween().tween_property(banner, "modulate:a", 1.0, 0.4)
+
+
+## Opens the newer version's news card (after show_update).
+func open_update_news() -> void:
+	if _open_news.is_valid():
+		_open_news.call()
 
 
 func _menu_panel(can_continue: bool) -> Control:
@@ -45,6 +96,7 @@ func _menu_panel(can_continue: bool) -> Control:
 	fit.align_left = true
 	panel.add_child(fit)
 	fit.add_child(column)
+	_column = column
 	column.add_child(_brand_row())
 	var words: PackedStringArray = Localization.text("app.title").capitalize().rsplit(" ", true, 1)
 	column.add_child(UiKit.headline(words[0], words[1] if words.size() > 1 else "", 80, true))

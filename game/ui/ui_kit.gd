@@ -474,3 +474,106 @@ static func confirm(parent: Control, title_text: String, body: String, action_te
 		tween.tween_property(card, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	Fx.sound("click")
 	return veil
+
+
+## Card listing changes, such as a version's news: a title, a subtitle, a
+## scrolling bullet list, "Close" and an optional primary action.
+static func news_dialog(parent: Control, title_text: String, subtitle: String, lines: Array[String],
+		action_text: String = "", action: Callable = Callable()) -> Control:
+	var veil: ColorRect = ColorRect.new()
+	veil.name = "NewsDialog"
+	veil.color = Color(0, 0, 0, 0.6)
+	veil.z_index = 30
+	veil.mouse_filter = Control.MOUSE_FILTER_STOP
+	parent.add_child(veil)
+	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var center: CenterContainer = CenterContainer.new()
+	veil.add_child(center)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var card: PanelContainer = PanelContainer.new()
+	var style: StyleBoxFlat = pill_style(CONTAINER_HIGH, 36)
+	style.corner_radius_top_right = 12
+	style.set_content_margin_all(28)
+	style.shadow_color = Color(0, 0, 0, 0.5)
+	style.shadow_size = 24
+	card.add_theme_stylebox_override("panel", style)
+	card.mouse_filter = Control.MOUSE_FILTER_STOP
+	center.add_child(card)
+	var column: VBoxContainer = VBoxContainer.new()
+	column.custom_minimum_size.x = 520
+	column.add_theme_constant_override("separation", 12)
+	card.add_child(column)
+	var heading: Label = label(title_text, 28, TEXT)
+	heading.add_theme_font_override("font", heavy_font(0.9))
+	heading.add_theme_constant_override("outline_size", 0)
+	column.add_child(heading)
+	if not subtitle.is_empty():
+		var sub_row: HBoxContainer = HBoxContainer.new()
+		sub_row.add_child(chip(subtitle, Color("3d3000"), Color("ffe08b"), 14))
+		column.add_child(sub_row)
+	var scroll: ScrollContainer = ScrollContainer.new()
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.custom_minimum_size = Vector2(520, mini(380, 40 + lines.size() * 64))
+	column.add_child(scroll)
+	var list: VBoxContainer = VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", 10)
+	scroll.add_child(list)
+	for line: String in lines:
+		list.add_child(bullet(line, 490))
+	var buttons: HBoxContainer = HBoxContainer.new()
+	buttons.alignment = BoxContainer.ALIGNMENT_END
+	buttons.add_theme_constant_override("separation", 10)
+	column.add_child(buttons)
+	var close: Button = shaped_button(Localization.text("ui.close"), veil.queue_free, CONTAINER, TEXT,
+			[999, 999, 999, 999], 44)
+	close.name = "Close"
+	close.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var escape: InputEventAction = InputEventAction.new()
+	escape.action = "ui_cancel"
+	escape.pressed = true
+	close.shortcut = Shortcut.new()
+	close.shortcut.events = [escape]
+	close.shortcut_in_tooltip = false
+	buttons.add_child(close)
+	if not action_text.is_empty():
+		var go: Button = make_primary(button(action_text, func() -> void:
+			veil.queue_free()
+			action.call(), Vector2(150, 44)))
+		go.name = "Action"
+		go.add_theme_font_override("font", heavy_font(0.5))
+		buttons.add_child(go)
+		go.grab_focus.call_deferred()
+	else:
+		close.grab_focus.call_deferred()
+	veil.gui_input.connect(func(event: InputEvent) -> void:
+		var click: InputEventMouseButton = event as InputEventMouseButton
+		if click != null and click.pressed:
+			veil.queue_free())
+	if Fx.animations and not Settings.reduce_motion:
+		veil.modulate.a = 0.0
+		card.pivot_offset = Vector2(280, 200)
+		card.scale = Vector2(0.92, 0.92)
+		var tween: Tween = veil.create_tween().set_parallel()
+		tween.tween_property(veil, "modulate:a", 1.0, 0.15)
+		tween.tween_property(card, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	return veil
+
+
+## A line of text with a small coloured dot in front.
+static func bullet(content: String, width: float, color: Color = Color("d8c2bf")) -> HBoxContainer:
+	var line: HBoxContainer = HBoxContainer.new()
+	line.add_theme_constant_override("separation", 10)
+	var dot: Panel = Panel.new()
+	dot.custom_minimum_size = Vector2(8, 8)
+	dot.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	dot.add_theme_stylebox_override("panel", pill_style(PRIMARY, 4))
+	var holder: MarginContainer = MarginContainer.new()
+	holder.add_theme_constant_override("margin_top", 8)
+	holder.add_child(dot)
+	line.add_child(holder)
+	var text: Label = paragraph(content, width, 15, color)
+	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(text)
+	return line

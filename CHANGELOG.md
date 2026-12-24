@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.7.0 (2026-12-24)
 
+- Info in Options: your version, a check for updates and every version's changes.
+- While a newer version is out, every time the game opens it shows what is new, with a button that takes you straight to the right download; the title screen keeps a banner too. It can be turned off in Options.
+- After updating, a card shows what changed.
 - Every entity now shows its object class: SCPs the one on their article, the game's own creatures a provisional one. It appears as a coloured pill in the Anomaly archive and at the top of each combat file.
 - The title screen keeps SCP-001 redacted: blacked-out number, [DATA EXPUNGED], Class: ??? and Level 5 clearance.
 - A --data= launch option opens a separate save folder, for testing without touching your own progress.

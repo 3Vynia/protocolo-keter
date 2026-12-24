@@ -18,6 +18,9 @@ var _target: VBoxContainer
 ## Control that changes each option, by key (for the tests: pressing it once
 ## does what it used to: moves to the next value).
 var buttons: Dictionary[String, Button] = {}
+## Status line of the update check, refreshed when it finishes.
+var update_label: Label
+var _checker: UpdateChecker
 
 
 static func open(parent: Control, profile: Profile) -> OptionsOverlay:
@@ -125,7 +128,83 @@ func _fill() -> void:
 	var help: Label = UiKit.paragraph(Localization.text("options.keys"), (HALF_WIDTH if wide else WIDTH) - 60, 15,
 			Color("d8c2bf"))
 	keys.add_child(help)
+	_info(HALF_WIDTH if wide else WIDTH)
 	back.grab_focus.call_deferred()
+
+
+## Info: this version, updates and every version's changes.
+func _info(width: float) -> void:
+	var info: VBoxContainer = _section("options.section.info", Color("ffe08b"))
+	var version_row: HBoxContainer = _row(info, "options.label.version", "")
+	version_row.add_child(UiKit.chip(Changelog.current_version(), Color("3d3000"), Color("ffe08b"), 15))
+	if UpdateChecker.supported():
+		_switch(info, "check_updates", "options.label.check_updates", "options.hint.check_updates",
+				Settings.check_updates, func() -> void: Settings.check_updates = not Settings.check_updates)
+		var status_row: HBoxContainer = HBoxContainer.new()
+		status_row.add_theme_constant_override("separation", 12)
+		info.add_child(status_row)
+		update_label = UiKit.label("", 15, Color("d8c2bf"))
+		update_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		update_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		update_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		status_row.add_child(update_label)
+		var action: Button = UiKit.shaped_button("", _update_action, UiKit.CONTAINER_HIGH, UiKit.TEXT,
+				[999, 999, 999, 999], 40)
+		action.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		buttons["update"] = action
+		status_row.add_child(action)
+		_show_update_state()
+	else:
+		info.add_child(UiKit.paragraph(Localization.text("update.web"), width - 60, 15, Color("d8c2bf")))
+	var history: Label = UiKit.label(Localization.text("options.label.history"), 16, UiKit.TEXT)
+	history.add_theme_font_override("font", UiKit.heavy_font(0.6))
+	info.add_child(history)
+	var errors: Array[String] = []
+	for item: Dictionary in Changelog.load_file(errors).entries:
+		var heading: HBoxContainer = HBoxContainer.new()
+		heading.add_theme_constant_override("separation", 10)
+		var current: bool = item["version"] == Changelog.current_version()
+		heading.add_child(UiKit.chip(str(item["version"]), UiKit.PRIMARY if current else UiKit.CONTAINER_HIGH,
+				UiKit.ON_PRIMARY if current else UiKit.TEXT, 14))
+		var date: Label = UiKit.label(str(item.get("date", "")), 13, UiKit.MUTED)
+		date.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		heading.add_child(date)
+		info.add_child(heading)
+		for line: String in Changelog.changes(item, Localization.current()):
+			info.add_child(UiKit.bullet(line, width - 90))
+
+
+func _show_update_state() -> void:
+	if update_label == null or not is_instance_valid(update_label):
+		return
+	var action: Button = buttons["update"]
+	var key: String = "update.idle"
+	var action_key: String = "update.check_now"
+	match UpdateChecker.state:
+		UpdateChecker.State.CHECKING:
+			key = "update.checking"
+		UpdateChecker.State.LATEST:
+			key = "update.latest"
+		UpdateChecker.State.AVAILABLE:
+			key = "update.available"
+			action_key = "update.download"
+		UpdateChecker.State.FAILED:
+			key = "update.failed"
+	update_label.text = Localization.text(key, {"version": UpdateChecker.latest_version})
+	action.text = Localization.text(action_key)
+	action.disabled = UpdateChecker.state == UpdateChecker.State.CHECKING
+
+
+func _update_action() -> void:
+	if UpdateChecker.state == UpdateChecker.State.AVAILABLE:
+		OS.shell_open(UpdateChecker.download_url)
+		return
+	if _checker == null:
+		_checker = UpdateChecker.new()
+		add_child(_checker)
+		_checker.finished.connect(_show_update_state)
+	_checker.check()
+	_show_update_state()
 
 
 ## Rounded card with the section name in its colour.

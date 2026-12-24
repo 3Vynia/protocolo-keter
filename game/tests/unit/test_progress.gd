@@ -56,7 +56,7 @@ func test_save_file_round_trip_and_bad_files() -> void:
 	check(RunSave.read(_data, path) == null, "a damaged file is not loaded")
 	file = FileAccess.open(path, FileAccess.WRITE)
 	file.store_string(JSON.stringify({"version": RunSave.VERSION, "character": "field_agent",
-		"seed": "X", "phase": "MAP", "deck": ["no_existe"]}))
+		"seed": "X", "phase": "MAP", "deck": ["does_not_exist"]}))
 	file.close()
 	check(RunSave.read(_data, path) == null, "an unknown card invalidates the run")
 	RunSave.delete(path)
