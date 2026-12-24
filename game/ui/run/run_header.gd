@@ -51,6 +51,11 @@ func refresh() -> void:
 	var zone: Label = UiKit.label(Localization.text("zone.%d.name" % _run.zone), 15, Color("d8c2bf"))
 	zone.add_theme_constant_override("outline_size", 0)
 	add_child(zone)
+	if _run.threat > 0:
+		var level: PanelContainer = UiKit.chip(Localization.text("threat.chip", {"level": _run.threat}),
+				Color("5c1712"), Color("ffb4a9"), 13)
+		level.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		add_child(level)
 	# Grouped buttons: the ones at the ends are rounded on the outside.
 	var group: HBoxContainer = HBoxContainer.new()
 	group.add_theme_constant_override("separation", 3)

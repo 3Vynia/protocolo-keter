@@ -764,6 +764,7 @@
 
   "records.points": "{points} clearance",
   "records.runs": "Runs",
+  "records.threat": "Highest threat",
   "records.wins": "Doors closed",
   "records.zone": "Deepest zone",
 
@@ -912,6 +913,15 @@
   "story.zone_3.2": "There are photographs on the walls of everyone who volunteered before you. Different uniforms, different years.\n\nThe face is always the same. You recognise the scar.",
   "story.zone_3.3": "\"Keter\" does not mean dangerous. It means that we do not know how to keep it in.\n\nAll we ever managed was to put someone on the other side of the door.",
   "story.zone_3.title": "ZONE 3: KETER",
+
+  "threat.0": "Standard protocol.",
+  "threat.1": "Elites and bosses have 10% more HP.",
+  "threat.2": "Also: the other enemies have 10% more HP.",
+  "threat.3": "Also: resting heals 20% instead of 30%.",
+  "threat.4": "Also: you start with Guilt in your deck.",
+  "threat.5": "Also: enemies start with 1 Strength.",
+  "threat.chip": "Threat {level}",
+  "threat.label": "Threat level",
 
   "title.breach": "Breach in progress",
   "title.credit": "SCP-001 · The Gate Guardian",

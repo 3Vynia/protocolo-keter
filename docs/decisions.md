@@ -231,3 +231,15 @@
   select, map and combat, dragging cards by touch. With the emulator's software
   renderer (SwiftShader) the figure shader does not draw; real devices use their
   GPU.
+
+## Threat levels (December 2026)
+
+- **Five cumulative levels**, each opened by winning at the one before. They only
+  make enemies and the run harder; they never change cards, so the balance of the
+  base game stays the same.
+- **Order chosen with the simulator** (300 runs each, Field Agent). Enemy Strength
+  first dropped the bot's win rate from 9.3 % to 0.7 % in one step, so it moved to
+  the last level. The final curve is 9.3, 5.0, 2.7, 1.7, 0.3 and 0 %; the bot plays
+  far worse than a person, so these are lower bounds.
+- **Winning at a higher level gives more points** (40 per level), so the hardest
+  runs also pay for unlocks.

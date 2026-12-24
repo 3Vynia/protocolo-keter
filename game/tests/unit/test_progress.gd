@@ -156,3 +156,35 @@ func test_new_mechanics() -> void:
 	var before: int = turret_fight.enemies[0].hp
 	turret_fight.end_turn()
 	check_eq(before - turret_fight.enemies[0].hp, 4, "the turret fires at the end of the turn")
+
+
+func test_threat_levels() -> void:
+	var calm: Run = Run.new(_data, "field_agent", "AMENAZA")
+	var harsh: Run = Run.new(_data, "field_agent", "AMENAZA", [], Run.MAX_THREAT)
+	check(harsh.deck.any(func(card: CardInstance) -> bool: return card.def.id == "guilt"), "level 4: starts with Guilt")
+	check(harsh.rest_heal_amount() < calm.rest_heal_amount(), "level 3: resting heals less")
+	# The same elite, with and without threat.
+	var hp: Array[int] = []
+	for run: Run in [calm, harsh]:
+		run.encounter = _data.encounters_for(1, "elite")[0]
+		run._room_rng = run.rng.stream("elite")
+		var combat: Combat = run.make_combat()
+		combat.start(_data)
+		hp.append(combat.enemies[0].max_hp)
+		if run == harsh:
+			check_eq(combat.enemies[0].status("strength"), 1, "level 5: enemies have Strength")
+	check(hp[1] > hp[0], "level 1: elites have more HP (%d > %d)" % [hp[1], hp[0]])
+	# The level survives saving, and winning opens the next one.
+	var copy: Run = RunSave.from_dict(_data, RunSave.to_dict(harsh), [] as Array[String])
+	check_eq(copy.threat, Run.MAX_THREAT, "the threat level is saved")
+	var path: String = DIR.path_join("threat.json")
+	if FileAccess.file_exists(path):
+		DirAccess.remove_absolute(path)
+	var profile: Profile = Profile.open(path)
+	var won: Run = Run.new(_data, "field_agent", "AMENAZA")
+	won.phase = Run.Phase.WON
+	profile.record(won)
+	check_eq(profile.threat_unlocked, 1, "a win opens threat 1")
+	profile.record(won)
+	check_eq(profile.threat_unlocked, 1, "winning below the top level opens nothing more")
+	check_eq(Profile.open(path).threat_unlocked, 1, "is kept")

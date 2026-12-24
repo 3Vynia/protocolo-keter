@@ -43,7 +43,7 @@ static func read(data: GameData, path: String) -> Run:
 static func to_dict(run: Run) -> Dictionary:
 	var result: Dictionary = {
 		"version": VERSION, "seed": run.rng.seed_text, "character": run.character.id,
-		"locked": run.locked, "phase": Run.Phase.keys()[run.phase], "zone": run.zone,
+		"locked": run.locked, "threat": run.threat, "phase": Run.Phase.keys()[run.phase], "zone": run.zone,
 		"hp": run.player.hp, "max_hp": run.player.max_hp, "sanity": run.player.sanity,
 		"supplies": run.supplies, "deck": run.deck.map(_card_id),
 		"relics": run.relics.map(func(relic: RelicDef) -> String: return relic.id),
@@ -83,7 +83,8 @@ static func from_dict(data: GameData, raw: Dictionary, errors: Array[String]) ->
 	if not data.characters.has(character_id):
 		errors.append("unknown character '%s'" % character_id)
 		return null
-	var run: Run = Run.new(data, character_id, str(raw.get("seed", "")), _strings(raw.get("locked")))
+	var run: Run = Run.new(data, character_id, str(raw.get("seed", "")), _strings(raw.get("locked")),
+			JsonData.to_int(raw.get("threat", 0)))
 	var zone: int = JsonData.to_int(raw.get("zone", 1))
 	if zone != 1:
 		run._enter_zone(zone)

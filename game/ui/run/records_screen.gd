@@ -33,6 +33,8 @@ func _fill() -> void:
 	stats.add_child(UiKit.stat_tile(str(_profile.runs), Localization.text("records.runs"), Color("ffb4a9")))
 	stats.add_child(UiKit.stat_tile(str(_profile.wins), Localization.text("records.wins"), Color("a8d59e")))
 	stats.add_child(UiKit.stat_tile(str(_profile.best_zone), Localization.text("records.zone"), Color("a3c9ff")))
+	stats.add_child(UiKit.stat_tile("%d / %d" % [_profile.threat_unlocked, Run.MAX_THREAT],
+			Localization.text("records.threat"), Color("ffe08b")))
 	content.add_child(stats)
 	content.add_child(_body)
 	UiKit.clear(_body)

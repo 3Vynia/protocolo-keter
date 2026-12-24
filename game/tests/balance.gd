@@ -20,6 +20,7 @@ func _initialize() -> void:
 	var args: PackedStringArray = OS.get_cmdline_user_args()
 	var total: int = int(args[0]) if args.size() > 0 else 400
 	var character_id: String = args[1] if args.size() > 1 else "field_agent"
+	var threat: int = int(args[2]) if args.size() > 2 else 0
 	var tallies: Dictionary[String, Tally] = {}
 	var reached: Dictionary[int, int] = {1: 0, 2: 0, 3: 0}
 	var bosses: Dictionary[int, int] = {1: 0, 2: 0, 3: 0}
@@ -27,7 +28,7 @@ func _initialize() -> void:
 	var deck: int = 0
 	var won: int = 0
 	for i: int in total:
-		var run: Run = Run.new(data, character_id, "BAL-%d" % i)
+		var run: Run = Run.new(data, character_id, "BAL-%d" % i, [], threat)
 		var rng: SeededRng = run.rng.stream("auto_runner")
 		while run.phase != Run.Phase.WON and run.phase != Run.Phase.LOST:
 			if run.phase == Run.Phase.COMBAT:

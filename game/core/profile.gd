@@ -14,6 +14,8 @@ var seen_enemies: Array[String] = []
 var runs: int = 0
 var wins: int = 0
 var best_zone: int = 0
+## Highest threat level that can be chosen. Winning at it opens the next one.
+var threat_unlocked: int = 0
 ## Recent runs, newest first:
 ## {"character", "zone", "won", "cause", "points", "seed"}.
 var history: Array[Dictionary] = []
@@ -42,6 +44,7 @@ static func open(file_path: String) -> Profile:
 	profile.runs = JsonData.to_int(raw.get("runs", 0))
 	profile.wins = JsonData.to_int(raw.get("wins", 0))
 	profile.best_zone = JsonData.to_int(raw.get("best_zone", 0))
+	profile.threat_unlocked = clampi(JsonData.to_int(raw.get("threat_unlocked", 0)), 0, Run.MAX_THREAT)
 	profile.language = str(raw.get("language", ""))
 	profile.muted = raw.get("muted", false) == true
 	if raw.get("settings") is Dictionary:
@@ -65,7 +68,7 @@ func save() -> void:
 	file.store_string(JSON.stringify({
 		"version": VERSION, "points": points, "unlocked": unlocked,
 		"seen_enemies": seen_enemies, "runs": runs, "wins": wins, "best_zone": best_zone,
-		"history": history, "language": language, "muted": muted,
+		"threat_unlocked": threat_unlocked, "history": history, "language": language, "muted": muted,
 		"settings": settings}, "\t"))
 
 
@@ -106,11 +109,14 @@ func record(run: Run) -> int:
 	runs += 1
 	wins += JsonData.to_int(run.phase == Run.Phase.WON)
 	best_zone = maxi(best_zone, run.zone)
+	if run.phase == Run.Phase.WON and run.threat >= threat_unlocked:
+		threat_unlocked = mini(run.threat + 1, Run.MAX_THREAT)
 	for enemy_id: String in run.enemies_seen:
 		if not seen_enemies.has(enemy_id):
 			seen_enemies.append(enemy_id)
 	history.push_front({"character": run.character.id, "zone": run.zone,
 		"won": run.phase == Run.Phase.WON, "cause": run.death_cause, "points": earned,
+		"threat": run.threat,
 		"seed": run.rng.seed_text})
 	history.resize(mini(history.size(), HISTORY_SIZE))
 	save()

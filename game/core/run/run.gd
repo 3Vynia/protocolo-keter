@@ -21,6 +21,13 @@ const UPGRADED_CHANCE: Array[int] = [0, 30, 60]
 const RARITY_WEIGHTS: Dictionary[String, int] = {"common": 62, "uncommon": 30, "rare": 8}
 const CARD_PRICES: Dictionary[String, int] = {"common": 45, "uncommon": 70, "rare": 120}
 const RELIC_PRICES: Dictionary[String, int] = {"common": 110, "uncommon": 140, "rare": 180}
+## Threat levels, unlocked one by one by winning at the previous one. Each adds
+## to the ones before it: 1 elites and bosses have more HP; 2 so do the rest;
+## 3 resting heals less; 4 the run starts with Guilt; 5 enemies start with Strength.
+const MAX_THREAT: int = 5
+const THREAT_ELITE_HP: float = 1.1
+const THREAT_COMMON_HP: float = 1.1
+const THREAT_REST_HEAL: float = 0.2
 const SUPPLIES: Dictionary[String, Array] = {
 	"combat": [14, 20], "elite": [30, 38], "boss": [60, 70]}
 
@@ -61,6 +68,8 @@ var enemies_seen: Array[String] = []
 var death_cause: String = ""
 ## Cards and relics not unlocked yet: they are never offered.
 var locked: Array[String] = []
+## Threat level chosen for this run (0 to MAX_THREAT).
+var threat: int = 0
 
 var encounter: EncounterDef
 var reward: Reward
@@ -82,13 +91,16 @@ var _chosen_card: CardInstance
 
 
 func _init(game_data: GameData, character_id: String, seed_text: String,
-		locked_ids: Array[String] = []) -> void:
+		locked_ids: Array[String] = [], threat_level: int = 0) -> void:
 	data = game_data
 	locked = locked_ids.duplicate()
+	threat = clampi(threat_level, 0, MAX_THREAT)
 	rng = SeededRng.new(seed_text)
 	character = data.characters[character_id]
 	player = Player.new(character.max_hp)
 	deck = data.make_deck(character.starter_deck)
+	if threat >= 4 and data.cards.has("guilt"):
+		deck.append(CardInstance.new(data.cards["guilt"]))
 	if not character.starter_relic.is_empty():
 		_gain_relic(data.relics[character.starter_relic])
 	_enter_zone(1)
@@ -135,6 +147,12 @@ func make_combat() -> Combat:
 	var combat: Combat = Combat.new(_room_rng.stream("combat_" + encounter.id), fighter, deck,
 			data.make_enemies(encounter), character.energy)
 	combat.relics = relics
+	if threat >= 1 and encounter.kind != "combat":
+		combat.enemy_hp_scale = THREAT_ELITE_HP
+	elif threat >= 2:
+		combat.enemy_hp_scale = THREAT_COMMON_HP
+	if threat >= 5:
+		combat.enemy_strength = 1
 	for enemy: Enemy in combat.enemies:
 		_saw(enemy.def)
 	return combat
@@ -242,7 +260,7 @@ func leave_shop() -> void:
 # --- Rest: a single action ---
 
 func rest_heal_amount() -> int:
-	return ceili(player.max_hp * REST_HEAL)
+	return ceili(player.max_hp * (THREAT_REST_HEAL if threat >= 3 else REST_HEAL))
 
 
 func rest_heal() -> void:
@@ -274,7 +292,7 @@ func _saw(enemy: EnemyDef) -> void:
 ## Clearance points the run gives as it stands.
 func score() -> int:
 	return rooms_cleared * 4 + elites_won * 20 + bosses_won * 50 + contained.size() * 8 \
-			+ (100 if phase == Phase.WON else 0)
+			+ (100 + threat * 40 if phase == Phase.WON else 0)
 
 
 ## Cards this character can receive: their own and the shared ones.

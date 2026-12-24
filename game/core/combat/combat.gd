@@ -44,6 +44,11 @@ var _sanity_rng: SeededRng
 var _breach_rng: SeededRng
 
 
+## Threat level adjustments, set by the run before start().
+var enemy_hp_scale: float = 1.0
+var enemy_strength: int = 0
+
+
 func _init(rng: SeededRng, player_state: Player, deck: Array[CardInstance],
 		enemy_defs: Array[EnemyDef], turn_energy: int = 3, turn_cards: int = 5) -> void:
 	player = player_state
@@ -65,6 +70,7 @@ func start(content: GameData = null) -> void:
 		return
 	_content = content
 	for enemy: Enemy in enemies:
+		_apply_threat(enemy)
 		_choose_move(enemy)
 	_start_player_turn()
 	_trigger_relics("combat_start")
@@ -305,7 +311,19 @@ func _add_enemy(def: EnemyDef) -> Enemy:
 	var hit_points: int = _enemy_rng.range_int(def.min_hp, def.max_hp)
 	var enemy: Enemy = Enemy.new("enemy_%d" % enemies.size(), def, hit_points)
 	enemies.append(enemy)
+	# Enemies summoned mid-combat get the same threat adjustments.
+	if phase != Phase.NOT_STARTED:
+		_apply_threat(enemy)
 	return enemy
+
+
+## Threat level: tougher enemies (see Run.THREAT_LEVELS).
+func _apply_threat(enemy: Enemy) -> void:
+	if enemy_hp_scale != 1.0:
+		enemy.max_hp = ceili(enemy.max_hp * enemy_hp_scale)
+		enemy.hp = enemy.max_hp
+	if enemy_strength > 0:
+		enemy.add_status("strength", enemy_strength)
 
 
 func _choose_move(enemy: Enemy) -> void:

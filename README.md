@@ -40,6 +40,7 @@ Keter Protocol is free and open source. It has no gacha, no microtransactions an
 - **Breach:** a meter that rises every round. Drag a fight on and something breaks.
 - **Containment:** some anomalies can be contained instead of killed, and then they fight for you.
 - **Progress between runs:** runs save automatically, and the clearance you earn unlocks characters, cards and relics. It never makes you stronger directly.
+- **Threat levels:** each win opens the next of five threat levels, which add up: tougher elites and bosses, then tougher enemies, less healing at rest, Guilt from the start and, at the top, enemies with Strength.
 - **Languages:** English and Spanish. Adding a language only takes a new file (see [docs/languages.md](docs/languages.md)).
 - **Accessibility:**
   - text size and colour-blind colours;

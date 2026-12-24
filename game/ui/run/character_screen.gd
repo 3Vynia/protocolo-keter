@@ -12,6 +12,11 @@ var _selected: String = ""
 var _dossiers: Dictionary[String, Button] = {}
 var _details: Dictionary[String, Control] = {}
 var _locked: Array[String] = []
+## Threat level for the run (0 if none is unlocked yet).
+var threat: int = 0
+## One pill per unlocked threat level, by level.
+var threat_buttons: Array[Button] = []
+var _threat_text: Label
 
 
 func setup(data: GameData, profile: Profile) -> void:
@@ -48,6 +53,9 @@ func setup(data: GameData, profile: Profile) -> void:
 		radii.assign(shapes[i % shapes.size()] as Array)
 		cards.add_child(_dossier(data, character, radii))
 		i += 1
+	if profile.threat_unlocked > 0:
+		threat = profile.threat_unlocked
+		content.add_child(_threat_row(profile.threat_unlocked))
 	_refresh()
 	# Entrance: they only fade in; moving them would fight the width layout.
 	if Fx.animations:
@@ -165,3 +173,34 @@ func _cost(data: GameData, character_id: String) -> int:
 		if unlock.characters.has(character_id):
 			return unlock.cost
 	return 0
+
+
+## Threat level picker: one pill per unlocked level and what the chosen one adds.
+func _threat_row(unlocked: int) -> Control:
+	var row_box: HBoxContainer = HBoxContainer.new()
+	row_box.alignment = BoxContainer.ALIGNMENT_CENTER
+	row_box.add_theme_constant_override("separation", 8)
+	row_box.add_child(UiKit.label(Localization.text("threat.label"), 16, UiKit.MUTED))
+	for level: int in unlocked + 1:
+		var pill: Button = UiKit.shaped_button(str(level), _pick_threat.bind(level),
+				UiKit.CONTAINER_HIGH, UiKit.TEXT, [999, 999, 999, 999], 38)
+		pill.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		pill.custom_minimum_size.x = 46
+		threat_buttons.append(pill)
+		row_box.add_child(pill)
+	_threat_text = UiKit.label("", 15, Color("ffb4a9"))
+	_threat_text.custom_minimum_size.x = 420
+	row_box.add_child(_threat_text)
+	_pick_threat(threat)
+	return row_box
+
+
+func _pick_threat(level: int) -> void:
+	threat = level
+	for i: int in threat_buttons.size():
+		var chosen_one: bool = i == level
+		var style: StyleBoxFlat = UiKit.pill_style(Color("ffb4a9") if chosen_one else UiKit.CONTAINER_HIGH)
+		for state: String in ["normal", "hover", "pressed", "focus"]:
+			threat_buttons[i].add_theme_stylebox_override(state, style)
+		threat_buttons[i].add_theme_color_override("font_color", UiKit.ON_PRIMARY if chosen_one else UiKit.TEXT)
+	_threat_text.text = Localization.text("threat.%d" % level)

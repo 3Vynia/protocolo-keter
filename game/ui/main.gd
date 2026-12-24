@@ -84,7 +84,7 @@ func _show_characters() -> void:
 	var select: CharacterScreen = CharacterScreen.new()
 	_replace(select)
 	select.setup(_data, profile)
-	select.chosen.connect(_on_character_chosen)
+	select.chosen.connect(func(character_id: String) -> void: _on_character_chosen(character_id, select.threat))
 	select.done.connect(show_title)
 
 
@@ -122,15 +122,15 @@ func _show_archive() -> void:
 	archive.done.connect(show_title)
 
 
-func _on_character_chosen(character_id: String) -> void:
+func _on_character_chosen(character_id: String, threat: int = 0) -> void:
 	var seed_text: String = _arg_value(SEED_ARG)
-	start_run(_random_seed() if seed_text.is_empty() else seed_text, character_id)
+	start_run(_random_seed() if seed_text.is_empty() else seed_text, character_id, threat)
 
 
-func start_run(seed_text: String, character_id: String = "field_agent") -> void:
+func start_run(seed_text: String, character_id: String = "field_agent", threat: int = 0) -> void:
 	Fx.clear_signal()
 	_abandon_saved_run()
-	run = Run.new(_data, character_id, seed_text, profile.locked_ids(_data))
+	run = Run.new(_data, character_id, seed_text, profile.locked_ids(_data), threat)
 	_zone_told = 1
 	_tell("intro", "title", _tell.bind("zone_1", "zone_1", _show_phase))
 

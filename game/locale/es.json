@@ -764,6 +764,7 @@
 
   "records.points": "{points} de acreditación",
   "records.runs": "Descensos",
+  "records.threat": "Amenaza máxima",
   "records.wins": "Puertas cerradas",
   "records.zone": "Zona más profunda",
 
@@ -912,6 +913,15 @@
   "story.zone_3.2": "En las paredes hay fotografías de todas las personas que se ofrecieron antes que tú. Uniformes distintos, años distintos.\n\nLa cara es siempre la misma. Reconoces la cicatriz.",
   "story.zone_3.3": "«Keter» no significa peligroso. Significa que no sabemos cómo mantenerlo dentro.\n\nLo único que conseguimos fue poner a alguien al otro lado de la puerta.",
   "story.zone_3.title": "ZONA 3: KETER",
+
+  "threat.0": "Protocolo estándar.",
+  "threat.1": "Élites y jefes tienen un 10 % más de vida.",
+  "threat.2": "Además: el resto de enemigos tiene un 10 % más de vida.",
+  "threat.3": "Además: descansar cura un 20 % en vez de un 30 %.",
+  "threat.4": "Además: empiezas con Culpa en el mazo.",
+  "threat.5": "Además: los enemigos empiezan con 1 de Fuerza.",
+  "threat.chip": "Amenaza {level}",
+  "threat.label": "Nivel de amenaza",
 
   "title.breach": "Brecha en curso",
   "title.credit": "SCP-001 · El Guardián de la Puerta",
