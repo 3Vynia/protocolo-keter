@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 (2026-12-23)
 
 - New elites from their articles: SCP-966 in zone 2, a pair only visible in infrared that keeps you from sleeping, and SCP-457 in zone 3, a living fire that feeds and splits in two.
 - New SCPs from their articles: SCP-012 (event and the Unfinished Score curse), SCP-131 (event, and a relic that helps you watch SCP-173) and SCP-999 (event).
