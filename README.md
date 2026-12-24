@@ -1,71 +1,164 @@
 <div align="center">
 
-# Keter Protocol
+<img src="docs/media/title.webp" alt="Keter Protocol: the title screen, with the Gate Guardian and its morphing halo" width="100%">
 
-**A horror roguelike deckbuilder set in the SCP Foundation.**
-Go down through a Site in full containment breach and close the last door by hand.
+<h1>Keter Protocol</h1>
+<h3>A horror roguelike deckbuilder set in the SCP Foundation.<br>Go down through a Site in full containment breach and close the last door by hand.</h3>
 
-[![Tests](https://github.com/3Vynia/protocolo-keter/actions/workflows/tests.yml/badge.svg)](https://github.com/3Vynia/protocolo-keter/actions/workflows/tests.yml)
-![Godot 4.8](https://img.shields.io/badge/Godot-4.8-478cbf?logo=godotengine&logoColor=white)
-[![Code: MIT](https://img.shields.io/badge/code-MIT-green)](LICENSE)
-[![Content: CC BY-SA 3.0](https://img.shields.io/badge/content-CC%20BY--SA%203.0-lightgrey)](LICENSE-CONTENT)
+<p>
+  <a href="https://github.com/3Vynia/protocolo-keter/releases/latest"><img src="https://img.shields.io/github/v/release/3Vynia/protocolo-keter?label=release&style=for-the-badge&labelColor=1c1413&color=ffb4a9" alt="Latest release"></a>
+  <a href="https://github.com/3Vynia/protocolo-keter/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/3Vynia/protocolo-keter/tests.yml?label=tests&style=for-the-badge&labelColor=1c1413" alt="Tests"></a>
+  <a href="https://godotengine.org/"><img src="https://img.shields.io/badge/Godot-4.8-478cbf?style=for-the-badge&logo=godotengine&logoColor=white&labelColor=1c1413" alt="Godot 4.8"></a>
+  <a href="#%EF%B8%8F-license"><img src="https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY--SA%203.0-ffe08b?style=for-the-badge&labelColor=1c1413" alt="MIT and CC BY-SA 3.0"></a>
+  <a href="#-languages"><img src="https://img.shields.io/badge/languages-2-a8d59e?style=for-the-badge&labelColor=1c1413" alt="2 languages"></a>
+</p>
 
-![Title screen](docs/media/title.jpg)
+<p>
+  <a href="https://github.com/3Vynia/protocolo-keter/releases/latest"><img src="https://img.shields.io/badge/%E2%AC%87%20Download-Windows%20%C2%B7%20Linux%20%C2%B7%20macOS%20%C2%B7%20Android%20%C2%B7%20Web-ffb4a9?style=for-the-badge&labelColor=8c2a22" alt="Download for Windows, Linux, macOS, Android and the web" height="36"></a>
+</p>
 
 </div>
 
 > [!WARNING]
 > **Adult content.** Body horror, loss of sanity and cruel moral choices, told through text and stylised art. No sexual content.
 
-Keter Protocol is free and open source. It has no gacha, no microtransactions and no paid loot boxes.
+<hr>
 
-## Features
+<h2>☣️ About</h2>
 
-- **Three zones:** Safe, Euclid and Keter, with branching maps, elites and a boss at the end of each one.
-- **Four playable characters,** each with their own deck and mechanic:
-  - Field Agent: a balanced deck of weapons and cover.
-  - Researcher: pays Sanity for power and contains anomalies more easily.
-  - Class-D: has little health and hits harder the more it bleeds.
-  - Technician: deploys turrets and feeds on the Breach.
-- **Content:** 169 cards, 31 enemies, 42 events with moral dilemmas and 30 relics.
-- **SCP anomalies whose mechanics come from their articles:**
-  - SCP-173 cannot move while you keep your eyes open.
-  - SCP-096 stays docile until you look at its face.
-  - SCP-106 is only hurt by light.
-  - SCP-682 adapts to the card that last wounded it.
-  - SCP-966 can only be seen in infrared, and SCP-457 feeds and splits in two.
-  - SCP-131 helps you watch SCP-173.
-  - SCP-610 infects you on contact and grows new infected out of its flesh.
-  - SCP-372 hides in your blind spot and knows where you will look.
-  - SCP-076-2 draws black blades out of a hole in space, and dying only sends him back to his box.
-  - SCP-1048-A's shriek covers you in ear-like growths.
-  - SCP-049, SCP-939, SCP-005, SCP-012, SCP-035, SCP-079, SCP-178, SCP-261, SCP-294, SCP-330, SCP-427, SCP-500, SCP-914, SCP-999, SCP-1025, SCP-1048 and SCP-1499 also appear.
+<table width="100%">
+  <tr valign="middle">
+    <td width="60%">
+      <p>The Site is in full breach. Pick one of four survivors, build a deck from what you find in the corridors and go down through three zones (Safe, Euclid and Keter) to the door that has to be closed.</p>
+      <p>Every anomaly you meet plays by the rules of its own file on the SCP Wiki: SCP-173 cannot move while you keep your eyes open, SCP-096 is calm until you see its face, and SCP-682 adapts to whatever hurt it last.</p>
+      <blockquote><b>🚪 Someone has to go down. Someone has to close the door.</b></blockquote>
+    </td>
+    <td width="40%" align="center">
+      <p>🃏 <b>Free and open source</b><br><sub>No gacha, no microtransactions, no paid loot boxes.</sub></p>
+      <hr width="80%">
+      <p>📜 <b>Faithful to the wiki</b><br><sub>Every SCP comes from its article, credited with its authors.</sub></p>
+      <hr width="80%">
+      <p>🎨 <b>Made from scratch</b><br><sub>Every illustration and sound is generated by the project's own scripts.</sub></p>
+    </td>
+  </tr>
+</table>
+
+<h2>📸 Screenshots</h2>
+
+<p align="center">
+  <img src="docs/media/combat.webp" alt="Combat: cards spring up on hover and their cost cookie morphs into a flower" width="88%">
+</p>
+
+<table align="center">
+  <tr valign="top">
+    <td align="center"><b>Choose who goes down</b><br><br><img src="docs/media/characters.jpg" alt="Character select with the four survivors" width="400"></td>
+    <td align="center"><b>The corridors</b><br><br><img src="docs/media/map.jpg" alt="The branching map of zone 1" width="400"></td>
+  </tr>
+  <tr valign="top">
+    <td align="center"><b>Combat</b><br><br><img src="docs/media/combat.jpg" alt="A fight against two Deranged Subjects" width="400"></td>
+    <td align="center"><b>Moral dilemmas</b><br><br><img src="docs/media/event.jpg" alt="The SCP-999 event" width="400"></td>
+  </tr>
+  <tr valign="top">
+    <td align="center"><b>Anomaly archive</b><br><br><img src="docs/media/archive.jpg" alt="SCP-682 in the anomaly archive, with its object class" width="400"></td>
+    <td align="center"><b>Card archive</b><br><br><img src="docs/media/cards.jpg" alt="Every card in the game, filtered by character" width="400"></td>
+  </tr>
+  <tr valign="top">
+    <td align="center"><b>Version log</b><br><br><img src="docs/media/versions.jpg" alt="The version log with folding versions" width="400"></td>
+    <td align="center"><b>Credits</b><br><br><img src="docs/media/credits.jpg" alt="Every SCP article used, with its authors" width="400"></td>
+  </tr>
+</table>
+
+<h2>✨ Features</h2>
+
+### 🃏 The descent
+- **Three zones:** Safe, Euclid and Keter, with branching maps, elites and one of two bosses at the end of each.
+- **Four survivors,** each with their own deck and mechanic:
+  - **Field Agent:** a balanced deck of weapons and cover.
+  - **Researcher:** pays Sanity for power and contains anomalies more easily.
+  - **Class-D:** little health, hits harder the more they bleed.
+  - **Technician:** deploys turrets and feeds on the Breach.
+- **169 cards, 31 enemies, 42 events and 30 relics.**
+- **Daily descent:** one seed a day, the same for everyone, to compare runs.
+- **Five threat levels** that add up: tougher elites and bosses, less healing, Guilt from the start and enemies with Strength.
+
+### 🧠 Systems
 - **Sanity:** as it drops, Madness cards enter your deck and enemy intents start to lie.
 - **Breach:** a meter that rises every round. Drag a fight on and something breaks.
 - **Containment:** some anomalies can be contained instead of killed, and then they fight for you.
+- **Object classes:** every entity shows its class as on its article; the game's own creatures get a provisional one.
 - **Progress between runs:** runs save automatically, and the clearance you earn unlocks characters, cards and relics. It never makes you stronger directly.
-- **Card and relic archives:** every card in the game, by character, with its upgraded version, and every relic by rarity.
-- **Daily descent:** one seed per day, the same for every player, to compare runs.
-- **Threat levels:** each win opens the next of five threat levels, which add up: tougher elites and bosses, then tougher enemies, less healing at rest, Guilt from the start and, at the top, enemies with Strength.
-- **Updates and news:** the game checks GitHub for a newer release when it opens and, if there is one, shows what is new and a button to the right download. Options > Info lists every version's changes. The check only asks GitHub for the latest release and sends nothing about you; it can be turned off in Options, and the web build never checks.
-- **Languages:** English and Spanish. Adding a language only takes a new file (see [docs/languages.md](docs/languages.md)).
-- **Accessibility:**
-  - text size and colour-blind colours;
-  - reduced motion and flashes;
-  - animation speed and separate volume controls;
-  - full keyboard control in combat.
 
-| | |
+### 👁️ Anomalies from their files
+- **SCP-173** cannot move while you keep your eyes open, and **SCP-131** helps you watch it.
+- **SCP-096** stays docile until you look at its face.
+- **SCP-106** is only hurt by light; **SCP-682** adapts to the card that last wounded it.
+- **SCP-966** can only be seen in infrared; **SCP-457** feeds and splits in two.
+- **SCP-610** infects you on contact; **SCP-372** hides in your blind spot.
+- **SCP-076-2** draws black blades out of a hole in space; **SCP-1048-A**'s shriek covers you in ear-like growths.
+- Also **SCP-049, 939, 005, 012, 035, 079, 178, 261, 294, 330, 427, 500, 914, 999, 1025, 1048 and 1499**.
+- **SCP-001** stays [DATA EXPUNGED].
+
+### 🎨 Material 3 Expressive
+- **Shapes that morph** into one another: cookies, clovers, flowers and bursts, on cards, energy, the title and while loading.
+- **Spring motion:** buttons and cards squash, bounce and flow between shapes and colours.
+- **Google Sans Flex,** the Material 3 Expressive typeface, with bold, rounded headlines.
+- **Tonal colours** and flat illustrations that share the same shapes as the interface.
+
+### 🔄 Updates
+- **The game tells you when a new version is out,** shows what is new and takes you to the right download for your system.
+- **A version log** in Options, with every change grouped into New, Changed and Fixed.
+- The check only asks GitHub for the latest release and sends nothing about you. It can be turned off, and the web build never checks.
+
+### ♿ Accessibility
+- **Text size, colour-blind colours, reduced motion and flashes.**
+- **Animation speed** and separate volume controls.
+- **Full keyboard control** in combat.
+
+<h2>🌍 Languages</h2>
+
+English and Spanish, every text checked by the tests. Adding a language only takes one new file: see [docs/languages.md](docs/languages.md).
+
+<h2>📥 Play</h2>
+
+<div align="center">
+
+<p>
+  <a href="https://github.com/3Vynia/protocolo-keter/releases/latest"><img src="https://img.shields.io/badge/Windows-Download-ffb4a9?style=for-the-badge&logo=windows&logoColor=white&labelColor=1c1413" alt="Windows"></a>
+  <a href="https://github.com/3Vynia/protocolo-keter/releases/latest"><img src="https://img.shields.io/badge/Linux-Download-ffe08b?style=for-the-badge&logo=linux&logoColor=white&labelColor=1c1413" alt="Linux"></a>
+  <a href="https://github.com/3Vynia/protocolo-keter/releases/latest"><img src="https://img.shields.io/badge/macOS-Download-d8c2bf?style=for-the-badge&logo=apple&logoColor=white&labelColor=1c1413" alt="macOS"></a>
+  <a href="https://github.com/3Vynia/protocolo-keter/releases/latest"><img src="https://img.shields.io/badge/Android-APK-a8d59e?style=for-the-badge&logo=android&logoColor=white&labelColor=1c1413" alt="Android"></a>
+  <a href="https://github.com/3Vynia/protocolo-keter/releases/latest"><img src="https://img.shields.io/badge/Web-Zip-a3c9ff?style=for-the-badge&logo=html5&logoColor=white&labelColor=1c1413" alt="Web"></a>
+</p>
+
+<p><sub>Android: open the APK and allow installing from that source · macOS: the first time, right-click the app and choose Open</sub></p>
+
+</div>
+
+### 🎮 Controls
+
+| Action | Mouse or touch | Keyboard |
+|---|---|---|
+| Play a card | Drag it onto an enemy, or tap the card and then its target | `1`–`9` for the card, then `1`–`9` for the target |
+| End turn | **End turn** button | `Enter` or `E` |
+| Cancel / options | | `Esc` |
+
+<h2>🛠️ Built with</h2>
+
+| Part | Tools |
 |---|---|
-| ![Character select](docs/media/chars.jpg) | ![Combat](docs/media/combat.jpg) |
-| ![Map](docs/media/map.jpg) | |
+| **Engine** | [Godot 4.8](https://godotengine.org/) and typed GDScript, warnings treated as errors |
+| **Design** | Material 3 Expressive, rebuilt in Godot: morphing shapes, springs and [Google Sans Flex](https://github.com/googlefonts/googlesans-flex) |
+| **Art and sound** | Python scripts in `tools/art/` that draw every illustration as SVG and synthesise every sound |
+| **Content** | JSON data: a new card or enemy is an entry plus its texts in every language |
+| **Quality** | 104 tests, including full runs played with the mouse, a balance simulator and CI on every push |
+| **Builds** | Windows, Linux, macOS, Android and the web from one script |
 
-## Play
+<details>
+<summary><b>💻 Run it from source</b></summary>
 
-Download a build for Windows, Linux, macOS, Android or the web from the [releases page](https://github.com/3Vynia/protocolo-keter/releases), or run it from source:
+<br>
 
-1. Install [Godot 4.8](https://godotengine.org/download), the standard version without .NET.
-2. Run the game:
+Install [Godot 4.8](https://godotengine.org/download) (the standard version, without .NET), then:
 
 ```sh
 git clone https://github.com/3Vynia/protocolo-keter.git
@@ -74,59 +167,64 @@ godot --path game --import      # first time only
 godot --path game
 ```
 
-Optional arguments go after `--`, for example `godot --path game -- --lang=es --seed=MY-SEED`. `--data=NAME` uses a separate save folder, handy for testing without touching your own progress.
+Optional arguments go after `--`:
 
-### Controls
-
-| Action | Mouse | Keyboard |
-|---|---|---|
-| Play a card | Drag it onto an enemy, or click the card and then its target | `1`–`9` for the card, then `1`–`9` for the target |
-| End turn | **End turn** button | `Enter` or `E` |
-| Cancel / options | | `Esc` |
-
-## Development
-
-```sh
-./tools/test.sh                    # import the project and run every test
-./tools/balance.sh 1000 technician # simulate 1000 runs and report deaths per encounter
-./tools/export.sh                  # build web, Windows, Linux, macOS and Android into build/
-```
-
-If Godot is not on your `PATH`, use `GODOT=/path/to/godot ./tools/test.sh`.
-
-| Path | Contents |
+| Argument | What it does |
 |---|---|
-| `game/core/` | Game rules with no nodes or UI: combat, runs, saving, profile |
-| `game/ui/` | Scenes, screens and effects |
-| `game/data/` | Cards, enemies, encounters, events, relics and characters, as JSON |
+| `--lang=es` | Start in a language |
+| `--seed=MY-SEED` | Play a fixed seed |
+| `--data=NAME` | Use a separate save folder, to test without touching your progress |
+
+</details>
+
+<details>
+<summary><b>🧪 Development</b></summary>
+
+<br>
+
+| Command | What it does |
+|---|---|
+| `./tools/test.sh` | Import the project and run every test |
+| `./tools/balance.sh 1000 technician` | Simulate 1000 runs and report deaths per encounter |
+| `./tools/export.sh` | Build web, Windows, Linux, macOS and Android into `build/` |
+| `python3 tools/art/make_art.py scp_173` | Redraw the illustrations whose name contains a text |
+| `python3 tools/art/make_sounds.py` | Rebuild every sound |
+| `python3 tools/sync_credits.py` | Refresh the in-game credits from `CREDITS.md` |
+
+If Godot is not on your `PATH`, use `GODOT=/path/to/godot ./tools/test.sh`. To try your own images locally, put them in `game/assets/external/<folder>/<id>.png`: that folder is ignored by git and never published.
+
+</details>
+
+<details>
+<summary><b>📂 Project layout</b></summary>
+
+<br>
+
+| Path | What lives there |
+|---|---|
+| `game/core/` | Game rules with no nodes or UI: combat, runs, saving, profile, updates |
+| `game/ui/` | Screens, effects, morphing shapes and springs |
+| `game/data/` | Cards, enemies, encounters, events, relics, characters and the changelog, as JSON |
 | `game/locale/` | One JSON file of texts per language |
-| `game/assets/` | Art and sounds |
+| `game/assets/` | Art, sounds and the typeface |
 | `game/tests/` | Unit tests and full runs played with the mouse |
-| `tools/art/` | Python generators for every illustration and sound |
-| `docs/` | Design decisions, publishing guide and language guide |
+| `tools/` | Art and sound generators, tests, balance and export scripts |
+| `docs/` | Design decisions, publishing and language guides, screenshots |
 
-Most content is data: a new card or enemy is a JSON entry plus its texts in every language. The effect vocabulary is in `game/core/combat/effect_spec.gd`. See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+The effect vocabulary is in `game/core/combat/effect_spec.gd`. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 
-### Art and sound
+</details>
 
-The art and sounds are generated by the scripts in `tools/art/`, which only need Python 3 and `rsvg-convert`:
+<h2>📜 Lore accuracy</h2>
 
-```sh
-python3 tools/art/make_art.py          # every illustration
-python3 tools/art/make_art.py scp_173  # only names that contain this text
-python3 tools/art/make_sounds.py
-```
+Everything about the SCPs (their appearance, their containment and the mechanics drawn from them) comes from their articles on the [SCP Wiki](https://scp-wiki.wikidot.com/). [CREDITS.md](CREDITS.md) cites each article and its authors, and says which details are faithful and which are adapted for play. The same credits are in the game, under Options → About → Credits.
 
-To try your own images locally, put them in `game/assets/external/<folder>/<id>.png`. That folder is ignored by git and is never published.
+<h2>⚖️ License</h2>
 
-## Lore accuracy
+| Part | License |
+|---|---|
+| **Code** | [MIT](LICENSE) |
+| **Content** (`game/data/`, `game/locale/`, `game/assets/`) | [CC BY-SA 3.0](LICENSE-CONTENT), because it derives from the SCP Wiki |
+| **Typeface** | Google Sans Flex, by Google, under the [SIL Open Font License 1.1](game/assets/typeface/OFL.txt) |
 
-Everything about the SCPs (their appearance, their containment and the mechanics drawn from them) comes from their articles on the SCP Wiki. [CREDITS.md](CREDITS.md) cites each article and its authors, and says which details are faithful and which are adapted for play.
-
-## License
-
-- **Code:** [MIT](LICENSE).
-- **Content** (`game/data/`, `game/locale/` and `game/assets/`): [CC BY-SA 3.0](LICENSE-CONTENT), because it derives from the SCP Wiki.
-- **Typeface:** Google Sans Flex, by Google, under the [SIL Open Font License 1.1](game/assets/typeface/OFL.txt).
-
-Keter Protocol is a fan project. It is not affiliated with the SCP Wiki or the SCP Foundation.
+<sub>Keter Protocol is a fan project. It is not affiliated with the SCP Wiki or the SCP Foundation. See the [changelog](CHANGELOG.md) for every version.</sub>
