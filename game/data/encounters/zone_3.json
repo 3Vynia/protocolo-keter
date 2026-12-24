@@ -8,6 +8,7 @@
   {"id": "flooded_greenhouse", "zone": 3, "kind": "elite", "enemies": ["drowned_warden", "organ_garden"]},
   {"id": "scp_682", "zone": 3, "kind": "boss", "enemies": ["scp_682"]},
   {"id": "scp_939", "zone": 3, "kind": "elite", "enemies": ["scp_939", "scp_939"]},
+  {"id": "scp_457", "zone": 3, "kind": "elite", "enemies": ["scp_457"]},
   {"id": "lamp_eater", "zone": 3, "kind": "combat", "enemies": ["lamp_eater"]},
   {"id": "eater_and_garden", "zone": 3, "kind": "combat", "enemies": ["lamp_eater", "deranged_subject"]}
 ]

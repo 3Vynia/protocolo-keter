@@ -242,3 +242,37 @@ FIG['bone_choir'] = (bg('sunny', '#2a2430'), shadow(84) + legs('#d8d2c0', '#bab3
     + f'<ellipse cx="106" cy="94" rx="9" ry="11" fill="{ink}"></ellipse><ellipse cx="134" cy="94" rx="9" ry="11" fill="{ink}"></ellipse>'
     + f'<rect x="106" y="114" width="28" height="14" rx="5" fill="{ink}"></rect><path d="M112 114 L112 128 M120 114 L120 128 M128 114 L128 128" stroke="#e8e2cf" stroke-width="3"></path>'
     + f'<g class="voice"><path d="M184 110 C194 120 194 136 184 146 M196 100 C212 116 212 140 196 156" stroke="#d6a3ff" stroke-width="4" fill="none" stroke-linecap="round"></path></g>')
+
+# SCP-966: hairless, digitigrade, elongated face, needle teeth, five long claws
+# per hand, light build. Only visible in infrared, so it is drawn in the false
+# colours of an infrared camera, half there.
+_IR, _IR_S, _IR_HOT = '#c24a8a', '#9a3470', '#ffd27a'
+FIG['scp_966'] = (bg('sunny', '#160f24'), shadow(60)
+    + '<g opacity=".88">'
+    + f'<path d="M100 214 L86 240 L100 262 L90 272" stroke="{_IR}" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>'
+    + f'<path d="M140 214 L156 240 L142 262 L154 272" stroke="{_IR_S}" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>'
+    + cap(92, 126, 56, 100, _IR, _IR_S, 28)
+    + ''.join(f'<path d="M{x} {y} L{x + 12} {y}" stroke="{_IR_HOT}" stroke-width="2" opacity=".5"></path>' for x, y in ((104, 146), (106, 156), (104, 166), (124, 146), (124, 156), (124, 166)))
+    + limb(96, 136, 62, 208, 9, _IR, -10) + limb(144, 136, 178, 208, 9, _IR_S, 10)
+    + ''.join(f'<path d="M{x} {y} L{x + dx} {y + 26}" stroke="#f1ecd2" stroke-width="2.5" stroke-linecap="round"></path>' for x, y, dx in ((62, 208, -10), (62, 208, -4), (62, 208, 2), (62, 208, 8), (62, 208, 14), (178, 208, -14), (178, 208, -8), (178, 208, -2), (178, 208, 4), (178, 208, 10)))
+    + f'<path d="M100 120 C96 90 104 46 120 40 C136 46 144 90 140 120 C134 130 106 130 100 120 Z" fill="{_IR}"></path>'
+    + f'<path d="M120 40 C136 46 144 90 140 120 C134 130 124 130 120 128 Z" fill="{_IR_S}"></path>'
+    + f'<g class="glow"><ellipse cx="111" cy="78" rx="5" ry="3" fill="{_IR_HOT}"></ellipse><ellipse cx="129" cy="78" rx="5" ry="3" fill="{_IR_HOT}"></ellipse></g>'
+    + f'<path d="M106 104 C112 118 128 118 134 104 Z" fill="{ink}"></path>'
+    + f'<path d="M108 105 L110 113 L112 105 L114 114 L116 105 L118 115 L120 105 L122 115 L124 105 L126 114 L128 105 L130 113 L132 105" fill="none" stroke="#f1ecd2" stroke-width="1.8"></path>'
+    + '</g>')
+
+# SCP-457: a being made of fire that takes a roughly human shape.
+_FLAME = '#ff9f1c'
+FIG['scp_457'] = (bg('cookie', '#2a1008'), f'<ellipse cx="120" cy="272" rx="70" ry="10" fill="#ff5449" opacity=".35"></ellipse>'
+    + '<g class="breathe">'
+    + f'<path d="M64 272 C50 220 70 180 80 150 C70 120 86 96 100 86 C92 60 108 36 120 20 C132 36 148 60 140 86 C154 96 170 120 160 150 C170 180 190 220 176 272 Z" fill="#ff5449"></path>'
+    + f'<path d="M120 20 C132 36 148 60 140 86 C154 96 170 120 160 150 C170 180 190 220 176 272 L120 272 Z" fill="#e0362c"></path>'
+    + f'<path d="M80 272 C72 230 88 196 96 170 C90 146 100 124 108 114 C104 92 112 72 120 58 C128 72 136 92 132 114 C140 124 150 146 144 170 C152 196 168 230 160 272 Z" fill="{_FLAME}"></path>'
+    + f'<path d="M120 58 C128 72 136 92 132 114 C140 124 150 146 144 170 C152 196 168 230 160 272 L120 272 Z" fill="#f08a10"></path>'
+    + f'<path d="M98 272 C94 240 104 214 110 196 C108 176 114 160 120 150 C126 160 132 176 130 196 C136 214 146 240 142 272 Z" fill="#ffd23f"></path>'
+    + f'<path d="M108 272 C108 252 114 236 120 226 C126 236 132 252 132 272 Z" fill="#fff3c4"></path>'
+    + ''.join(f'<path d="M{x} {y} C{x - 8} {y - 14} {x + 4} {y - 24} {x} {y - 36} C{x + 10} {y - 24} {x + 14} {y - 10} {x} {y} Z" fill="#ffd23f" class="glow" style="animation-delay:{d}s"></path>' for x, y, d in ((70, 150, 0), (172, 146, .4), (96, 70, .8), (146, 72, .2)))
+    + limb(84, 150, 48, 200, 18, '#ff5449', -10) + limb(156, 150, 192, 196, 18, '#e0362c', 10)
+    + f'<path d="M48 200 C36 196 34 182 42 174 C46 186 52 190 48 200 Z M192 196 C204 190 206 176 198 170 C194 182 188 186 192 196 Z" fill="#ffd23f"></path>'
+    + '</g>')

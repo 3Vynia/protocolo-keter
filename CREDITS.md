@@ -29,6 +29,8 @@ link to the article and the changes made.
 | SCP-500 | [SCP-500](https://scp-wiki.wikidot.com/scp-500) | snorlison | https://scpwiki.com/scp-500 | Event and relic. One pill cures every disease: in the game, healing and maximum health. Level 4 clearance and the theft to cure a hangover come from the file. |
 | SCP-012 | [SCP-012](https://scp-wiki.wikidot.com/scp-012) | ITIFAMCO | https://scpwiki.com/scp-012 | Event and curse card. A handwritten score titled "On Mount Golgotha", written in human blood, kept in an iron-shielded box in a darkened room; those who see it try to finish it with their own blood and call it "impossible to complete". The page has no image. |
 | SCP-131 | [SCP-131](https://scp-wiki.wikidot.com/scp-131) | Unknown author (as credited on the page) | https://scpwiki.com/scp-131 | Event and relic. Two teardrop-shaped "Eye Pods", burnt orange and mustard yellow, about 30 cm tall, one blue eye each, a wheel-like base; they bond with whoever shows them affection, never blink, and Addendum 131-1 shows them watching SCP-173 "as if aware that it could only move if unobserved". The article's image (by VolgunStrife, CC BY-SA 3.0) is not used; original drawing. |
+| SCP-457 | [SCP-457](https://scp-wiki.wikidot.com/scp-457) | agatharights | https://scpwiki.com/scp-457 | Zone 3 elite. A sentient being that appears to be made of flame, often roughly human-shaped; it grows with fuel, becomes more intelligent as it grows, and splits in two past a certain size; it has sabotaged its sprinklers, set traps and answered "Hungry." in an interview. The article's images (by Jadeitor, CC BY-SA 3.0, and a Wikimedia Commons photo) are not used; original drawing. |
+| SCP-966 | [SCP-966](https://scp-wiki.wikidot.com/scp-966) | Enma Ai | https://scpwiki.com/scp-966 | Zone 2 elite, as a pair. Hairless digitigrade humanoids 1.4–1.6 m tall, elongated face, needle-like teeth, long claws, hollow bones and a weak build; visible only between 700 and 900 nm (infrared); their wave permanently prevents sleep, and they eat prey once exhaustion incapacitates it; they hunt alone or in pairs and sometimes stop moving for minutes. The article's image (by syuzhet, CC BY-SA 3.0) is not used; original drawing in infrared false colour. |
 | SCP-999 | [SCP-999](https://scp-wiki.wikidot.com/scp-999) | ProfSnider | https://scpwiki.com/scp-999 | Event. A large translucent orange gelatinous mass, a dome about 2 m wide; playful, it hugs people and touching it causes euphoria; it lives on candy and sweets; it must be in its pen from 8 PM to 9 PM. Brand names from the file are left out. The page has no image. |
 | SCP-001 (Dr. Clef's proposal, "The Gate Guardian") | [Dr Clef's Proposal](https://scp-wiki.wikidot.com/dr-clef-s-proposal) | DrClef | https://scpwiki.com/dr-clef-s-proposal | Animated title background. The article's image (by syuzhet, CC BY-SA 3.0) is not used; original drawing. |
 
@@ -85,6 +87,11 @@ adapted for the game is stated here. Checked against the wiki on 20 December 202
   victims; it exhales AMN-C227, an amnestic causing temporary anterograde amnesia;
   it kills with a bite to the skull or neck; nine were lost from containment in the
   "Silent Night" breach.
+- **SCP-457 and SCP-966** (checked 23 December 2026). Adapted for the game:
+  SCP-457 "feeds" to gain Strength and Block and, every fourth turn, splits off a
+  second SCP-457. SCP-966's sleep-preventing wave costs Sanity and weakens you; its
+  bite hits harder the more Madness you carry, standing in for prey worn down by
+  exhaustion; its "Still" move stands in for its random pauses.
 - **SCP-012, SCP-131 and SCP-999** (checked 23 December 2026). Adapted for the
   game: finishing one bar of SCP-012 hurts and costs Sanity instead of being fatal,
   and the music stays with you as a curse card. The SCP-131 relic turns their

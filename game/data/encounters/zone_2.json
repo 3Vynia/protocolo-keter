@@ -8,6 +8,7 @@
   {"id": "terminal_ward", "zone": 2, "kind": "elite", "enemies": ["spined_host", "hollow_nurse"]},
   {"id": "scp_049", "zone": 2, "kind": "boss", "enemies": ["deranged_subject", "scp_049", "deranged_subject"]},
   {"id": "scp_106", "zone": 2, "kind": "elite", "enemies": ["scp_106"]},
+  {"id": "scp_966", "zone": 2, "kind": "elite", "enemies": ["scp_966", "scp_966"]},
   {"id": "hound_pack", "zone": 2, "kind": "combat", "enemies": ["suture_hound", "suture_hound"]},
   {"id": "hound_and_nurse", "zone": 2, "kind": "combat", "enemies": ["suture_hound", "hollow_nurse"]}
 ]
