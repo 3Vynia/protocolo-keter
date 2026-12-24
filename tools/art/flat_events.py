@@ -157,6 +157,35 @@ def scp_330():
     return frame('#1c1714', body, '#ffe08b')
 
 
+def scp_005():
+    # An ornate key, like a mass-produced key from the 1920s, on a hook in a
+    # security post; a keypad and a padlock beside it.
+    body = (r(120, 60, 520, 250, '#2e3440', 18) + r(150, 90, 120, 160, '#3c4452', 12)
+            + ''.join(r(166 + (k % 3) * 32, 108 + (k // 3) * 32, 24, 24, '#5a6474', 6) for k in range(9))
+            + c(210, 230, 8, '#8fd88a')
+            + r(392, 70, 10, 40, '#8a8f99', 4)
+            + p('M397 108 C380 108 370 122 370 138 C370 156 382 168 397 168 C412 168 424 156 424 138 C424 122 414 108 397 108 Z', '#e8c349')
+            + c(397, 138, 13, '#2e3440')
+            + r(390, 166, 14, 110, '#e8c349', 4) + r(404, 236, 24, 10, '#e8c349', 3) + r(404, 256, 18, 10, '#e8c349', 3)
+            + st('M378 128 C382 118 390 112 398 112', '#fff2b0', 3)
+            + r(520, 150, 80, 70, '#8a8f99', 14) + st('M536 152 C536 116 584 116 584 152', '#8a8f99', 12)
+            + c(560, 182, 8, '#2e3440'))
+    return frame('#151820', body, '#e8c349')
+
+
+def scp_1025():
+    # A thick hardcover of about 1,500 pages, "The Encyclopedia of Common
+    # Diseases", in an open passcode-secured locker, with the test log taped up.
+    body = (r(190, 40, 380, 290, '#3a4048', 14) + r(206, 56, 348, 258, '#22272d', 8)
+            + r(560, 60, 50, 260, '#4a525c', 10, 8) + ''.join(c(585, 110 + k * 22, 6, '#1a1e24') for k in range(4))
+            + r(300, 160, 200, 140, '#7a2a24', 10) + r(300, 160, 26, 140, '#5a1c18', 6) + r(330, 290, 166, 10, '#e8e0cc', 3)
+            + r(350, 190, 120, 12, '#e8c349', 4) + r(350, 214, 90, 10, '#e8c349', 4) + r(350, 234, 104, 10, '#e8c349', 4)
+            + r(230, 80, 90, 110, '#f4f1ea', 4, -4, 275, 135)
+            + ''.join(st(f'M244 {y} L{306 - (y % 3) * 6} {y - 4}', '#8a7f72', 3) for y in (104, 120, 136, 152, 168))
+            + r(220, 300, 330, 16, '#f4f1ea', 4))
+    return frame('#14181c', body, '#8fd88a')
+
+
 def scp_427():
     # Small spherical locket of ornately carved polished silver; open, a
     # small glowing orb at its centre. Beside it, the exposure log.
@@ -179,6 +208,6 @@ def scene(key):
     return frame(bg, ''.join(put(*it) for it in items))
 
 
-ART = {'events/scp_330': scp_330, 'events/scp_427': scp_427, 'events/scp_012': scp_012, 'events/scp_999': scp_999, 'events/scp_131': scp_131, 'events/scp_035': scp_035, 'events/scp_294': scp_294, 'events/scp_500': scp_500, 'events/scp_914': scp_914}
+ART = {'events/scp_005': scp_005, 'events/scp_1025': scp_1025, 'events/scp_330': scp_330, 'events/scp_427': scp_427, 'events/scp_012': scp_012, 'events/scp_999': scp_999, 'events/scp_131': scp_131, 'events/scp_035': scp_035, 'events/scp_294': scp_294, 'events/scp_500': scp_500, 'events/scp_914': scp_914}
 for _k in SCENES:
     ART['events/' + _k] = (lambda k=_k: scene(k))
