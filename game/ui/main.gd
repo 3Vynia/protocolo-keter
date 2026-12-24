@@ -6,6 +6,9 @@ extends Control
 
 const SEED_ARG: String = "--seed="
 const LANG_ARG: String = "--lang="
+## Separate save folder (a name under user://), for testing without touching
+## the player's own progress.
+const DATA_ARG: String = "--data="
 const SEED_CHARS: String = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 
 ## Folder for the profile and the saved run. Tests use another one so they
@@ -23,6 +26,10 @@ var _data: GameData
 
 func _ready() -> void:
 	var errors: Array[String] = []
+	var data_name: String = _arg_value(DATA_ARG).validate_filename()
+	if not data_name.is_empty():
+		data_dir = "user://".path_join(data_name)
+		DirAccess.make_dir_recursive_absolute(data_dir)
 	profile = Profile.open(data_dir.path_join("profile.json"))
 	var language: String = _arg_value(LANG_ARG)
 	Localization.setup(errors, profile.language if language.is_empty() else language)

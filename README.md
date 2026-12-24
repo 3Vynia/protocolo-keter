@@ -73,7 +73,7 @@ godot --path game --import      # first time only
 godot --path game
 ```
 
-Optional arguments go after `--`, for example `godot --path game -- --lang=ja --seed=MY-SEED`.
+Optional arguments go after `--`, for example `godot --path game -- --lang=es --seed=MY-SEED`. `--data=NAME` uses a separate save folder, handy for testing without touching your own progress.
 
 ### Controls
 
