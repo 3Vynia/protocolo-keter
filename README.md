@@ -27,7 +27,7 @@ Keter Protocol is free and open source. It has no gacha, no microtransactions an
   - Researcher: pays Sanity for power and contains anomalies more easily.
   - Class-D: has little health and hits harder the more it bleeds.
   - Technician: deploys turrets and feeds on the Breach.
-- **Content:** 150 cards, 29 enemies, 37 events with moral dilemmas and 30 relics.
+- **Content:** 151 cards, 31 enemies, 39 events with moral dilemmas and 30 relics.
 - **SCP anomalies whose mechanics come from their articles:**
   - SCP-173 cannot move while you keep your eyes open.
   - SCP-096 stays docile until you look at its face.
@@ -38,12 +38,13 @@ Keter Protocol is free and open source. It has no gacha, no microtransactions an
   - SCP-610 infects you on contact and grows new infected out of its flesh.
   - SCP-372 hides in your blind spot and knows where you will look.
   - SCP-076-2 draws black blades out of a hole in space, and dying only sends him back to his box.
-  - SCP-049, SCP-939, SCP-012, SCP-035, SCP-294, SCP-330, SCP-427, SCP-500, SCP-914 and SCP-999 also appear.
+  - SCP-1048-A's shriek covers you in ear-like growths.
+  - SCP-049, SCP-939, SCP-005, SCP-012, SCP-035, SCP-178, SCP-261, SCP-294, SCP-330, SCP-427, SCP-500, SCP-914, SCP-999 and SCP-1025 also appear.
 - **Sanity:** as it drops, Madness cards enter your deck and enemy intents start to lie.
 - **Breach:** a meter that rises every round. Drag a fight on and something breaks.
 - **Containment:** some anomalies can be contained instead of killed, and then they fight for you.
 - **Progress between runs:** runs save automatically, and the clearance you earn unlocks characters, cards and relics. It never makes you stronger directly.
-- **Card library:** every card in the game, by character, with its upgraded version.
+- **Card and relic archives:** every card in the game, by character, with its upgraded version, and every relic by rarity.
 - **Daily descent:** one seed per day, the same for every player, to compare runs.
 - **Threat levels:** each win opens the next of five threat levels, which add up: tougher elites and bosses, then tougher enemies, less healing at rest, Guilt from the start and, at the top, enemies with Strength.
 - **Languages:** English and Spanish. Adding a language only takes a new file (see [docs/languages.md](docs/languages.md)).

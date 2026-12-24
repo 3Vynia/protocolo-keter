@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0 (2026-12-24)
+
+- Relic archive: from the Anomaly or Card archive, browse every relic with its icon, rarity and effect, filtered by rarity.
+- New zone 1 elite from its article: SCP-1048-A, the bear made of human ears, and SCP-1048-C, the bear of rusted scrap. The shriek leaves ear growths in your deck.
+- Two new events from their articles: SCP-261, the vending machine that gives you whatever it wants for your supplies, and SCP-178, the 3-D glasses that show what stands next to you.
+
 ## 1.4.0 (2026-12-24)
 
 - The end-of-run screen is redesigned: your character, zone and threat, what killed you, stat tiles and the relics you carried.
