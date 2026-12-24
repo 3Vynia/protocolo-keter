@@ -31,11 +31,12 @@ for preset in $PRESETS; do
 	fi
 	if [ "$dir" != macos ]; then
 		cp "$ROOT/LICENSE" "$ROOT/LICENSE-CONTENT" "$ROOT/CREDITS.md" "$ROOT/build/$dir/" 2>/dev/null || true
+		cp "$ROOT/game/assets/typeface/OFL.txt" "$ROOT/build/$dir/OFL-GoogleSansFlex.txt" 2>/dev/null || true
 	fi
 	if [ "$dir" = macos ]; then
 		cp "$ROOT/build/macos/ProtocoloKeter.zip" "$ROOT/build/protocolo-keter-macos.zip"
 		python3 -c 'import sys, zipfile; z = zipfile.ZipFile(sys.argv[1], "a"); [z.write(f, f.rsplit("/", 1)[-1]) for f in sys.argv[2:]]' \
-			"$ROOT/build/protocolo-keter-macos.zip" "$ROOT/LICENSE" "$ROOT/LICENSE-CONTENT" "$ROOT/CREDITS.md"
+			"$ROOT/build/protocolo-keter-macos.zip" "$ROOT/LICENSE" "$ROOT/LICENSE-CONTENT" "$ROOT/CREDITS.md" "$ROOT/game/assets/typeface/OFL.txt"
 	else
 		python3 -c 'import shutil, sys; shutil.make_archive(sys.argv[1], "zip", sys.argv[2])' \
 			"$ROOT/build/protocolo-keter-$dir" "$ROOT/build/$dir"

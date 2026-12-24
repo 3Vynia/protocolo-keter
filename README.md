@@ -127,5 +127,6 @@ Everything about the SCPs (their appearance, their containment and the mechanics
 
 - **Code:** [MIT](LICENSE).
 - **Content** (`game/data/`, `game/locale/` and `game/assets/`): [CC BY-SA 3.0](LICENSE-CONTENT), because it derives from the SCP Wiki.
+- **Typeface:** Google Sans Flex, by Google, under the [SIL Open Font License 1.1](game/assets/typeface/OFL.txt).
 
 Keter Protocol is a fan project. It is not affiliated with the SCP Wiki or the SCP Foundation.

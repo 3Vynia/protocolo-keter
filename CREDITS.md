@@ -200,6 +200,12 @@ flat, in the Material Expressive style: rounded shapes and tonal colours. The SC
 figures follow the descriptions above. They are distributed under CC BY-SA 3.0, like
 the rest of the content.
 
+## Typeface
+
+[Google Sans Flex](https://github.com/googlefonts/googlesans-flex), Copyright 2015 Google LLC,
+under the [SIL Open Font License 1.1](https://openfontlicense.org). It ships unmodified in
+`game/assets/typeface/`, with its licence in `OFL.txt`.
+
 ## Engine
 
 [Godot Engine](https://godotengine.org/), under the MIT licence.

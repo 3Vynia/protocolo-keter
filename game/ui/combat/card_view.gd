@@ -201,18 +201,13 @@ func _set_raised(raised: bool) -> void:
 	_raised = raised
 	z_index = 1 if raised else 0
 	_apply_frame(HOVER_RADII if raised else ROUND_RADII)
-	var target: Vector2 = Vector2.ONE * (1.14 if raised else 1.0)
+	var grow_to: float = 1.14 if raised else 1.0
 	var tilt: float = deg_to_rad(-2.0) if raised and not Settings.reduce_motion else 0.0
-	var turn: float = PI / 2 if raised else 0.0
-	if not Fx.animations:
-		scale = target
-		rotation = tilt
-		return
-	var tween: Tween = create_tween().set_parallel().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tween.tween_property(self, "scale", target, 0.35)
-	tween.tween_property(self, "rotation", tilt, 0.35)
+	Spring.to(self, "scale", grow_to, func(v: float) -> void: scale = Vector2(v, v), scale.x)
+	Spring.to(self, "tilt", tilt, func(v: float) -> void: rotation = v, rotation)
+	# The cost cookie turns into a flower and back, as Material shapes do.
 	if _cost != null:
-		tween.tween_property(_cost, "rotation", turn, 0.5)
+		_cost.morph_to(MorphShape.Shape.FLOWER if raised else MorphShape.Shape.COOKIE_9, PI / 4 if raised else -PI / 4)
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -243,18 +238,4 @@ func _notification(what: int) -> void:
 
 ## Cookie shape (a circle with nine waves) for the cost.
 class CostCookie:
-	extends Control
-	var fill: Color = Color.WHITE
-
-	func _init() -> void:
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
-
-	func _draw() -> void:
-		var points: PackedVector2Array = PackedVector2Array()
-		var center: Vector2 = size / 2
-		var radius: float = minf(size.x, size.y) / 2 * 0.9
-		for i: int in 72:
-			var angle: float = TAU * i / 72.0
-			var r: float = radius * (1.0 + 0.1 * cos(9.0 * angle))
-			points.append(center + Vector2(cos(angle), sin(angle)) * r)
-		draw_colored_polygon(points, fill)
+	extends MorphShape

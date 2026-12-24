@@ -241,14 +241,19 @@ func _brand_row() -> HBoxContainer:
 	var line: HBoxContainer = HBoxContainer.new()
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	line.add_theme_constant_override("separation", 12)
-	var badge: PanelContainer = PanelContainer.new()
+	# The logo sits on a Material shape that keeps turning into the next one.
+	var badge: Control = Control.new()
 	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var shape: StyleBoxFlat = UiKit.pill_style(UiKit.PRIMARY, 28)
-	shape.corner_radius_bottom_left = 14
-	shape.set_content_margin_all(4)
-	badge.add_theme_stylebox_override("panel", shape)
-	var logo: Control = UiKit.art("brand", "scp_logo", UiKit.PRIMARY, Vector2(56, 56))
+	badge.custom_minimum_size = Vector2(68, 68)
+	var shape: LoadingIndicator = LoadingIndicator.new()
+	shape.fill = UiKit.PRIMARY
+	shape.slow = true
+	badge.add_child(shape)
+	shape.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var logo: Control = UiKit.art("brand", "scp_logo", UiKit.PRIMARY, Vector2(44, 44))
 	logo.modulate = Color(0.25, 0.05, 0.05)
+	logo.position = Vector2(12, 12)
+	logo.size = Vector2(44, 44)
 	badge.add_child(logo)
 	badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	line.add_child(badge)

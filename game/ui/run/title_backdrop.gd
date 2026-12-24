@@ -35,6 +35,13 @@ var _floor: ColorRect
 ## Where the centre of the layers falls: right of the menu if the window is narrow.
 var _center: Vector2 = Vector2.ZERO
 var _art_scale: float = 1.0
+## Behind the Guardian, two Material shapes that keep turning into others
+## (in place of the drawn halo), and the order they go through.
+var _halo: Control
+var _halo_shapes: Array[MorphShape] = []
+var _halo_step: int = 0
+const HALO_CYCLE: Array[MorphShape.Shape] = [MorphShape.Shape.COOKIE_12, MorphShape.Shape.CLOVER_8,
+		MorphShape.Shape.SUNNY, MorphShape.Shape.FLOWER, MorphShape.Shape.BURST, MorphShape.Shape.COOKIE_9]
 
 
 func _ready() -> void:
@@ -42,6 +49,9 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	clip_contents = true
 	for id: String in LAYERS:
+		if id == "halo":
+			_build_halo()
+			continue
 		if id == "eden":
 			_floor = ColorRect.new()
 			_floor.color = Color("271d1c")
@@ -76,6 +86,33 @@ func _ready() -> void:
 	_place()
 
 
+func _build_halo() -> void:
+	_halo = Control.new()
+	_halo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_halo)
+	for ring: Array in [[Color("2a1c12"), MorphShape.Shape.COOKIE_12, 1.0], [Color("3a2614"), MorphShape.Shape.COOKIE_9, 0.78]]:
+		var shape: MorphShape = MorphShape.new()
+		shape.fill = ring[0] as Color
+		shape.shape = ring[1] as MorphShape.Shape
+		shape.set_meta("size", ring[2])
+		_halo.add_child(shape)
+		_halo_shapes.append(shape)
+	var timer: Timer = Timer.new()
+	timer.wait_time = 3.2
+	timer.timeout.connect(_morph_halo)
+	add_child(timer)
+	timer.start()
+
+
+func _morph_halo() -> void:
+	if not Fx.animations or Settings.reduce_motion:
+		return
+	_halo_step += 1
+	for i: int in _halo_shapes.size():
+		var next: MorphShape.Shape = HALO_CYCLE[(_halo_step + i * 3) % HALO_CYCLE.size()]
+		_halo_shapes[i].morph_to(next, PI / 8 * (1 if i == 0 else -1))
+
+
 func _place() -> void:
 	# The Guardian goes right of the menu, whole and standing on the floor; the sky
 	# and the plain floor cover the rest of the window, whatever its shape.
@@ -88,6 +125,14 @@ func _place() -> void:
 		var cover: float = maxf(size.x / ART_SIZE.x, size.y / ART_SIZE.y) * OVERSCAN * 1.1
 		rect.size = ART_SIZE * cover if id == "sky" else drawn
 		rect.pivot_offset = rect.size / 2
+	if _halo != null:
+		# The drawn halo was 772 px wide, centred at (720, 405) of the drawing.
+		var side: float = 772.0 * _art_scale
+		_halo.size = Vector2(side, side)
+		for shape: MorphShape in _halo_shapes:
+			var ring: float = side * (shape.get_meta("size") as float)
+			shape.size = Vector2(ring, ring)
+			shape.position = (_halo.size - shape.size) / 2
 	if _floor != null:
 		_floor.position = Vector2(-MAX_SHIFT, art_to_screen(Vector2(0, 735)).y)
 		_floor.size = Vector2(size.x + MAX_SHIFT * 2, size.y)
@@ -116,9 +161,12 @@ func _process(delta: float) -> void:
 	for id: String in _layers:
 		var anchor: Vector2 = size / 2 if id == "sky" else _center
 		_layers[id].position = anchor - _layers[id].size / 2 - _look * _depths[id] * MAX_SHIFT
-	if _layers.has("halo"):
-		# The two cookie shapes turn slowly behind the Guardian.
-		_layers["halo"].rotation = _time * TAU / 40.0 * (0.3 if Settings.reduce_motion else 1.0) if Fx.animations else 0.0
+	if _halo != null:
+		_halo.position = art_to_screen(Vector2(720, 405)) - _halo.size / 2 - _look * LAYERS["halo"] * MAX_SHIFT
+		# The shapes also turn slowly behind the Guardian.
+		var spin: float = _time * TAU / 40.0 * (0.3 if Settings.reduce_motion else 1.0) if Fx.animations else 0.0
+		_halo.pivot_offset = _halo.size / 2
+		_halo.rotation = spin
 	if not Fx.animations:
 		return
 	var calm: float = 0.35 if Settings.reduce_motion else 1.0

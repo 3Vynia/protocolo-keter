@@ -18,6 +18,7 @@ var _player_view: CombatantView = CombatantView.new()
 var _turn_label: Label = UiKit.label("", 20)
 var _breach: BreachMeter = BreachMeter.new()
 var _energy_label: Label = UiKit.label("", 34, UiKit.GOLD)
+var _energy_core: MorphShape
 var _draw_label: Label = UiKit.label("", 14, UiKit.MUTED)
 var _discard_label: Label = UiKit.label("", 14, UiKit.MUTED)
 var _exhausted_label: Label = UiKit.label("", 14, UiKit.MUTED)
@@ -158,6 +159,7 @@ func _build_bottom_bar() -> Control:
 	left.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	# Energy, in a golden cookie as in the mockup.
 	var core: CardView.CostCookie = CardView.CostCookie.new()
+	_energy_core = core
 	core.fill = Color("e8c349")
 	core.custom_minimum_size = Vector2(92, 92)
 	core.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
@@ -275,7 +277,15 @@ func _pile_tile(number: Label, name_key: String) -> Control:
 
 func _refresh() -> void:
 	_turn_label.text = Localization.text("combat.turn", {"turn": combat.turn})
-	_energy_label.text = "%d / %d" % [combat.energy, combat.energy_per_turn]
+	var energy_text: String = "%d / %d" % [combat.energy, combat.energy_per_turn]
+	if energy_text != _energy_label.text and not _energy_label.text.is_empty() and _energy_core != null:
+		# Spending or regaining energy squashes the cookie and turns it briefly into a burst.
+		_energy_core.pulse()
+		_energy_core.morph_to(MorphShape.Shape.SUNNY, PI / 6)
+		get_tree().create_timer(0.35).timeout.connect(func() -> void:
+			if is_instance_valid(_energy_core):
+				_energy_core.morph_to(MorphShape.Shape.COOKIE_9, PI / 6))
+	_energy_label.text = energy_text
 	_draw_label.text = str(combat.piles.draw_pile.size())
 	_discard_label.text = str(combat.piles.discard_pile.size())
 	_exhausted_label.text = str(combat.piles.exhausted.size())

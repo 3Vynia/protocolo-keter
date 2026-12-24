@@ -1,10 +1,13 @@
 # Changelog
 
-## Unreleased
+## 1.8.0 (2026-12-24)
 
 - Version log: its own page, with every version as a card that folds open and its changes grouped into New, Changed and Fixed.
 - Options > About: creator, engine, licences, and buttons to the version log, the credits and the repository.
 - Credits page: the SCP Wiki and its licence, and every article used with its authors.
+- Material 3 Expressive shapes that morph into one another: the card cost and energy cookies, the title logo, the shapes behind the Guardian and a loading indicator while checking for updates.
+- Spring motion everywhere: buttons and cards move with damped springs, squash when pressed and their corners and colour flow between states.
+- Google Sans Flex, Material 3 Expressive's typeface, with bolder and rounder headlines.
 
 ## 1.7.0 (2026-12-24)
 

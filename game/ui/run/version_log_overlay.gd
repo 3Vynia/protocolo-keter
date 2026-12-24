@@ -14,6 +14,7 @@ var bodies: Dictionary[String, Control] = {}
 var update_label: Label
 var update_button: Button
 var _checker: UpdateChecker
+var _indicator: LoadingIndicator
 
 
 static func open(parent: Control) -> VersionLogOverlay:
@@ -37,11 +38,12 @@ func _update_card() -> Control:
 	var line: HBoxContainer = HBoxContainer.new()
 	line.add_theme_constant_override("separation", 14)
 	panel.add_child(line)
-	var dot: Panel = Panel.new()
-	dot.custom_minimum_size = Vector2(12, 12)
-	dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	dot.add_theme_stylebox_override("panel", UiKit.pill_style(Color("ffe08b"), 6))
-	line.add_child(dot)
+	# A Material loading indicator: it morphs while checking and rests otherwise.
+	_indicator = LoadingIndicator.new()
+	_indicator.fill = Color("ffe08b")
+	_indicator.custom_minimum_size = Vector2(30, 30)
+	_indicator.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	line.add_child(_indicator)
 	update_label = UiKit.label("", 16, Color("ffe08b"))
 	update_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	update_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -153,6 +155,8 @@ func _show_update_state() -> void:
 	update_label.text = Localization.text(key, {"version": UpdateChecker.latest_version})
 	update_button.text = Localization.text(action_key)
 	update_button.disabled = UpdateChecker.state == UpdateChecker.State.CHECKING
+	if _indicator != null:
+		_indicator.set_running(UpdateChecker.state == UpdateChecker.State.CHECKING)
 
 
 func _update_action() -> void:

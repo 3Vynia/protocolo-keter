@@ -266,3 +266,12 @@
   game/data/credits/articles.json, generated from CREDITS.md by
   tools/sync_credits.py; run it whenever an article is added. SCP-001 is marked
   redacted there and shown blacked out, like on the title screen.
+- **Material 3 Expressive in Godot.** Google ships Material 3 Expressive only as
+  libraries for Android, Flutter and the web, so the game reproduces it by hand:
+  ui/morph_shape.gd draws its shapes as a radius per angle so any two blend,
+  ui/spring.gd moves values with damped springs (stiffness and damping ratio,
+  as Material's motion system), and buttons spring their corners and colour
+  between normal, hover and pressed. The typeface is Google Sans Flex (OFL),
+  included unmodified, the second third-party asset after the Noto fonts were
+  approved; it lives in assets/typeface so the language fonts in assets/fonts
+  never list it as their own fallback.

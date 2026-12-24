@@ -43,7 +43,9 @@ static func font(font_size: int) -> int:
 
 static func make_theme() -> Theme:
 	var theme: Theme = Theme.new()
+	theme.default_font = flex_font(440, 100, 40)
 	theme.default_font_size = font(16)
+	theme.set_font("font", "Button", flex_font(560, 100, 70))
 	# On hover the pill turns into a rounded rectangle: the change
 	# of shape is the typical Material Expressive gesture.
 	var states: Dictionary[String, Array] = {
@@ -88,11 +90,40 @@ static func pill_style(color: Color, radius: int = PILL) -> StyleBoxFlat:
 
 
 ## Bold text for headlines (the engine's font, emboldened: no third-party fonts).
-static func heavy_font(weight: float = 1.1) -> FontVariation:
-	var heavy: FontVariation = FontVariation.new()
-	heavy.base_font = ThemeDB.fallback_font
-	heavy.variation_embolden = weight
-	return heavy
+## Google Sans Flex, Material 3 Expressive's variable typeface (OFL). Its
+## weight, width and roundness axes give the bold, rounded headlines.
+const FONT_PATH: String = "res://assets/typeface/GoogleSansFlex.ttf"
+static var _font_file: Font
+static var _fonts: Dictionary[String, FontVariation] = {}
+
+
+## The typeface at a weight (100-1000), width (25-151) and roundness (0-100).
+static func flex_font(weight: int, width: int = 100, round_amount: int = 100) -> Font:
+	var key: String = "%d/%d/%d" % [weight, width, round_amount]
+	if _fonts.has(key):
+		return _fonts[key]
+	if _font_file == null:
+		_font_file = load(FONT_PATH) as Font
+		if _font_file == null:
+			return ThemeDB.fallback_font
+		# Glyphs it lacks (arrows, blocks) come from Godot's own font, unless
+		# that has already been set to this one.
+		var engine_font: Font = ThemeDB.fallback_font
+		if engine_font != null and not (engine_font is FontVariation and (engine_font as FontVariation).base_font == _font_file):
+			_font_file.fallbacks = [engine_font]
+	var server: TextServer = TextServerManager.get_primary_interface()
+	var variation: FontVariation = FontVariation.new()
+	variation.base_font = _font_file
+	variation.variation_opentype = {
+		server.name_to_tag("wght"): weight, server.name_to_tag("wdth"): width,
+		server.name_to_tag("ROND"): round_amount}
+	_fonts[key] = variation
+	return variation
+
+
+## Bold, rounded type for titles and numbers; weight 1 is about 800.
+static func heavy_font(weight: float = 1.1) -> Font:
+	return flex_font(clampi(roundi(500.0 + weight * 300.0), 500, 1000), 104)
 
 
 ## Bold headline in one or two parts; the second in the primary colour.
@@ -204,14 +235,62 @@ static func add_hover_motion(target: Control, grow: float = 1.05) -> void:
 		# Wide buttons grow less: about 10 px per side at most.
 		var limit: float = 1.0 + 20.0 / maxf(target.size.x, 1.0)
 		var size_to: float = minf(grow, limit) if on and not Settings.reduce_motion else 1.0
-		var tween: Tween = target.create_tween().set_parallel()
-		tween.tween_property(target, "scale", Vector2(size_to, size_to), 0.14) \
-				.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		tween.tween_property(target, "self_modulate", Color(1.15, 1.08, 1.05) if on else Color.WHITE, 0.14)
+		Spring.to(target, "scale", size_to, func(v: float) -> void: target.scale = Vector2(v, v), target.scale.x)
+		if target is Button:
+			_morph_corners(target as Button, 1.0 if on else 0.0)
+		Spring.to(target, "glow", 1.0 if on else 0.0, func(v: float) -> void:
+			target.self_modulate = Color.WHITE.lerp(Color(1.15, 1.08, 1.05), v), 0.0, Spring.EFFECTS)
 	target.mouse_entered.connect(animate.bind(true))
+	# A tap squashes the button and it springs back, as in Material 3 Expressive.
+	if target is BaseButton:
+		var pressed_button: BaseButton = target as BaseButton
+		pressed_button.button_down.connect(func() -> void:
+			if target is Button:
+				_morph_corners(target as Button, 2.0)
+			if Fx.animations and not Settings.reduce_motion:
+				Spring.to(target, "scale", 0.93, func(v: float) -> void: target.scale = Vector2(v, v), target.scale.x))
+		pressed_button.button_up.connect(func() -> void:
+			if target is Button:
+				_morph_corners(target as Button, 1.0 if pressed_button.is_hovered() else 0.0)
+			var back: float = minf(grow, 1.0 + 20.0 / maxf(target.size.x, 1.0)) if pressed_button.is_hovered() else 1.0
+			Spring.to(target, "scale", back, func(v: float) -> void: target.scale = Vector2(v, v), target.scale.x))
 	target.mouse_exited.connect(animate.bind(false))
 	target.focus_entered.connect(animate.bind(true))
 	target.focus_exited.connect(animate.bind(false))
+
+
+## Springs a button's shape between its normal (0), hover (1) and pressed (2)
+## styles: the corners and colour flow from one to the next instead of
+## jumping, which is Material 3 Expressive's shape morph.
+static func _morph_corners(target: Button, goal: float) -> void:
+	var live: StyleBoxFlat = target.get_meta("live_style") as StyleBoxFlat if target.has_meta("live_style") else null
+	if live == null or target.get_theme_stylebox("normal") != live:
+		var normal: StyleBoxFlat = target.get_theme_stylebox("normal") as StyleBoxFlat
+		var hover: StyleBoxFlat = target.get_theme_stylebox("hover") as StyleBoxFlat
+		var pressed: StyleBoxFlat = target.get_theme_stylebox("pressed") as StyleBoxFlat
+		if normal == null or hover == null or pressed == null:
+			return
+		live = normal.duplicate() as StyleBoxFlat
+		target.set_meta("live_style", live)
+		target.set_meta("styles", [normal, hover, pressed])
+		for state: String in ["normal", "hover", "pressed"]:
+			target.add_theme_stylebox_override(state, live)
+	var styles: Array = target.get_meta("styles")
+	var start: float = target.get_meta("shape_state", 0.0)
+	Spring.to(target, "shape", goal, func(t: float) -> void:
+		target.set_meta("shape_state", t)
+		var low: StyleBoxFlat = styles[0] if t <= 1.0 else styles[1]
+		var high: StyleBoxFlat = styles[1] if t <= 1.0 else styles[2]
+		var k: float = clampf(t if t <= 1.0 else t - 1.0, -0.4, 1.4)
+		# A pill's radius is far bigger than half its height: cap it, or
+		# the corners would only start to change at the very end.
+		var cap: float = target.size.y / 2.0
+		live.bg_color = low.bg_color.lerp(high.bg_color, clampf(k, 0.0, 1.0))
+		live.corner_radius_top_left = maxi(0, roundi(lerpf(minf(low.corner_radius_top_left, cap), minf(high.corner_radius_top_left, cap), k)))
+		live.corner_radius_top_right = maxi(0, roundi(lerpf(minf(low.corner_radius_top_right, cap), minf(high.corner_radius_top_right, cap), k)))
+		live.corner_radius_bottom_right = maxi(0, roundi(lerpf(minf(low.corner_radius_bottom_right, cap), minf(high.corner_radius_bottom_right, cap), k)))
+		live.corner_radius_bottom_left = maxi(0, roundi(lerpf(minf(low.corner_radius_bottom_left, cap), minf(high.corner_radius_bottom_left, cap), k))),
+		start)
 
 
 static func panel_style(border: Color, width: int = 2, margin: int = 8) -> StyleBoxFlat:
