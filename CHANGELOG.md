@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.6.0 (2026-12-24)
 
 - Three new events from their articles: SCP-1048, the Builder Bear that only wants a hug; SCP-079, the old AI that deletes what it does not like; and SCP-1499, the gas mask that takes you somewhere black.
 - 18 new cards: six each for the Class-D, the Researcher and the Technician.
