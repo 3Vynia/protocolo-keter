@@ -9,7 +9,7 @@ func _valid_card() -> Dictionary:
 func test_game_data_loads_without_errors() -> void:
 	var errors: Array[String] = []
 	var data: GameData = GameData.load_all(errors)
-	check_eq(errors, [] as Array[String], "errores")
+	check_eq(errors, [] as Array[String], "errors")
 	check_eq(data.cards["baton_strike"].cost, 1, "coste")
 	check_eq(data.cards["baton_strike"].effects[0]["amount"], 6, "integer damage")
 	check_eq(data.make_deck(data.characters["field_agent"].starter_deck).size(), 10, "starting deck")
