@@ -218,3 +218,16 @@
   languages.
 - English is the reference for every translation, and the whole repository (code,
   comments, docs) is in English. Only the game texts are multilingual.
+
+## Android (December 2026)
+
+- **A signed APK** for arm64, armv7 and x86_64, landscape only (sensor landscape),
+  immersive mode. Touch works through the existing drag and click-to-target
+  controls; no separate mobile UI.
+- **ETC2/ASTC texture import is enabled**, as Godot requires for Android.
+- **The release keystore lives outside the repository** and reaches the export
+  through Godot's environment variables, so no secret is ever committed.
+- **Tested** on the Android emulator with hardware graphics: title, character
+  select, map and combat, dragging cards by touch. With the emulator's software
+  renderer (SwiftShader) the figure shader does not draw; real devices use their
+  GPU.

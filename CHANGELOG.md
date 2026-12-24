@@ -14,4 +14,4 @@ First public release.
 - Screens adapt to any window size and shape.
 - English and Spanish.
 - Accessibility options: text size, colour-blind colours, reduced motion, animation speed, separate volumes and keyboard control.
-- Builds for web, Windows, Linux and macOS.
+- Builds for web, Windows, Linux, macOS and Android.

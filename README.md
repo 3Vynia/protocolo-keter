@@ -52,7 +52,7 @@ Keter Protocol is free and open source. It has no gacha, no microtransactions an
 
 ## Play
 
-Download a build for Windows, Linux, macOS or the web from the [releases page](https://github.com/3Vynia/protocolo-keter/releases), or run it from source:
+Download a build for Windows, Linux, macOS, Android or the web from the [releases page](https://github.com/3Vynia/protocolo-keter/releases), or run it from source:
 
 1. Install [Godot 4.8](https://godotengine.org/download), the standard version without .NET.
 2. Run the game:
@@ -79,7 +79,7 @@ Optional arguments go after `--`, for example `godot --path game -- --lang=ja --
 ```sh
 ./tools/test.sh                    # import the project and run every test
 ./tools/balance.sh 1000 technician # simulate 1000 runs and report deaths per encounter
-./tools/export.sh                  # build web, Windows, Linux and macOS into build/
+./tools/export.sh                  # build web, Windows, Linux, macOS and Android into build/
 ```
 
 If Godot is not on your `PATH`, use `GODOT=/path/to/godot ./tools/test.sh`.

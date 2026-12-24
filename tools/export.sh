@@ -1,12 +1,13 @@
 #!/bin/sh
-# Exports the game for web, Windows, Linux and macOS into build/ and prepares a zip
-# per platform to upload to itch.io. Needs the export templates of
-# Godot installed (see docs/publishing.md).
-# Usage: tools/export.sh [Web|Windows|Linux|macOS ...]
+# Exports the game for web, Windows, Linux, macOS and Android into build/ and
+# prepares a zip per desktop/web platform and an APK for Android. Needs the export
+# templates of Godot installed, and for Android the SDK and a release keystore
+# (see docs/publishing.md).
+# Usage: tools/export.sh [Web|Windows|Linux|macOS|Android ...]
 set -e
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 GODOT="${GODOT:-godot}"
-PRESETS="${*:-Web Windows Linux macOS}"
+PRESETS="${*:-Web Windows Linux macOS Android}"
 cd "$ROOT/game"
 "$GODOT" --headless --path . --import >/dev/null 2>&1 || true
 for preset in $PRESETS; do
@@ -15,6 +16,7 @@ for preset in $PRESETS; do
 		Windows) dir=windows ;;
 		Linux) dir=linux ;;
 		macOS) dir=macos ;;
+		Android) dir=android ;;
 		*) echo "Unknown platform: $preset" >&2; exit 1 ;;
 	esac
 	rm -rf "$ROOT/build/$dir"
@@ -22,6 +24,11 @@ for preset in $PRESETS; do
 	echo "== $preset"
 	"$GODOT" --headless --path . --export-release "$preset"
 	# The licence and credit texts travel with every version.
+	if [ "$dir" = android ]; then
+		cp "$ROOT/build/android/ProtocoloKeter.apk" "$ROOT/build/protocolo-keter-android.apk"
+		echo "   build/protocolo-keter-android.apk"
+		continue
+	fi
 	if [ "$dir" != macos ]; then
 		cp "$ROOT/LICENSE" "$ROOT/LICENSE-CONTENT" "$ROOT/CREDITS.md" "$ROOT/build/$dir/" 2>/dev/null || true
 	fi

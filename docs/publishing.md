@@ -20,7 +20,7 @@ On Windows the folder is `%APPDATA%\Godot\export_templates\4.8.stable` and on ma
 ## 2. Export
 
 ```sh
-tools/export.sh                # all four platforms
+tools/export.sh                # every platform
 tools/export.sh Web Linux      # only some
 ```
 
@@ -41,6 +41,20 @@ Notes per platform:
   Godot's icon, although the game window still has its own.
 - **Linux:** a single `.x86_64` executable. It may need execute permission after
   unzipping (`chmod +x`).
+- **Android:** a signed APK (`build/protocolo-keter-android.apk`) for arm64,
+  armv7 and x86_64, landscape only. It needs the Android SDK and Java 17 set in
+  *Editor → Editor Settings → Export → Android*, and a release keystore passed
+  through environment variables, which are never committed:
+
+  ```sh
+  export GODOT_ANDROID_KEYSTORE_RELEASE_PATH=/path/to/release.jks
+  export GODOT_ANDROID_KEYSTORE_RELEASE_USER=alias
+  export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=password
+  tools/export.sh Android
+  ```
+
+  Keep a backup of the keystore: updates to an installed APK must be signed with
+  the same key.
 - **macOS:** a universal app (Intel and Apple Silicon), signed only locally and not
   notarised. The first time it must be opened with right-click → *Open*.
   Notarising it requires an Apple developer account.
