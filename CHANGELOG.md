@@ -3,6 +3,7 @@
 ## Unreleased
 
 - New zone 1 boss from its article: SCP-372, the Peripheral Jumper, which hides in your blind spot. Every zone now picks one of two bosses.
+- The three new bosses fight in their own cells: SCP-372's plexiglass cell with its infrared detectors, the overgrown test lab of SCP-610 and the drained Area 25b with SCP-076's open stone cube.
 
 ## 1.3.0 (2026-12-24)
 

@@ -150,6 +150,47 @@ def arena_682():
     return frame(s)
 
 
+def arena_372():
+    # Plexiglass-lined cell, 5 × 4 × 2 m, one infrared motion detector on each wall.
+    s = tunnel('#2a3330', '#0a0d0c', '#1c2321')
+    s += ''.join(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="18" fill="#a8d8e8" opacity=".10"></rect>'
+                 f'<path d="M{x + 20} {y + 20} L{x + 70} {y + h - 30}" stroke="#e8f8ff" stroke-width="5" opacity=".18" stroke-linecap="round"></path>'
+                 for x, y, w, h in ((70, 120, 300, 420), (910, 120, 300, 420)))
+    s += ''.join(f'<rect x="{x - 26}" y="{y - 14}" width="52" height="28" rx="14" fill="#2e3836"></rect><circle class="b" cx="{x}" cy="{y}" r="7" fill="#ff5449"></circle>'
+                 for x, y in ((220, 100), (1060, 100), (640, 160), (640, 640)))
+    s += ''.join(f'<path d="M{x} {y} l26 0" stroke="#c8d2b8" stroke-width="4" opacity=".4" stroke-linecap="round"></path>' for x, y in ((140, 300), (1100, 420), (980, 200), (300, 520)))
+    s += splat(820, 640, 40) + drips(800, 600, 3)
+    s += f'<rect x="470" y="40" width="340" height="70" rx="35" fill="#dde8d8"></rect><text x="640" y="88" font-family="sans-serif" font-size="32" font-weight="900" fill="#1c2a1e" text-anchor="middle">SCP-372 · IR</text>'
+    return frame(s)
+
+
+def arena_610():
+    # Test lab never incinerated: the soft growth has spread over floor and walls.
+    s = tunnel('#3a2a26', '#100807', '#2a1c19')
+    s += ''.join(f'<path d="{blob(x, y, r, 7, r * .22)}" fill="{c}" opacity=".9"></path>' for x, y, r, c in (
+        (120, 640, 160, '#a2604e'), (1160, 620, 170, '#a2604e'), (640, 700, 220, '#8a4e40'), (90, 260, 110, '#8a4e40'), (1190, 300, 120, '#8a4e40')))
+    s += ''.join(f'<path d="M{x} {y} q{w / 2} -10 {w} 0" stroke="#ecc6b4" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"></path>' for x, y, w in ((60, 600, 60), (1120, 580, 70), (560, 680, 90), (60, 240, 50), (1150, 280, 60)))
+    s += ''.join(f'<path d="M{x} {y} C{x + 10} {y - 40} {x - 20} {y - 70} {x + 6} {y - 110}" stroke="#a2604e" stroke-width="14" fill="none" stroke-linecap="round"></path><circle cx="{x + 6}" cy="{y - 112}" r="10" fill="#ecc6b4"></circle>' for x, y in ((210, 560), (1060, 540), (350, 640), (920, 650)))
+    s += f'<rect x="520" y="200" width="240" height="20" rx="10" fill="#6c717b"></rect>' + gurney(520, 300, '#d8c8c0')
+    s += f'<rect x="470" y="40" width="340" height="70" rx="35" fill="#ffdad5"></rect><text x="640" y="88" font-family="sans-serif" font-size="32" font-weight="900" fill="#690003" text-anchor="middle">LAB-4 · SCP-610</text>'
+    return frame(s)
+
+
+def arena_076():
+    # Area 25b, drained: seawater puddles, the killing corridor and, at the end, the
+    # 3 m stone cube with its door open, deeply engraved, the coffin's chains on the floor.
+    s = tunnel('#28303a', '#07090c', '#1a2028')
+    s += ''.join(f'<path d="{blob(x, y, r, 6, r * .2)}" fill="#3a5a6a" opacity=".55"></path>' for x, y, r in ((260, 650, 90), (1000, 660, 110), (640, 610, 60)))
+    s += f'<rect x="500" y="200" width="280" height="260" rx="14" fill="#1a1a1e"></rect><rect x="520" y="220" width="240" height="220" rx="8" fill="#242428"></rect>'
+    s += ''.join(f'<path d="M{x} {y} l{dx} {dy}" stroke="#4a4a52" stroke-width="4" stroke-linecap="round"></path>' for x, y, dx, dy in (
+        (530, 240, 40, 0), (590, 240, 0, 40), (620, 260, 50, 10), (700, 240, 30, 30), (540, 300, 20, 40), (720, 320, 20, -30), (560, 400, 60, 0), (680, 380, 40, 40), (600, 340, 30, 20)))
+    s += f'<rect x="600" y="300" width="80" height="160" rx="6" fill="#000"></rect><rect x="680" y="300" width="70" height="160" rx="6" fill="#1a1a1e" transform="rotate(-18 680 380)"></rect>'
+    s += ''.join(f'<circle cx="{x}" cy="{y}" r="11" fill="none" stroke="#6a6a72" stroke-width="6"></circle>' for x, y in ((560, 500), (582, 506), (604, 510), (700, 504), (722, 498)))
+    s += ''.join(f'<rect x="{x}" y="120" width="10" height="460" rx="5" fill="#8fc4ff" opacity=".25"></rect>' for x in (250, 1020))
+    s += f'<rect x="470" y="40" width="340" height="70" rx="35" fill="#d8e2ef"></rect><text x="640" y="88" font-family="sans-serif" font-size="32" font-weight="900" fill="#14202e" text-anchor="middle">25B · SCP-076</text>'
+    return frame(s)
+
+
 def shop():
     s = tunnel('#4a3a2a', '#120d08', '#2e2418')
     s += light(CX, 50, 260, '#ffe7b0')
@@ -181,4 +222,5 @@ def map_bg():
 
 ART = {"scenes/zone_1": zone_1, "scenes/zone_2": zone_2, "scenes/zone_3": zone_3,
        "scenes/arena_scp_173": arena_173, "scenes/arena_scp_049": arena_049, "scenes/arena_scp_096": arena_096,
-       "scenes/arena_scp_682": arena_682, "scenes/shop": shop, "scenes/rest": rest, "scenes/map": map_bg}
+       "scenes/arena_scp_682": arena_682, "scenes/arena_scp_372": arena_372, "scenes/arena_scp_610": arena_610,
+       "scenes/arena_scp_076_2": arena_076, "scenes/shop": shop, "scenes/rest": rest, "scenes/map": map_bg}
