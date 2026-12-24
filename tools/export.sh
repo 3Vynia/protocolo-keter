@@ -27,6 +27,8 @@ for preset in $PRESETS; do
 	fi
 	if [ "$dir" = macos ]; then
 		cp "$ROOT/build/macos/ProtocoloKeter.zip" "$ROOT/build/protocolo-keter-macos.zip"
+		python3 -c 'import sys, zipfile; z = zipfile.ZipFile(sys.argv[1], "a"); [z.write(f, f.rsplit("/", 1)[-1]) for f in sys.argv[2:]]' \
+			"$ROOT/build/protocolo-keter-macos.zip" "$ROOT/LICENSE" "$ROOT/LICENSE-CONTENT" "$ROOT/CREDITS.md"
 	else
 		python3 -c 'import shutil, sys; shutil.make_archive(sys.argv[1], "zip", sys.argv[2])' \
 			"$ROOT/build/protocolo-keter-$dir" "$ROOT/build/$dir"
