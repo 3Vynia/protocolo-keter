@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.3.0 (2026-12-24)
 
 - Card library: from the Anomaly archive, browse every card, filtered by character, shared cards, Madness or curses, and see their upgraded versions.
 - New zone 2 boss from its article: SCP-610, the Flesh that Hates, rooted in a test lab with its infected. Zone 2 now picks one of two bosses.
